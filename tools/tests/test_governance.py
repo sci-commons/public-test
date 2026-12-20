@@ -222,14 +222,41 @@ class DecideTests(unittest.TestCase):
         self.assertFalse(res["passed"])
         self.assertEqual(res["level"], "guarded")
         self.assertFalse(api.did("PUT", "/merge"))
-        api = FakeApi(files, comments=[comment("bo", "/hold"), comment("bo", "/unhold", minutes=5)])
+        api = FakeApi(files, comments=[comment("bo", "/hold the numbers look off"), comment("bo", "/unhold", minutes=5)])
         self.assertTrue(run(api)["passed"])
-        api = FakeApi(files, labels=["infra"], comments=[comment("bo", "/hold")],
+        api = FakeApi(files, labels=["infra"], comments=[comment("bo", "/hold the numbers look off")],
                       reviews=[review("cy", "APPROVED"), review("di", "APPROVED")])
         self.assertTrue(run(api)["passed"])  # two approvals outvote one hold
 
+    def test_hold_without_a_reason_does_not_count(self):
+        api = FakeApi([("added", "projects/ada/x/a.py")], comments=[comment("bo", "/hold")])
+        self.assertTrue(run(api)["passed"])
+
+    def test_lone_hold_lapses_after_fourteen_days(self):
+        old = comment("bo", "/hold the numbers look off")
+        old["created_at"] = iso(NOW - dt.timedelta(days=15))
+        self.assertTrue(run(FakeApi([("added", "projects/ada/x/a.py")], comments=[old]))["passed"])
+        fresh = comment("bo", "/hold the numbers look off")
+        fresh["created_at"] = iso(NOW - dt.timedelta(days=13))
+        self.assertFalse(run(FakeApi([("added", "projects/ada/x/a.py")], comments=[fresh]))["passed"])
+
+    def test_renewing_a_hold_does_not_restart_the_clock(self):
+        first = comment("bo", "/hold the numbers look off")
+        first["created_at"] = iso(NOW - dt.timedelta(days=20))
+        again = comment("bo", "/hold still off")
+        again["created_at"] = iso(NOW - dt.timedelta(days=1))
+        self.assertTrue(run(FakeApi([("added", "projects/ada/x/a.py")], comments=[first, again]))["passed"])
+
+    def test_backed_hold_does_not_lapse(self):
+        bo = comment("bo", "/hold the numbers look off")
+        bo["created_at"] = iso(NOW - dt.timedelta(days=30))
+        cy = comment("cy", "/hold agreed, table 2 is wrong")
+        cy["created_at"] = iso(NOW - dt.timedelta(days=29))
+        api = FakeApi([("added", "projects/ada/x/a.py")], comments=[bo, cy])
+        self.assertFalse(run(api)["passed"])
+
     def test_hold_from_someone_who_never_contributed_is_ignored(self):
-        api = FakeApi([("added", "projects/ada/x/a.py")], comments=[comment("stranger", "/hold")])
+        api = FakeApi([("added", "projects/ada/x/a.py")], comments=[comment("stranger", "/hold this is wrong")])
         self.assertTrue(run(api)["passed"])
 
     def test_objection_needs_twice_the_approvals(self):
@@ -337,7 +364,7 @@ class DecideTests(unittest.TestCase):
         self.assertFalse(run(FakeApi(files, people=people, reviews=two, opened_hours=100))["passed"])
         self.assertFalse(run(FakeApi(files, people=people, reviews=[], opened_hours=170))["passed"])
         held = FakeApi(files, people=people, reviews=two + [review("di", "APPROVED")], opened_hours=170,
-                       comments=[comment("bo", "/hold")])
+                       comments=[comment("bo", "/hold the numbers look off")])
         self.assertIn("no open /hold", run(held)["reason"])
 
     def test_draft_and_hold_label_never_merge(self):

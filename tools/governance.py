@@ -10,8 +10,9 @@ The rules are in GOVERNANCE.md. In short:
 - rule changes (GOVERNANCE.md, AGENTS.md, README.md, the licences, datasets/,
   the checks and this vote counter) need a majority of active contributors and
   7 days;
-- anyone who has contributed can comment /hold to stop a merge until a vote
-  clears it, and /unhold to lift their own hold.
+- anyone who has contributed can comment /hold with a reason to stop a merge until
+  a vote clears it, and /unhold to lift their own hold. A hold lapses after 14 days
+  unless a second person backs it (for a manuscript, someone signed on).
 
 An eligible contributor has a GitHub account at least 180 days old and a
 commit on main at least 14 days old. The repository owner and bots never vote.
@@ -59,7 +60,8 @@ WAIT = {"ordinary": dt.timedelta(0), "guarded": dt.timedelta(hours=72), "rules":
 RULE_FILES = {"README.md", "AGENTS.md", "GOVERNANCE.md", "LICENSE", "LICENSES.md",
               "tools/governance.py", "tools/check_pr.py", "tools/commons.py",
               ".github/workflows/automerge.yml", ".github/workflows/checks.yml"}
-HOLD = re.compile(r"^\s*/(hold|unhold)\b", re.I | re.M)
+HOLD = re.compile(r"^\s*/(hold|unhold)\b[ \t:,-]*(.*)$", re.I | re.M)
+HOLD_DAYS = 14  # a hold lapses after this unless a second person backs it
 WRITTEN = re.compile(r"^\s*Written by:\s*(AI|human|mixed)\b", re.I | re.M)
 
 
@@ -149,7 +151,7 @@ def level_of(files, author, added_dataset_access=None):
     return level, why
 
 
-def votes(reviews, comments, head_sha, author, eligible, contributors, owner):
+def votes(reviews, comments, head_sha, author, eligible, contributors, owner, now=None, backers=None):
     """Approvals, objections and holds from reviews and comments, one voice per account."""
     latest = {}
     for r in sorted(reviews, key=lambda r: r.get("submitted_at") or ""):
@@ -164,15 +166,28 @@ def votes(reviews, comments, head_sha, author, eligible, contributors, owner):
             approvals.add(login)
         elif r["state"] == "CHANGES_REQUESTED":
             objections.add(login)
-    holds = {}
+    # A hold needs a reason on the same line, and lapses HOLD_DAYS after that person's first /hold on the
+    # pull request, unless a second person who may back it (for a manuscript, someone signed on) holds too.
+    holds, first = {}, {}
     for c in sorted(comments, key=lambda c: c.get("created_at") or ""):
         login = (c.get("user") or {}).get("login", "")
         if is_bot(login, (c.get("user") or {}).get("type", "")):
             continue
         found = HOLD.findall(c.get("body") or "")
-        if found:
-            holds[login] = found[-1].lower() == "hold"
-    active_holds = {l for l, on in holds.items() if on and (l in contributors or l == author)}
+        if not found:
+            continue
+        word, reason = found[-1]
+        if word.lower() == "unhold":
+            holds[login] = False
+        elif reason.strip():
+            holds[login] = True
+            first.setdefault(login, parse_time(c["created_at"]) if c.get("created_at") else None)
+    open_holds = {l for l, on in holds.items() if on and (l in contributors or l == author)}
+    backing = open_holds & (contributors if backers is None else set(backers))
+    if now is not None and len(backing) < 2:
+        open_holds = {l for l in open_holds
+                      if first.get(l) is None or now - first[l] <= dt.timedelta(days=HOLD_DAYS)}
+    active_holds = open_holds
     objections |= {l for l in active_holds if l in eligible and l != owner}
     approvals -= objections
     return approvals, objections, active_holds
@@ -312,7 +327,8 @@ def comment_text(result, why, repo):
     if why:
         lines.append("Why this level: " + "; ".join(sorted(set(why))[:5]) + ".")
     lines += ["", f"Rules: [GOVERNANCE.md](https://github.com/{repo}/blob/main/GOVERNANCE.md). Approve with a review on the latest commit; "
-              "comment `/hold` to stop a merge and `/unhold` to lift your own hold. This comment updates itself."]
+              "comment `/hold` with a reason to stop a merge (it lapses after 14 days unless a second person holds too) "
+              "and `/unhold` to lift your own hold. This comment updates itself."]
     return "\n".join(lines)
 
 
@@ -384,7 +400,9 @@ def decide(api, number, now, dry=False, people_cache=None, out=print):
     contributors, eligible, active = people(commits, accounts, now, owner)
     reviews = api.pages(f"/repos/{{repo}}/pulls/{number}/reviews")
     comments = api.pages(f"/repos/{{repo}}/issues/{number}/comments")
-    approvals, objections, holds = votes(reviews, comments, sha, author, eligible, contributors, owner)
+    backers = set().union(*signed_on.values()) if signed_on else None
+    approvals, objections, holds = votes(reviews, comments, sha, author, eligible, contributors, owner,
+                                         now=now, backers=backers)
     suites = api.get(f"/repos/{{repo}}/commits/{sha}/check-suites").get("check_suites", [])
     seen = [parse_time(s["created_at"]) for s in suites if s.get("created_at")]
     first_seen = max(min(seen) if seen else now, parse_time(pr["created_at"]))
