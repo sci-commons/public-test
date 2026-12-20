@@ -9,13 +9,15 @@
   {
    "name": "P-0001-test-run",
    "title": "TEST: a trial run of the manuscript flow",
-   "category": "Pending human review",
+   "category": "Human reviewed",
    "question": "P-0001",
    "versions": [],
    "written": "AI-written",
    "people": [],
    "discussion": "https://github.com/sci-commons/public-test/discussions/12",
-   "reviewers": [],
+   "reviewers": [
+    "Andrew Chen"
+   ],
    "date": "",
    "venue": "",
    "link": "",

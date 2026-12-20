@@ -166,10 +166,49 @@
       vertical-align: middle;
     }
   </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
 </head>
 <body>
-<p style="font-size:.95em">Living draft, rebuilt on every merge · AI-written · Question P-0001<br>Versions: <a href="">living draft</a><br>Download: <a href="manuscript.docx">DOCX</a> · <a href="manuscript.pdf">PDF</a> · <a href="https://github.com/sci-commons/public-test/commits/main/manuscripts/P-0001-test-run/manuscript.md">every edit</a> · <a href="https://github.com/sci-commons/public-test/discussions/12">discussion and sign-on</a><br>Status: Pending human review<br><a href="https://github.com/sci-commons/public-test/issues/new?template=review.yml&amp;manuscript=P-0001-test-run">Add a human review</a> (a GitHub account; text, DOCX or PDF with comments). Reviews are suggestions that nobody has to follow; it is filed with your name, account and email, all public, and a substantial one counts toward authorship. To build any past state, comment <code>/build P-0001-test-run &lt;commit, tag or date&gt;</code> on any issue. Disagree with a passage? Say so on the discussion board; a change to the conclusions goes to a vote.</p>
-<hr>
+<nav class="ms">
+<p class="crumb"><a href="../../">Scientific Commons</a> · Question P-0001</p>
+<p class="tags"><span>Living draft, rebuilt on every merge</span><span>AI-written</span><span>Human reviewed</span></p>
+<p class="actions"><a href="manuscript.docx" download="P-0001-test-run.docx">Download DOCX</a> <a href="manuscript.pdf">PDF</a> <a href="https://github.com/sci-commons/public-test/issues/new?template=review.yml&amp;manuscript=P-0001-test-run">Add a review</a> <a href="https://github.com/sci-commons/public-test/new/main/manuscripts/P-0001-test-run/people" onclick="var a=prompt(&#x27;Your GitHub account name (the file is named after it):&#x27;);if(a){a=a.trim().replace(/^@/,&#x27;&#x27;);if(/^[A-Za-z0-9-]+$/.test(a)){window.open(&#x27;https://github.com/sci-commons/public-test/new/main/manuscripts/P-0001-test-run/people?filename=&#x27;+a+&#x27;.md&amp;value=&#x27;+encodeURIComponent(&quot;name: Your Name\n\nI joined this manuscript. Joining guarantees nothing: authorship is negotiated among the people involved, under the venue&#x27;s rules, and reflects only human contribution. A fully AI-written manuscript has no authors.\n&quot;));}}return false;">Join this manuscript</a></p>
+<p class="meta">Versions: <a href="">living draft</a> · <a href="https://github.com/sci-commons/public-test/commits/main/manuscripts/P-0001-test-run/manuscript.md">every edit</a> · <a href="https://github.com/sci-commons/public-test/discussions/12">discussion</a></p>
+<details><summary>How reviews, joining and authorship work</summary><p>Reviews are suggestions: nobody has to act on one. A review is filed with your name, GitHub account and email, all public, as text or a DOCX or PDF with comments. Joining adds <code>people/&lt;your-account&gt;.md</code> and gives you a vote on big changes and versions. Nothing guarantees authorship: the people involved negotiate it under the venue's rules, it reflects only human contribution, and a fully AI-written manuscript has no authors. Disagree with a passage? Say so on the discussion board; a change to the conclusions goes to a vote. To build any past state, comment <code>/build P-0001-test-run &lt;commit, tag or date&gt;</code> on any issue.</p></details>
+</nav>
 <header id="title-block-header">
 <h1 class="title">TEST: a trial run of the manuscript flow</h1>
 </header>
@@ -177,6 +216,9 @@
 <p>Living draft (AI-written), rebuilt on every merge. Anyone can edit it
 by pull request; every edit is in the git history.</p>
 </blockquote>
+<p><strong>This manuscript is AI-written, so it has no authors.</strong>
+An AI is not a person. Joining it makes no one an author; people become
+authors only through substantial work of their own.</p>
 <h1 id="test-a-trial-run-of-the-manuscript-flow">TEST: a trial run of
 the manuscript flow</h1>
 <h2 id="abstract">Abstract</h2>
@@ -194,14 +236,42 @@ a file in the versions folder to see a release vote.</p>
 <h2 id="conclusions">Conclusions</h2>
 <p>There are no conclusions, because this is a test.</p>
 <h2 id="reviews-and-verifications">Reviews and verifications</h2>
-<p>None yet.</p>
-<h2 id="human-review-and-verification-toward-authorship">Human review
-and verification toward authorship</h2>
+<h3
+id="review-15-human-review-andrew-chen-chen1764gmail.com">2026-12-20-review-15
+(human review, Andrew Chen <a href="mailto:chen1764@gmail.com"
+class="email">chen1764@gmail.com</a>)</h3>
+<p>Wow this paper really sucks</p>
+<h2 id="signed-human-reviews-and-checks">Signed human reviews and
+checks</h2>
 <p>Reviews are suggestions: nobody has to act on them, and they never
-block a change. Each person below signed a substantial review or a check
-of the numbers with their name, which counts toward authorship under
-this repository’s rules. The people involved still agree the author list
-under the venue’s rules.</p>
-<p>None yet.</p>
+block a change. Each person below signed a review or a check of the
+numbers with their name. Being listed guarantees nothing: the people
+involved negotiate authorship among themselves, under the venue’s rules,
+and it reflects only human contribution.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Person</th>
+<th>Contribution</th>
+<th>Date</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Andrew Chen <a href="mailto:chen1764@gmail.com"
+class="email">chen1764@gmail.com</a></td>
+<td>human review</td>
+<td>2026-12-20</td>
+<td>the whole manuscript</td>
+</tr>
+</tbody>
+</table>
 </body>
 </html>

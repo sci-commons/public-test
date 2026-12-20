@@ -71,9 +71,9 @@ The checks don't certify that anything here is correct, original or reviewed.
 
 Built from [`manuscripts/`](manuscripts/README.md) by the Manuscripts action. Each opens on its living draft, which links to every frozen version, DOCX and PDF, its discussion and the review form.
 
-### Pending human review
+### Human reviewed
 
-- [TEST: a trial run of the manuscript flow](https://sci-commons.github.io/public-test/manuscripts/P-0001-test-run/) (P-0001 · AI-written · no version yet · [discussion](https://github.com/sci-commons/public-test/discussions/12))
+- [TEST: a trial run of the manuscript flow](https://sci-commons.github.io/public-test/manuscripts/P-0001-test-run/) (P-0001 · AI-written · no version yet · [discussion](https://github.com/sci-commons/public-test/discussions/12) · reviewed by Andrew Chen)
 
 <!-- MANUSCRIPTS LIST END -->
 
