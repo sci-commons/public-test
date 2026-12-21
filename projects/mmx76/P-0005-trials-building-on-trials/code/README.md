@@ -18,12 +18,15 @@ python3 m1_outcomes.py   work/m1_main.pkl main work/pairs_main.tsv work/val_rati
 python3 m1_outcomes.py   work/m1_main.pkl S1 work/pairs_S1.tsv   # S3 and S5 the same way; S2, S4, S6 from their own build with "main"
 Rscript m1_models.R      work/pairs_main.tsv main 1             # H2 and H3; one fit per sample
 python3 m2_cumulative.py <clone of github.com/wviechtb/metadat at 87ece4b> work/m2_results.tsv
+python3 m2_review_checks.py <same metadat clone> work/m2_checks.tsv   # exploratory, added after the AI review (Table 6)
 ```
 
 Versions used: Python 3.13 with numpy 2.5, pandas 3.0, scipy 1.18 and pyreadr; R 4.3.3 with lme4 1.1-35.1.
 Records were downloaded once, on 2026-12-21 between 06:21 and 06:24 UTC; OpenAlex was queried between 06:25 and 06:35 UTC the same day. Rerunning on a later date gives a slightly different sample.
 
 ## Checks run
+
+- `m2_review_checks.py` (added 2026-12-21, after the AI review; not pre-registered) imports the functions of `m2_cumulative.py` unchanged; `m2_cumulative.py` gained only a `main()` guard, and its output was compared byte for byte with the first run.
 
 - `m2_cumulative.py` reproduces the standard two-sided Lan-DeMets O'Brien-Fleming boundaries for five equally spaced looks (4.877, 3.357, 2.680, 2.290, 2.031), and prints them at the end of every run.
 - `parse_ctgov.py` lists the 22 excluded intervention terms that occur in the download; all 22 do.

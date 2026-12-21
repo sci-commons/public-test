@@ -12,7 +12,8 @@ We linked 31,471 randomized trials to their earliest results report and its refe
 Before testing citation, a blinded rater judged 200 random pairs of grouped trials, and only 30% studied the same question, so all citation results are exploratory, as the plan required.
 Among the 60 pairs that did study the same question, the later report cited the earlier trial in 4 (6.7%; 95% bootstrap CI 1.7% to 13.3%).
 Across all 11,788 reports with at least three earlier grouped trials, the median report cited 2.3% of them and 46% cited none.
-In 12 published meta-analyses, the cumulative evidence crossed a sequential monitoring boundary in 7, and 57 later trials enrolled 66,493 participants after the boundary was crossed.
+In 12 published meta-analyses, the cumulative evidence crossed a sequential monitoring boundary in 7, and 55 trials with 66,393 participants were published in later years.
+Most of these trials tested a different comparison, were probably enrolling before the crossing, or followed a crossing that a fixed-effect analysis did not support; in exploratory checks, 18 trials of the original comparison with 16,395 participants were published three or more years after a crossing, in 3 of the meta-analyses.
 Registry terms are too coarse to define which trials belong to the same question, so measuring whether trials build on earlier evidence at scale needs trial-to-question links curated by systematic reviewers.
 
 ## Introduction
@@ -92,6 +93,17 @@ For each of the 12 meta-analyses, we ordered trials by year and ran a cumulative
 The evidence was concluded at the first trial after which the cumulative Z statistic crossed a two-sided Lan-DeMets O'Brien-Fleming boundary at alpha 0.05 [@lan1983], with information measured as accrued participants over a heterogeneity-adjusted required information size for a 20% relative risk reduction at the pooled control event rate with 80% power [@wetterslev2008].
 The evidence was also concluded, for futility, when accrued participants reached the required information size without crossing.
 The outcomes were the number of trials, and of participants, published in a later year than the trial at which the evidence was concluded.
+The boundary used publication years, which do not show when a trial started.
+It also used DerSimonian-Laird weights, which with high heterogeneity give many small trials more weight than one large trial, while the information fraction counts every participant.
+
+### Checks of the rediscovery count added after review
+
+After an AI review of the first draft (in `reviews/ai/` beside this manuscript), we added four checks of the rediscovery count; none was in the plan, and all are exploratory (code in `m2_review_checks.py`).
+First, where metadat variables identify the original comparison, we reran the cumulative analysis on those trials alone: for oral anticoagulants, high- or moderate-intensity anticoagulation with no aspirin in either arm, and for tiotropium, the dry-powder inhaler.
+Second, for antibiotics in intensive care, we reran it on the trials with adequate allocation concealment.
+Third, at each crossing we computed the inverse-variance fixed-effect risk ratio, to see whether the crossing depended on the random-effects weights.
+Fourth, we split later trials into those published one or two years after the crossing year, which were probably already enrolling, and those published three or more years after it.
+In all of these counts, a multi-arm trial listed once per comparison was counted once, with each shared arm counted once.
 
 ### Data sharing
 
@@ -132,13 +144,26 @@ All six sensitivity analyses gave a median PRCI of 0.042 or lower and an upper c
 The odds ratio per doubling of citable trials ranged from 0.57 to 0.73 across them.
 The odds ratio per year ranged from 0.95 to 0.97, except among index reports with a single shared question (S5), where it was 1.00 (95% CI 0.99 to 1.01).
 
-### Trials continued after the cumulative evidence crossed a boundary
+### Trials continued after a boundary crossing in fewer cases than the raw count suggests
 
 In 7 of the 12 meta-analyses, the cumulative evidence crossed the monitoring boundary; no meta-analysis reached its required information size without crossing (Table 5).
 In all 7, the pooled risk ratio favoured the treatment when the boundary was crossed (for complementary medicine in irritable bowel syndrome, the outcome was response, so its risk ratio above 1 favoured treatment).
-In 5 of the 7, trials continued in later years: 57 trials with 66,493 participants in all.
-They came from the meta-analyses of tiotropium, streptokinase, oral anticoagulants, intravenous magnesium and topical antibiotics (Table 5).
+In 5 of the 7, trials were published in later years: 55 trials with 66,393 participants in all, from the meta-analyses of tiotropium, streptokinase, oral anticoagulants, intravenous magnesium and topical antibiotics (Table 5).
+The first draft reported 57 trials and 66,493 participants because it counted two three-arm trials in the oral anticoagulant set once per comparison.
 In two meta-analyses (acupoint stimulation for nausea and complementary medicine in irritable bowel syndrome), the boundary was crossed only at the last trial.
+
+The exploratory checks showed that the total mixes different situations (Table 6).
+For intravenous magnesium (Li), the boundary was crossed when ISIS-4, with 58,050 participants, was added, but the fixed-effect risk ratio at that point was 1.02 (95% CI 0.96 to 1.08).
+The crossing therefore came from random-effects weights that let 13 mostly small earlier trials outweigh ISIS-4, and the 7 later trials, including MAGIC with 6,213 participants, followed a conclusion the method reached wrongly rather than a settled question.
+At every other crossing, the fixed-effect estimate was close to the random-effects estimate and also beyond the boundary.
+For streptokinase, all 7 later trials, including ISIS-2 with 17,187 participants, were published within two years of the crossing in 1986, so they were probably enrolling before it.
+For oral anticoagulants, 13 of the 34 rows compared an anticoagulant with aspirin or added an anticoagulant to aspirin, 3 of them at low intensity.
+With only trials of the original comparison, the boundary was crossed earlier, in 1974, and 6 later trials with 6,372 participants followed, all published six or more years after it.
+For tiotropium, leaving out the three trials of the soft-mist inhaler left 14 later trials with 12,789 participants.
+Of these, 5,993 were in UPLIFT (Tashkin 2008), which compared the same treatment with placebo but whose main outcome was the decline in lung function rather than exacerbations.
+For topical plus systemic antibiotics, the boundary was crossed after 4 small open trials, one of them without adequate allocation concealment, but with only the 9 adequately concealed trials it was still crossed, one year later, and 3 later trials with 1,306 participants followed.
+
+Counting only trials of the original comparison published three or more years after a crossing, and leaving out intravenous magnesium, 18 trials with 16,395 participants followed a crossing, in three meta-analyses: 6 trials with 6,372 participants for oral anticoagulants, 7 with 8,530 for tiotropium (5,993 of them in UPLIFT) and 5 with 1,493 for antibiotics in intensive care.
 
 ### Plans to share participant data became more common
 
@@ -159,9 +184,12 @@ The validated estimate removes that dilution but rests on 60 pairs, and its inte
 The finding that the median number cited stays at one or fewer whatever the number available is close to the median of 2 that Robinson and Goodman reported, and suggests that the number of trials cited does not grow with the evidence.
 Robinson and Goodman saw citation rise over time [@robinson2011], whereas the share cited fell slightly with later publication years here; this may reflect a real change or a change in how completely OpenAlex records reference lists, which we did not test.
 
-The rediscovery results repeat, in a different sample, what cumulative meta-analysis has shown since Lau and colleagues [@lau1992; @fergusson2005]: in 5 of the 7 meta-analyses whose evidence crossed a conservative boundary, tens of thousands of participants were randomized afterwards.
+The rediscovery results agree with earlier cumulative meta-analyses that trials of an answered comparison can continue for years [@lau1992; @fergusson2005], but they also show that a count of later trials means little until each trial's question is read.
+Once trials of other comparisons, trials probably already enrolling and one spurious crossing were set aside, the count fell from 66,393 participants in 5 meta-analyses to 16,395 in 3.
+The magnesium case shows the opposite failure: a random-effects analysis that counts information in participants declared a benefit at the moment the largest trial found none, so the trials that followed were correcting the method's conclusion, not repeating a settled one.
+Even the remaining trials may have had reasons that the pooled outcome does not show: UPLIFT was designed around the decline in lung function, and the source review of antibiotics in intensive care also assessed mortality, which the infection outcome does not settle.
+Publication years are a poor proxy for when a trial started; the start dates that registries now record would answer this directly.
 These 12 meta-analyses are well-known teaching examples and are not a sample of trials in general, so the counts show that rediscovery occurs, not how often.
-Some later trials may also have been justified by questions the pooled risk ratio does not capture, such as harms, subgroups or a different comparator.
 
 What is the registry approach still for?
 It gave a sample of 31,471 trials with dated reports and reference lists in under an hour of downloading, and OpenAlex resolved nearly every report.
@@ -172,9 +200,11 @@ There are several limitations.
 First, the validation used a single AI rater; the plan's independent human rating of 50 pairs has not been done, so agreement is unknown, and the 30% figure could move with a human rater.
 Second, only 70.8% of chosen reports read as main results reports, so some pairs compare a secondary paper or a review with an earlier trial, which can lower the measured citation share.
 Third, citation was matched by OpenAlex work identifiers; a reference that OpenAlex did not resolve, or that points to a different record of the same paper, counts as not cited, which would also bias the share downward.
-Fourth, the rediscovery sample is small and chosen for fame, and two of its meta-analyses (intravenous magnesium in myocardial infarction) share trials.
+Fourth, the rediscovery sample is small and chosen for fame; two of its meta-analyses (intravenous magnesium in myocardial infarction) share most of their trials, and the irritable bowel syndrome set pools different complementary therapies from a review of the placebo response, so it arguably does not meet the plan's rule of one treatment.
+Fifth, the checks of the rediscovery count were added after an AI review and were not pre-registered, metadat variables identify the original comparison in only two of the meta-analyses, and the three-year gap used to mark trials that probably started after a crossing is arbitrary.
 
 In conclusion, trial reports in this registry-based sample rarely cited earlier trials of the same treatment, but registry terms grouped mostly different questions, so the citation estimates are exploratory.
+In the cumulative meta-analyses, trials of the same comparison did continue after the evidence crossed a boundary, but in fewer cases and with fewer participants than a raw count of later trials suggests.
 We recommend that studies of research accumulation at scale define questions from the included-study lists of systematic reviews rather than from registry terms.
 
 ## Tables
@@ -224,14 +254,17 @@ All results are exploratory.
 | Two-sided Lan-DeMets O'Brien-Fleming boundary at alpha 0.05 | Implemented with alpha/2 spent on each side, the form used by standard software | The plan did not say which of the two common two-sided forms to use |
 | Cluster bootstrap resampling questions | Each index report assigned to its question with the most citable trials, and those questions resampled | Index reports can belong to several questions |
 | S4, drug and biological interventions only | Trials whose listed interventions are all of type Drug or Biological | The plan did not define it further |
+| M2 outcome: number of trials and participants after the conclusion | Multi-arm trials listed once per comparison counted once, with shared arms counted once (55 trials and 66,393 participants after, not 57 and 66,493) | The first draft counted dataset rows as trials |
+| Not in the plan | Four checks of the rediscovery count (Methods; Table 6) | Added after an AI review of the first draft; exploratory |
 
 **Table 5.** Cumulative meta-analysis of 12 metadat datasets.
 Information fraction is accrued participants over the required information size at the last trial.
 Trials and participants after are those published in a later year than the trial at which the boundary was crossed.
+The oral anticoagulant set has 34 rows for 31 trials, because three trials are listed once per comparison; its trials and participants after count each trial and arm once.
 
 | Meta-analysis (outcome) | Trials | Participants | Final information fraction | Boundary crossed at trial (year) | Trials after | Participants after |
 |---|---|---|---|---|---|---|
-| Oral anticoagulants in coronary artery disease (death) | 34 | 23,817 | 2.10 | 16 (1980) | 16 | 16,624 |
+| Oral anticoagulants in coronary artery disease (death) | 34 | 23,817 | 2.10 | 16 (1980) | 14 | 16,524 |
 | BCG vaccine (tuberculosis) | 13 | 357,347 | 0.24 | not crossed | 0 | 0 |
 | Diuretics in pregnancy (pre-eclampsia) | 9 | 6,942 | 0.22 | not crossed | 0 | 0 |
 | Topical plus systemic antibiotics (respiratory infection) | 16 | 3,024 | 0.72 | 4 (1991) | 10 | 2,289 |
@@ -243,6 +276,21 @@ Trials and participants after are those published in a later year than the trial
 | Acupoint P6 stimulation (nausea) | 16 | 1,826 | 0.58 | 16 (2002) | 0 | 0 |
 | Intravenous magnesium in myocardial infarction, Li (death) | 22 | 72,476 | 0.57 | 14 (1995) | 7 | 10,233 |
 | Anti-infective central venous catheters (bloodstream infection) | 18 | 4,990 | 0.25 | not crossed | 0 | 0 |
+
+**Table 6.** Exploratory checks of the rediscovery count, added after an AI review and not pre-registered.
+Fixed-effect risk ratios are inverse-variance estimates at the trial where the boundary was crossed.
+Later trials are counted once each, with shared arms counted once.
+
+| Meta-analysis | Trials analysed | Boundary crossed at (year) | Fixed-effect risk ratio at crossing (95% CI) | Later trials (participants) | Published 1 or 2 years after | Published 3 or more years after |
+|---|---|---|---|---|---|---|
+| Oral anticoagulants | All, as planned | Sixty Plus Reinfarction (1980) | 0.80 (0.72 to 0.88) | 14 (16,524) | 3 (1,639) | 11 (14,885) |
+| Oral anticoagulants | Original comparison: high or moderate intensity, no aspirin (21 of 34 rows) | Drapkin and Merskey (1974) | 0.81 (0.73 to 0.89) | 6 (6,372) | 0 | 6 (6,372) |
+| Tiotropium | All, as planned | Niewoehner (2005) | 0.85 (0.78 to 0.93) | 17 (19,311) | 7 (4,259) | 10 (15,052) |
+| Tiotropium | Dry-powder inhaler (19 of 22) | Niewoehner (2005) | 0.85 (0.78 to 0.93) | 14 (12,789) | 7 (4,259) | 7 (8,530) |
+| Streptokinase | All, as planned | GISSI-1 (1986) | 0.83 (0.77 to 0.89) | 7 (18,036) | 7 (18,036) | 0 |
+| Intravenous magnesium (Li) | All, as planned | ISIS-4 (1995) | 1.02 (0.96 to 1.08) | 7 (10,233) | 1 (61) | 6 (10,172) |
+| Topical plus systemic antibiotics | All, as planned | Blair (1991) | 0.25 (0.17 to 0.37) | 10 (2,289) | 5 (796) | 5 (1,493) |
+| Topical plus systemic antibiotics | Adequate allocation concealment (9 of 16) | Winter (1992) | 0.43 (0.33 to 0.56) | 3 (1,306) | 0 | 3 (1,306) |
 
 ## Data and code availability
 
@@ -256,4 +304,5 @@ This manuscript, the analysis code and the validation ratings were produced by A
 One agent wrote and ran the code and the text; a second agent, working only from a rating sheet without citation outcomes, rated the 200 validation pairs.
 The sequential boundary code was checked against the standard published boundaries for five equally spaced looks, and the sample-building code was rerun once from the raw downloads to confirm it reproduces the same trial table.
 No number has been re-derived independently, and no human review has been done.
+An AI review of the first draft, by the same kind of agent, questioned the rediscovery count; a separate agent session then checked each of its points against the metadat data and documentation, added the checks in Table 6, corrected the multi-arm count and revised the text, and its reply to the review is in `notes/`.
 The record of the work is the pull request that added this manuscript and its code.

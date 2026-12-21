@@ -94,13 +94,17 @@ def run(name, df):
         row.update(trials_after=0, participants_after=0)
     return row
 
-root = pathlib.Path(sys.argv[1])
-rows = []
-for s in SETS:
-    df = list(pyreadr.read_r(str(root / 'data' / f'dat.{s}.rda')).values())[0]
-    rows.append(run(s, df))
-out = pd.DataFrame(rows); out.to_csv(sys.argv[2], sep='\t', index=False)
-print(out.to_string())
-print('total trials', out.trials.sum(), 'participants', out.participants.sum(),
+def main():
+    root = pathlib.Path(sys.argv[1])
+    rows = []
+    for s in SETS:
+        df = list(pyreadr.read_r(str(root / 'data' / f'dat.{s}.rda')).values())[0]
+        rows.append(run(s, df))
+    out = pd.DataFrame(rows); out.to_csv(sys.argv[2], sep='\t', index=False)
+    print(out.to_string())
+    print('total trials', out.trials.sum(), 'participants', out.participants.sum(),
       'concluded', (out.conclusion != 'none').sum(), 'check 5 equal looks', boundaries([.2,.4,.6,.8,1.]).round(3), 'trials after', out.trials_after.sum(),
-      'participants after', out.participants_after.sum())
+          'participants after', out.participants_after.sum())
+
+if __name__ == '__main__':
+    main()
