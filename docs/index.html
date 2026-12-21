@@ -19,9 +19,7 @@
   ul.ms { list-style: none; padding: 0; margin: 0; }
   ul.ms li { margin: .6rem 0; }
   .meta { color: var(--muted); font-size: .9rem; }
-  .controls label { margin-right: .8rem; white-space: nowrap; }
   a.prereg { font-size: .85rem; white-space: nowrap; }
-  .controls select { font: inherit; max-width: 12rem; }
   .badge { display: inline-block; margin: .15rem .3rem .25rem 0; padding: .05rem .55rem; border-radius: 1rem;
            border: 1px solid var(--accent); font-size: .82rem; text-decoration: none; }
   a.vote { display: inline-block; min-height: 2.75rem; min-width: 5.5rem; box-sizing: border-box; padding: .6rem .8rem;
@@ -44,14 +42,14 @@
   <li><b>No data allowed.</b> Share no result that a dataset's terms don't allow; datasets whose results may not be shared are on <a class="repo" data-path="/blob/main/datasets/README.md" href="#">the restricted list</a>.</li>
   <li><b>Authorship is optional.</b> Research is its own reward. Whoever starts a manuscript is its corresponding author and decides co-authorship based on contributions. Authors answer only for versions they post as preprints or publish, not drafts or other releases.</li>
   <li><b>We trust people.</b> No one leads or owns anything here: whoever starts a manuscript decides its authors and releases, contributors vote on the rules, and everything else is up to journal and data repository policies. Automatic checks exist catch mistakes, not to replace trust.</li>
-  <li><b>Some changes need a second person.</b> Your first change and starting a new manuscript need a yes from another contributor, or 72 hours with no objection. Changing the rules takes a vote: at least 5 contributors over 7 days, with more yes than no (<a class="repo" data-path="/blob/main/GOVERNANCE.md" href="#"><code>GOVERNANCE.md</code></a>).</li>
+  <li><b>Some changes need a second person.</b> Your first change and starting a new manuscript need a yes from another contributor, or 7 days with no objection. Changing the rules takes a vote: at least 5 contributors over 7 days, with more yes than no (<a class="repo" data-path="/blob/main/GOVERNANCE.md" href="#"><code>GOVERNANCE.md</code></a>).</li>
 </ol>
 <!-- README TOP END -->
 
 <h2>Ask a question</h2>
 <p>One research question, in one line. It's anonymous: no name, no email, no account. A light check sets aside spam before it reaches the list.</p>
 <form id="idea-form" hidden>
-  <input id="idea-q" maxlength="300" required placeholder="Does sleep change cortical thickness?" style="width:100%;padding:.5rem;font:inherit;box-sizing:border-box">
+  <input id="idea-q" maxlength="300" required placeholder="Do sloths sleep upside down?" style="width:100%;padding:.5rem;font:inherit;box-sizing:border-box">
   <input name="website" id="idea-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
   <p><button type="submit">Share</button> <span id="idea-msg" class="meta"></span></p>
 </form>
@@ -98,15 +96,32 @@ How each hypothesis is tested, and what result would count as support or as no s
 <div id="preregs"><p class="meta">Loading…</p></div>
 
 <h2>Manuscripts</h2>
-<p>Each manuscript is one living file, edited by anyone through pull requests, and a question can have several. Each opens on its living draft, rebuilt on every merge, with every released version frozen beside it, and DOCX and PDF. Reviews are suggestions that nobody has to follow. Nothing guarantees authorship: the people involved negotiate it, it reflects only human contribution, and a fully AI-written manuscript has no authors.</p>
+<p>Each manuscript is one living file, edited by anyone through pull requests, and a question can have several. Each opens on its living draft, rebuilt on every merge, with every released version frozen beside it, and DOCX and PDF. Reviews are suggestions that nobody has to follow. Authorship is optional: whoever starts a manuscript decides its co-authors, only people are authors, and a fully AI-written manuscript has no authors.</p>
+<p><a id="start-ms" href="https://github.com/sci-commons/sci-commons/new/main/manuscripts">Start a manuscript</a> <span class="meta">with a question's number; you become its corresponding author.</span></p>
+<textarea id="ms-template" hidden><!-- README MSTEMPLATE START -->
+# A short title for the manuscript
+
+Question: P-NNNN
+Corresponding author: Your Name &lt;you@example.org&gt; (@your-github-account)
+
+&lt;!-- The corresponding author is whoever starts the manuscript. Your name and email are public. You decide
+co-authorship, and you answer only for versions you post as preprints or publish, not for drafts. --&gt;
+
+What this manuscript sets out to answer, in a sentence or two.
+
+## Pre-registrations it reports
+
+&lt;!-- One line per pre-registration this manuscript reports, as its folder, for example
+projects/ada/P-0001-plan. Add more at any time, including ones from other questions. --&gt;
+<!-- README MSTEMPLATE END --></textarea>
 <div id="manuscripts"><p class="meta">Loading…</p></div>
 
 <h2>Contribute</h2>
 <!-- README CONTRIBUTE START -->
 <div class="agent">
 <h3 style="margin-top:0">Tell your agent</h3>
-<p>Paste this into any AI agent that can use GitHub. No sign-up and no special tools: the rules are one public file.</p>
-<pre id="agent-prompt">Read https://github.com/sci-commons/sci-commons/blob/main/AGENTS.md and follow it. Then help me contribute to Scientific Commons: fork the repository, pick a question from its priorities list (or the one I name), work only in projects/&lt;my GitHub name&gt;/, keep any data on my computer, and open a pull request that says "Written by: AI". If a check fails, fix it or tell me why.</pre>
+<p>Paste this into any AI agent that can use GitHub, with a question's number.</p>
+<pre id="agent-prompt">Read https://github.com/sci-commons/sci-commons/blob/main/AGENTS.md and help me with question P-</pre>
 <button id="agent-copy" type="button">Copy</button>
 </div>
 
@@ -117,16 +132,12 @@ How each hypothesis is tested, and what result would count as support or as no s
 </ul>
 <p><b>With a free GitHub account, all in your browser</b></p>
 <ul>
-  <li><b>Vote on questions.</b> Press the 👍 button beside a question on the website, then 👍 on the GitHub page that opens. Votes order the list.</li>
-  <li><b>Review a manuscript.</b> Use the review link on its web page. Write a few lines, or attach a Word or PDF file with your comments, charts and tables included. Your name and email go on it, and both are public. Reviews are suggestions: nobody has to act on them. A signed review is listed on the manuscript, and the people involved decide whether it plays a part in authorship.</li>
-  <li><b>Talk it over.</b> Every question and manuscript has a discussion, and a manuscript can link more than one. Say what you'd like to do there. To hear about changes, press <b>Watch</b> on the repository's GitHub page.</li>
-  <li><b>Suggest an edit.</b> Anyone can edit a manuscript. Press <b>Suggest an edit</b> on its page. GitHub opens the text in its editor: keep one sentence per line, press <b>Propose changes</b>, and fill in the Written by line (AI, human or mixed; it's on trust). It merges once the checks pass; your very first change to the repository waits for a yes from another contributor, or 72 hours with no objection. If two edits clash, GitHub's <b>Resolve conflicts</b> editor fixes it, and disagreements go to the discussion.</li>
-  <li><b>Undo a change.</b> Comment <code>/revert</code> on any merged pull request, and a link to open the undo appears.</li>
-  <li><b>Vote.</b> The website lists pull requests <b>waiting for your vote</b>. Open one, press <b>Review changes</b>, then <b>Approve</b> for yes or <b>Request changes</b> for no. Your vote counts once you've had a change merged.</li>
-  <li><b>Start a manuscript.</b> Copy the template in <code>.github/manuscript-template/</code> into <code>manuscripts/P-NNNN-&lt;name&gt;/</code> and put your name, email and GitHub account on the Corresponding author line. You decide its co-authors (see <a class="repo" data-path="/blob/main/manuscripts/README.md" href="#">Deciding authors</a>), and you answer only for versions you post as preprints or publish. A new manuscript waits for one yes, or 72 hours with no objection.</li>
-  <li><b>Release a version.</b> The corresponding author presses <b>Release this draft</b> on the manuscript's page; it merges once the checks pass. Each version stays frozen on the website, with what changed since the one before.</li>
-  <li><b>Mark a preprint or publication.</b> Once a version is out, the corresponding author presses <b>Mark preprint</b> or <b>Mark published</b> on the page and fills in where it went.</li>
+  <li><b>Vote</b> on a question with its 👍 button, and on rule changes from the list of pull requests waiting for your vote.</li>
+  <li><b>Pre-register</b> an answer, or <b>Start a manuscript</b> with just the question's number.</li>
+  <li>On a manuscript's page, <b>Suggest an edit</b>, <b>Review</b> it (your name and email are public), <b>Release</b> a version or <b>Mark</b> a preprint.</li>
+  <li><b>Talk it over</b> in each question's discussion, and comment <code>/revert</code> on a merged pull request to undo it.</li>
 </ul>
+<p>Each button opens GitHub with the form filled in, so you just press Propose. <a class="repo" data-path="/blob/main/manuscripts/README.md" href="#">The manuscripts guide</a> has the details.</p>
 <p><b>With an AI agent, or if you know git</b></p>
 <p>Tell your agent to "read AGENTS.md" and what you want, and it can do any of these, or the steps above, for you.</p>
 <ul>
@@ -229,6 +240,28 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
     return a;
   }
 
+  // "Start a manuscript": asks for the question's number and the person's account, then opens GitHub's editor
+  // with the template's README.md filled in. They can rename the folder there before pressing Propose.
+  const msTemplate = (document.getElementById("ms-template") || {}).value || "";
+  const startMs = document.getElementById("start-ms");
+  if (startMs) {
+    startMs.href = "https://github.com/" + repo + "/new/main/manuscripts";
+    startMs.addEventListener("click", ev => {
+      ev.preventDefault();
+      const m = (window.prompt("Which question? Its number, like P-0005:") || "").trim().match(/^P?-?0*(\d{1,4})$/i);
+      if (!m) return;
+      const id = "P-" + m[1].padStart(4, "0");
+      const who = (window.prompt("Your GitHub account name (you become the corresponding author):") || "").trim().replace(/^@/, "");
+      if (!/^[A-Za-z0-9-]{1,39}$/.test(who)) return;
+      const body = msTemplate.replace(/<!-- README MSTEMPLATE (START|END) -->\n?/g, "").trim()
+        .replace("Question: P-NNNN", () => "Question: " + id)
+        .replace("(@your-github-account)", () => "(@" + who + ")") + "\n";
+      const day = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+      const path = encodeURIComponent(id + "-draft-" + day + "/README.md");
+      window.open("https://github.com/" + repo + "/new/main/manuscripts?filename=" + path + "&value=" + encodeURIComponent(body), "_blank", "noopener");
+    });
+  }
+
   const ideas = document.getElementById("ideas");
   try {
     const data = await getJSON("priorities.json");
@@ -259,22 +292,6 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
     ideas.replaceChildren(tr);
   }
 
-  // Filter controls for a list: each def is [key, label, [[value, text], ...]]; the first option is the default.
-  function controls(defs, redraw) {
-    const bar = el("p", "", "meta controls"), state = {};
-    for (const [key, label, options] of defs) {
-      if (options.length < 2) continue;
-      const sel = el("select");
-      sel.setAttribute("aria-label", label);
-      for (const [value, text] of options) { const o = el("option", text); o.value = value; sel.append(o); }
-      state[key] = options[0][0];
-      sel.addEventListener("change", () => { state[key] = sel.value; redraw(); });
-      const lab = el("label", label + " ");
-      lab.append(sel);
-      bar.append(lab, " ");
-    }
-    return [bar, state];
-  }
   // Groups items under their question, sorts within each group and orders groups by their first item.
   function grouped(items, keyOf, compare) {
     const groups = {};
@@ -286,7 +303,6 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
   let questions = {}, questionItems = [];
   try { questionItems = (await getJSON("priorities.json")).items; } catch (e) {}
   for (const it of questionItems) questions[it.id] = it.question;
-  const questionOptions = ids => [["", "All questions"], ...ids.sort().map(id => [id, id])];
 
   // Pre-registrations by question. Default: unfinished first (Planned, In progress, Reported), then newest.
   const preBox = document.getElementById("preregs");
@@ -297,18 +313,14 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
       if (/^projects\/[\w.-]+\/[\w.-]+$/.test(x.path) && x.status in stage) preItems.push({ ...x, question: it.id });
   if (!questionItems.length) preBox.replaceChildren(el("p", "The list appears after the first run of the Maintain action.", "meta"));
   else {
-    const [bar, st] = controls([
-      ["status", "Show", [["", "All"], ...Object.keys(stage).map(s => [s, s])]],
-      ["question", "Question", questionOptions([...new Set(preItems.map(x => x.question))])],
-    ], () => drawPre());
     const list = el("div");
-    preBox.replaceChildren(bar, list);
+    preBox.replaceChildren(list);
     function drawPre() {
       const byStatus = (a, b) => stage[a.status] - stage[b.status] || newer(a.locked, b.locked);
       const compare = byStatus;
-      const shown = preItems.filter(x => (!st.status || x.status === st.status) && (!st.question || x.question === st.question));
+      const shown = preItems;
       list.replaceChildren();
-      if (!shown.length) list.append(el("p", preItems.length ? "None match." : "No pre-registrations yet.", "meta"));
+      if (!shown.length) list.append(el("p", "No pre-registrations yet.", "meta"));
       for (const [id, xs] of grouped(shown, x => x.question, compare)) {
         list.append(el("h3", id + (questions[id] ? ": " + questions[id] : "")));
         const ul = el("ul");
@@ -329,21 +341,15 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
     const data = await getJSON("manuscripts/index.json");
     const rank = m => data.categories.indexOf(m.category);
     const all = data.manuscripts;
-    const [bar, st] = controls([
-      ["status", "Show", [["", "All"], ...data.categories.map(c => [c, c])]],
-      ["released", "Versions", [["", "Any"], ["yes", "Has a released version"], ["no", "No version yet"]]],
-      ["question", "Question", questionOptions([...new Set(all.map(m => m.question || ""))].filter(Boolean))],
-    ], () => drawMs());
     const list = el("div");
-    box.replaceChildren(...(all.length ? [bar, list] : [list]));
+    box.replaceChildren(list);
     function drawMs() {
       const byStatus = (a, b) => rank(a) - rank(b) || newer(a.started, b.started);
       const compare = byStatus;
       const has = m => (m.versions || []).length > 0;
-      const shown = all.filter(m => (!st.status || m.category === st.status) && (!st.question || m.question === st.question)
-                                   && (!st.released || (st.released === "yes") === has(m)));
+      const shown = all;
       list.replaceChildren();
-      if (!shown.length) list.append(el("p", all.length ? "None match." : "No manuscripts yet.", "meta"));
+      if (!shown.length) list.append(el("p", "No manuscripts yet.", "meta"));
       // Every manuscript for one question shows together, under that question.
       for (const [id, items] of grouped(shown, m => m.question || "", compare)) {
         list.append(el("h3", id ? id + (questions[id] ? ": " + questions[id] : "") : "Not yet tied to a question"));

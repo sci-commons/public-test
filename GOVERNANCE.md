@@ -12,7 +12,7 @@ A vote is a pull request review: **Approve** on the latest commit is a yes (a ne
 ## The rules
 
 1. **Everything else merges once the checks pass.** Your own work, other people's folders, questions, reviews, notes, the website's pages and any edit to a manuscript's text.
-2. **One yes.** Your very first change to the repository, and starting a new manuscript, each need a yes from one contributor other than you, or 72 hours with no objection.
+2. **One yes.** Your very first change to the repository, and starting a new manuscript, each need a yes from one contributor other than you, or 7 days with no objection.
 3. **The corresponding author decides releases.** Releasing a version (`versions/vN.md`), recording a preprint or publication (`status/`), and changing the corresponding author line all need the corresponding author: they open the pull request or approve it. If a manuscript names no corresponding author, these need one yes instead.
 4. **Rule changes take a vote.** Changes to `.github/` (workflows, templates, settings notes), `tools/` (the checks, the vote counter and the other actions), `relay/`, this file, `README.md`, `AGENTS.md`, the licences, `datasets/README.md`, and taking a name off either dataset list, `datasets/restricted.txt` or `datasets/no-ai.txt` (adding one merges once the checks pass). Contributors vote for 7 days, and the change passes with at least 5 votes and more yes than no. A passed vote adds the `infra` label, so the checks allow the files.
 5. **Anyone can undo.** Comment `/revert` on any merged pull request. A branch that undoes it appears, with a link that opens the undo as a pull request, and it goes through these same rules.

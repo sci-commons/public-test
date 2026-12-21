@@ -643,7 +643,7 @@ def links_html(folder, st, version=None):
     vs = [f'<a href="{up}">living draft</a>'] + [f'<a href="{up}{v}/">{v}</a>' for v in st["versions"]]
     about = ("Suggest an edit opens the text in GitHub's editor: keep one sentence per line, press Propose changes, "
              "and fill in the Written by line. Edits merge once the checks pass; a person's very first change to the "
-             "repository waits for a yes from another contributor, or 72 hours with no objection. Anyone can undo a "
+             "repository waits for a yes from another contributor, or 7 days with no objection. Anyone can undo a "
              "merged change by commenting /revert on its pull request. Cite as [@key] with the entry in "
              "references.bib. The corresponding author, who started the manuscript, releases versions and records "
              "preprints and publications; they answer only for those, not drafts. Reviews are suggestions: "

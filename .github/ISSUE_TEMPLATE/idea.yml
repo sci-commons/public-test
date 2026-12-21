@@ -10,6 +10,6 @@ body:
     id: question
     attributes:
       label: Question
-      placeholder: "Does sleep change cortical thickness?"
+      placeholder: "Do sloths sleep upside down?"
     validations:
       required: true

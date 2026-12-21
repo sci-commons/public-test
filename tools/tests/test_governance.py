@@ -136,12 +136,12 @@ class Decisions(unittest.TestCase):
         run(api)
         self.assertFalse(api.did("PUT", "/pulls/1/merge"))
 
-    def test_first_change_needs_one_yes_or_72_hours_with_no_objection(self):
+    def test_first_change_needs_one_yes_or_a_week_with_no_objection(self):
         files = [("added", "projects/zed/a.py")]
         self.assertFalse(run(FakeApi(files, author="zed", opened_hours=10))["passed"])
         self.assertTrue(run(FakeApi(files, author="zed", opened_hours=10, reviews=yes("bo")))["passed"])
-        self.assertTrue(run(FakeApi(files, author="zed", opened_hours=80))["passed"])
-        objected = run(FakeApi(files, author="zed", opened_hours=80, reviews=[review("bo", "CHANGES_REQUESTED")]))
+        self.assertTrue(run(FakeApi(files, author="zed", opened_hours=170))["passed"])
+        objected = run(FakeApi(files, author="zed", opened_hours=170, reviews=[review("bo", "CHANGES_REQUESTED")]))
         self.assertFalse(objected["passed"])
         self.assertIn("asked for changes", objected["reason"])
 
@@ -153,7 +153,7 @@ class Decisions(unittest.TestCase):
         files = [("added", "manuscripts/P-0009-new/README.md"), ("added", "manuscripts/P-0009-new/manuscript.md")]
         self.assertFalse(run(FakeApi(files, author="bo", opened_hours=10))["passed"])
         self.assertTrue(run(FakeApi(files, author="bo", opened_hours=10, reviews=yes("cy")))["passed"])
-        self.assertTrue(run(FakeApi(files, author="bo", opened_hours=80))["passed"])
+        self.assertTrue(run(FakeApi(files, author="bo", opened_hours=170))["passed"])
 
     def test_corresponding_author_releases_on_their_own_say(self):
         files = [("added", "manuscripts/P-0007-x/versions/v1.md")]

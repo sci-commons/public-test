@@ -7,7 +7,7 @@ The rules are in GOVERNANCE.md. In short:
   merged change with /revert;
 - one yes: an account's first change to the repository, and starting a new
   manuscript, each need an approval from one contributor other than the author,
-  or 72 hours with no objection;
+  or 7 days with no objection;
 - a manuscript's corresponding author (named in its README.md) decides its
   releases: adding versions/ or status/ files, or changing the corresponding
   author line, needs them as the author or an approval from them;
@@ -48,7 +48,7 @@ API = "https://api.github.com"
 CONTEXT = "Contributor vote"
 MARKER = "<!-- contributor-vote -->"
 REQUIRED_CHECKS = ("Folders, questions, pre-registrations, data and secrets", "Tool tests")
-YES_WAIT = dt.timedelta(hours=72)  # a first change or a new manuscript merges after this with no objection
+YES_WAIT = dt.timedelta(days=7)  # a first change or a new manuscript merges after this with no objection
 RULES_WAIT = dt.timedelta(days=7)  # a rules vote stays open this long
 RULES_VOTES = 5                    # and needs at least this many votes, with more yes than no
 RULE_FILES = {"README.md", "AGENTS.md", "GOVERNANCE.md", "LICENSE", "LICENSES.md", "datasets/README.md"}

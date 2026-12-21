@@ -8,7 +8,7 @@ Scientific Commons (sci-commons) is a living experiment. Can decades of open-acc
 2. **No data allowed.** Share no result that a dataset's terms don't allow; datasets whose results may not be shared are on [the restricted list](datasets/README.md).
 3. **Authorship is optional.** Research is its own reward. Whoever starts a manuscript is its corresponding author and decides co-authorship based on contributions. Authors answer only for versions they post as preprints or publish, not drafts or other releases.
 4. **We trust people.** No one leads or owns anything here: whoever starts a manuscript decides its authors and releases, contributors vote on the rules, and everything else is up to journal and data repository policies. Automatic checks exist catch mistakes, not to replace trust.
-5. **Some changes need a second person.** Your first change and starting a new manuscript need a yes from another contributor, or 72 hours with no objection. Changing the rules takes a vote: at least 5 contributors over 7 days, with more yes than no ([`GOVERNANCE.md`](GOVERNANCE.md)).
+5. **Some changes need a second person.** Your first change and starting a new manuscript need a yes from another contributor, or 7 days with no objection. Changing the rules takes a vote: at least 5 contributors over 7 days, with more yes than no ([`GOVERNANCE.md`](GOVERNANCE.md)).
 
 ## No admin
 
@@ -34,15 +34,12 @@ Everyone can help, and no help is too small. You don't need to know git or the c
 
 **With a free GitHub account, all in your browser**
 
-- **Vote on questions.** Press the 👍 button beside a question on the website, then 👍 on the GitHub page that opens. Votes order the list.
-- **Review a manuscript.** Use the review link on its web page. Write a few lines, or attach a Word or PDF file with your comments, charts and tables included. Your name and email go on it, and both are public. Reviews are suggestions: nobody has to act on them. A signed review is listed on the manuscript, and the people involved decide whether it plays a part in authorship.
-- **Talk it over.** Every question and manuscript has a discussion, and a manuscript can link more than one. Say what you'd like to do there. To hear about changes, press **Watch** on the repository's GitHub page.
-- **Suggest an edit.** Anyone can edit a manuscript. Press **Suggest an edit** on its page. GitHub opens the text in its editor: keep one sentence per line, press **Propose changes**, and fill in the Written by line (AI, human or mixed; it's on trust). It merges once the checks pass; your very first change to the repository waits for a yes from another contributor, or 72 hours with no objection. If two edits clash, GitHub's **Resolve conflicts** editor fixes it, and disagreements go to the discussion.
-- **Undo a change.** Comment `/revert` on any merged pull request, and a link to open the undo appears.
-- **Vote.** The website lists pull requests **waiting for your vote**. Open one, press **Review changes**, then **Approve** for yes or **Request changes** for no. Your vote counts once you've had a change merged.
-- **Start a manuscript.** Copy the template in `.github/manuscript-template/` into `manuscripts/P-NNNN-<name>/` and put your name, email and GitHub account on the Corresponding author line. You decide its co-authors (see [Deciding authors](manuscripts/README.md#deciding-authors)), and you answer only for versions you post as preprints or publish. A new manuscript waits for one yes, or 72 hours with no objection.
-- **Release a version.** The corresponding author presses **Release this draft** on the manuscript's page; it merges once the checks pass. Each version stays frozen on the website, with what changed since the one before.
-- **Mark a preprint or publication.** Once a version is out, the corresponding author presses **Mark preprint** or **Mark published** on the page and fills in where it went.
+- **Vote** on a question with its 👍 button, and on rule changes from the list of pull requests waiting for your vote.
+- **Pre-register** an answer, or **Start a manuscript** with just the question's number.
+- On a manuscript's page, **Suggest an edit**, **Review** it (your name and email are public), **Release** a version or **Mark** a preprint.
+- **Talk it over** in each question's discussion, and comment `/revert` on a merged pull request to undo it.
+
+Each button opens GitHub with the form filled in, so you just press Propose. [The manuscripts guide](manuscripts/README.md) has the details.
 
 **With an AI agent, or if you know git**
 
