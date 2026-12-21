@@ -259,7 +259,7 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
     ideas.replaceChildren(tr);
   }
 
-  // Sort and filter controls for a list: each def is [key, label, [[value, text], ...]]; the first option is the default.
+  // Filter controls for a list: each def is [key, label, [[value, text], ...]]; the first option is the default.
   function controls(defs, redraw) {
     const bar = el("p", "", "meta controls"), state = {};
     for (const [key, label, options] of defs) {
@@ -298,7 +298,6 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
   if (!questionItems.length) preBox.replaceChildren(el("p", "The list appears after the first run of the Maintain action.", "meta"));
   else {
     const [bar, st] = controls([
-      ["sort", "Sort by", [["status", "Status"], ["newest", "Newest"]]],
       ["status", "Show", [["", "All"], ...Object.keys(stage).map(s => [s, s])]],
       ["question", "Question", questionOptions([...new Set(preItems.map(x => x.question))])],
     ], () => drawPre());
@@ -306,7 +305,7 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
     preBox.replaceChildren(bar, list);
     function drawPre() {
       const byStatus = (a, b) => stage[a.status] - stage[b.status] || newer(a.locked, b.locked);
-      const compare = st.sort === "newest" ? (a, b) => newer(a.locked, b.locked) || byStatus(a, b) : byStatus;
+      const compare = byStatus;
       const shown = preItems.filter(x => (!st.status || x.status === st.status) && (!st.question || x.question === st.question));
       list.replaceChildren();
       if (!shown.length) list.append(el("p", preItems.length ? "None match." : "No pre-registrations yet.", "meta"));
@@ -331,7 +330,6 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
     const rank = m => data.categories.indexOf(m.category);
     const all = data.manuscripts;
     const [bar, st] = controls([
-      ["sort", "Sort by", [["status", "Status"], ["newest", "Newest"], ["updated", "Recently updated"], ["people", "Most contributors"]]],
       ["status", "Show", [["", "All"], ...data.categories.map(c => [c, c])]],
       ["released", "Versions", [["", "Any"], ["yes", "Has a released version"], ["no", "No version yet"]]],
       ["question", "Question", questionOptions([...new Set(all.map(m => m.question || ""))].filter(Boolean))],
@@ -340,9 +338,7 @@ function https(u) { return typeof u === "string" && u.startsWith("https://") ? u
     box.replaceChildren(...(all.length ? [bar, list] : [list]));
     function drawMs() {
       const byStatus = (a, b) => rank(a) - rank(b) || newer(a.started, b.started);
-      const compare = { status: byStatus, newest: (a, b) => newer(a.started, b.started) || byStatus(a, b),
-                        updated: (a, b) => newer(a.updated, b.updated) || byStatus(a, b),
-                        people: (a, b) => (b.contributors || 0) - (a.contributors || 0) || byStatus(a, b) }[st.sort] || byStatus;
+      const compare = byStatus;
       const has = m => (m.versions || []).length > 0;
       const shown = all.filter(m => (!st.status || m.category === st.status) && (!st.question || m.question === st.question)
                                    && (!st.released || (st.released === "yes") === has(m)));
