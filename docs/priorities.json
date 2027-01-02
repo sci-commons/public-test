@@ -501,8 +501,14 @@
      "path": "projects/mmx76/P-0018-health-measures",
      "user": "mmx76",
      "folder": "P-0018-health-measures",
-     "status": "Planned",
-     "results": [],
+     "status": "Results posted",
+     "results": [
+      {
+       "path": "projects/mmx76/P-0018-health-measures/RESULTS.md",
+       "user": "mmx76",
+       "added": "2027-01-02T14:45:48Z"
+      }
+     ],
      "manuscripts": [],
      "locked": "2027-01-02T11:02:17+00:00"
     },
