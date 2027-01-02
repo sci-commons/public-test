@@ -1,0 +1,8 @@
+people_are	outcome	people	events	weighted_rate
+built on	died10	7959	1363	0.129521
+built on	heart10	7959	411	0.0364273
+built on	died5	7959	610	0.0553903
+tested on	died10	6049	958	0.115201
+tested on	heart10	6049	267	0.0315296
+tested on	died5	6049	406	0.0479744
+later check	died5	10098	576	0.0455316

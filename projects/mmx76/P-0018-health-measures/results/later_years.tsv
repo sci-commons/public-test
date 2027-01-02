@@ -1,0 +1,6 @@
+comparison	first_people	second_people	first_share	second_share	difference	low	high	studies_where_first_wins	verdict
+H1: questions or exam, $1,000,000	2105	2000	0.0743306	0.0443276	0.030003	-0.000323372	0.0603293	0.947	unclear
+H1: questions or blood, $1,000,000	2105	1818	0.0743306	0.0878858	-0.0135552	-0.0467086	0.0195982	0.252	unclear
+H2: questions or basics, $100,000	210	222	-0.0429233	0.000264114	-0.0431874	-0.0762025	-0.0101724	0.652	second is better
+H3: questions and blood, or questions, $1,000,000	1739	2105	0.0988545	0.0743306	0.0245239	0.00592362	0.0431242	0.934	first is better
+H3: questions and blood, or questions and exam, $1,000,000	1739	1904	0.0988545	0.0753243	0.0235302	0.00137385	0.0456866	0.92	first is better

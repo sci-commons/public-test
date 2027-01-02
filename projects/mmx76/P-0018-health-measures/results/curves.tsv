@@ -1,0 +1,97 @@
+design	people	share_explained
+basics	60	0.0576871
+basics	80	0.0821609
+basics	100	0.098961
+basics	150	0.120373
+basics	220	0.130716
+basics	330	0.142298
+basics	500	0.149448
+basics	750	0.154341
+basics	1100	0.157855
+basics	1700	0.161145
+basics	2500	0.16267
+basics	4000	0.163738
+basics + questions	60	0.0898023
+basics + questions	80	0.0957522
+basics + questions	100	0.105912
+basics + questions	150	0.145423
+basics + questions	220	0.173728
+basics + questions	330	0.192903
+basics + questions	500	0.204885
+basics + questions	750	0.215676
+basics + questions	1100	0.220259
+basics + questions	1700	0.226261
+basics + questions	2500	0.230225
+basics + questions	4000	0.23313
+basics + exam	60	0.0318648
+basics + exam	80	0.0583589
+basics + exam	100	0.0775141
+basics + exam	150	0.105654
+basics + exam	220	0.123988
+basics + exam	330	0.139776
+basics + exam	500	0.151194
+basics + exam	750	0.159679
+basics + exam	1100	0.16599
+basics + exam	1700	0.17201
+basics + exam	2500	0.17578
+basics + exam	4000	0.178578
+basics + blood	60	0.0807311
+basics + blood	80	0.0957917
+basics + blood	100	0.110223
+basics + blood	150	0.133387
+basics + blood	220	0.156255
+basics + blood	330	0.175972
+basics + blood	500	0.189783
+basics + blood	750	0.200369
+basics + blood	1100	0.208715
+basics + blood	1700	0.215907
+basics + blood	2500	0.221624
+basics + blood	4000	0.225416
+basics + questions + exam	60	0.0922729
+basics + questions + exam	80	0.1112
+basics + questions + exam	100	0.11666
+basics + questions + exam	150	0.14704
+basics + questions + exam	220	0.173588
+basics + questions + exam	330	0.195399
+basics + questions + exam	500	0.209173
+basics + questions + exam	750	0.220063
+basics + questions + exam	1100	0.225363
+basics + questions + exam	1700	0.232291
+basics + questions + exam	2500	0.236815
+basics + questions + exam	4000	0.239871
+basics + questions + blood	60	0.106169
+basics + questions + blood	80	0.129946
+basics + questions + blood	100	0.149788
+basics + questions + blood	150	0.173132
+basics + questions + blood	220	0.184526
+basics + questions + blood	330	0.206594
+basics + questions + blood	500	0.222418
+basics + questions + blood	750	0.2326
+basics + questions + blood	1100	0.239353
+basics + questions + blood	1700	0.245407
+basics + questions + blood	2500	0.250672
+basics + questions + blood	4000	0.254383
+basics + exam + blood	60	0.0782185
+basics + exam + blood	80	0.0984729
+basics + exam + blood	100	0.114138
+basics + exam + blood	150	0.13261
+basics + exam + blood	220	0.153773
+basics + exam + blood	330	0.173601
+basics + exam + blood	500	0.189951
+basics + exam + blood	750	0.202759
+basics + exam + blood	1100	0.212212
+basics + exam + blood	1700	0.221052
+basics + exam + blood	2500	0.228029
+basics + exam + blood	4000	0.233103
+basics + questions + exam + blood	60	0.102247
+basics + questions + exam + blood	80	0.127509
+basics + questions + exam + blood	100	0.147358
+basics + questions + exam + blood	150	0.176068
+basics + questions + exam + blood	220	0.183168
+basics + questions + exam + blood	330	0.209905
+basics + questions + exam + blood	500	0.226975
+basics + questions + exam + blood	750	0.23831
+basics + questions + exam + blood	1100	0.244323
+basics + questions + exam + blood	1700	0.25074
+basics + questions + exam + blood	2500	0.256839
+basics + questions + exam + blood	4000	0.260339

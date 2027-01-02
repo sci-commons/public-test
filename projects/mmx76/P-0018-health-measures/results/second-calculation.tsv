@@ -1,0 +1,54 @@
+number	of	registered	second	second_same_shrinkage_range
+people	1999-2004	7959	7959	
+deaths	1999-2004	1363	1363	
+weighted rate	1999-2004	0.129521	0.129521	
+people	2005-2008	6049	6049	
+deaths	2005-2008	958	958	
+weighted rate	2005-2008	0.115201	0.115201	
+difference	H1: questions or exam, $1,000,000	0.0547314	0.055556	0.055556
+low	H1: questions or exam, $1,000,000	0.033831	0.034325	0.034325
+high	H1: questions or exam, $1,000,000	0.0756318	0.076786	0.076786
+difference	H1: questions or blood, $1,000,000	0.0121802	0.012813	0.012813
+low	H1: questions or blood, $1,000,000	-0.0118572	-0.011229	-0.011229
+high	H1: questions or blood, $1,000,000	0.0362177	0.036855	0.036855
+difference	H2: questions or basics, $100,000	0.0319699	0.035561	0.037319
+low	H2: questions or basics, $100,000	0.0180539	0.02044	0.022195
+high	H2: questions or basics, $100,000	0.0458858	0.050682	0.052443
+difference	H3: questions and blood, or questions, $1,000,000	0.0164682	0.018257	0.018257
+low	H3: questions and blood, or questions, $1,000,000	0.00337784	0.004461	0.004461
+high	H3: questions and blood, or questions, $1,000,000	0.0295586	0.032053	0.032053
+difference	H3: questions and blood, or questions and exam, $1,000,000	0.011287	0.01275	0.01275
+low	H3: questions and blood, or questions and exam, $1,000,000	-0.0028486	-0.002508	-0.002506
+high	H3: questions and blood, or questions and exam, $1,000,000	0.0254225	0.028007	0.028006
+share explained	$100,000 basics	0.132469	0.131433	0.131433
+C statistic	$100,000 basics	0.792126	0.792249	0.792249
+share explained	$100,000 basics+questions	0.16572	0.166994	0.168753
+C statistic	$100,000 basics+questions	0.821674	0.820504	0.820504
+share explained	$100,000 basics+exam	0.120231	0.120466	0.121143
+C statistic	$100,000 basics+exam	0.787944	0.786279	0.787101
+share explained	$100,000 basics+blood	0.142888	0.135686	0.142407
+C statistic	$100,000 basics+blood	0.803315	0.799647	0.800684
+share explained	$100,000 basics+questions+exam	0.156377	0.133848	0.158928
+C statistic	$100,000 basics+questions+exam	0.815383	0.811762	0.817072
+share explained	$100,000 basics+questions+blood	0.172209	0.094911	0.173156
+C statistic	$100,000 basics+questions+blood	0.822894	0.809914	0.82144
+share explained	$100,000 basics+exam+blood	0.134302	0.084804	0.132181
+C statistic	$100,000 basics+exam+blood	0.796374	0.790714	0.797902
+share explained	$100,000 basics+questions+exam+blood	0.173572	0.158988	0.175401
+C statistic	$100,000 basics+questions+exam+blood	0.818182	0.81718	0.820075
+share explained	$1,000,000 basics	0.161999	0.162251	0.162251
+C statistic	$1,000,000 basics	0.809389	0.808935	0.808935
+share explained	$1,000,000 basics+questions	0.228796	0.229734	0.229734
+C statistic	$1,000,000 basics+questions	0.850793	0.850702	0.850702
+share explained	$1,000,000 basics+exam	0.173926	0.174178	0.174178
+C statistic	$1,000,000 basics+exam	0.817655	0.817344	0.817344
+share explained	$1,000,000 basics+blood	0.216785	0.216921	0.216921
+C statistic	$1,000,000 basics+blood	0.839376	0.839112	0.839112
+share explained	$1,000,000 basics+questions+exam	0.234043	0.235241	0.235241
+C statistic	$1,000,000 basics+questions+exam	0.852942	0.852873	0.852873
+share explained	$1,000,000 basics+questions+blood	0.245748	0.247991	0.247991
+C statistic	$1,000,000 basics+questions+blood	0.858028	0.858139	0.858139
+share explained	$1,000,000 basics+exam+blood	0.220678	0.221143	0.221143
+C statistic	$1,000,000 basics+exam+blood	0.843081	0.842941	0.842941
+share explained	$1,000,000 basics+questions+exam+blood	0.250261	0.25233	0.25233
+C statistic	$1,000,000 basics+questions+exam+blood	0.859491	0.859334	0.859334
