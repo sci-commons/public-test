@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Correcting for multiple comparisons across regions in individual brain chart assessments</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms">
+<p class="crumb"><a href="../../">Scientific Commons</a> · Question P-0012</p>
+<p class="tags"><span>Living draft, rebuilt on every merge</span><span>AI-written</span><span>Pending human review</span></p>
+<div class="how"><p class="how-title">How this manuscript works</p>
+<div class="step"><a href="https://github.com/sci-commons/public-test/edit/main/manuscripts/P-0012-correct-individual-brain-chart-scores/manuscript.md">Suggest an edit</a><span><b>Edit:</b> Anyone can suggest an edit. It merges once the checks pass, and anyone can undo a merged change with /revert.</span></div>
+<div class="step"><a href="https://github.com/sci-commons/public-test/new/main/manuscripts/P-0012-correct-individual-brain-chart-scores/versions?filename=v1.md&amp;value=What%20v1%20holds%2C%20in%20a%20sentence%20or%20two%2C%20and%20what%20changed%20since%20the%20version%20before.%0A">Release this draft as v1</a><span><b>Release:</b> Anyone can propose a version; it&#x27;s released once another contributor says yes.</span></div>
+</div>
+<p class="actions"><a href="manuscript.docx" download="P-0012-correct-individual-brain-chart-scores.docx">DOCX</a> <a href="manuscript.pdf">PDF</a> <a href="https://github.com/sci-commons/public-test/issues/new?template=review.yml&amp;manuscript=P-0012-correct-individual-brain-chart-scores">Add a review</a></p>
+<p class="meta">Versions: <a href="">living draft</a> · <a href="https://github.com/sci-commons/public-test/commits/main/manuscripts/P-0012-correct-individual-brain-chart-scores/manuscript.md">every edit</a></p>
+<details><summary>How editing and reviews work</summary><p>Suggest an edit opens the text in GitHub's editor: keep one sentence per line, press Propose changes, and fill in the Written by line. Edits merge once the checks pass; a person's very first change to the repository waits for a yes from another contributor, or 7 days with no objection. Anyone can undo a merged change by commenting /revert on its pull request. Cite as [@key] with the entry in references.bib. Nobody owns a manuscript: a version is released once another contributor says yes. Reviews are suggestions: nobody has to act on one. A review is filed with your name, GitHub account and email, all public, as text or a DOCX or PDF with comments. Disagree with a passage? Say so on the discussion board. To build any past state, comment <code>/build P-0012-correct-individual-brain-chart-scores &lt;commit, tag or date&gt;</code> on any issue.</p></details>
+</nav>
+<header id="title-block-header">
+<h1 class="title">Correcting for multiple comparisons across regions in
+individual brain chart assessments</h1>
+</header>
+<h2 id="signed-human-reviews-and-checks">Signed human reviews and
+checks</h2>
+<p>Reviews are suggestions: nobody has to act on them, and they never
+block a change. A name is optional; each person below signed a review or
+a check of the numbers with theirs.</p>
+<p>None yet.</p>
+<h2 id="reviews-and-verifications">Reviews and verifications</h2>
+<p>None yet.</p>
+<blockquote>
+<p>Living draft (AI-written), rebuilt on every merge. Anyone can edit it
+by pull request; every edit is in the git history.</p>
+</blockquote>
+<h1
+id="correcting-for-multiple-comparisons-across-regions-in-individual-brain-chart-assessments">Correcting
+for multiple comparisons across regions in individual brain chart
+assessments</h1>
+<p><em>Written by AI (Claude); see Use of AI.</em> <em>Items in square
+brackets are left for the people who submit it.</em></p>
+<p><em>Pre-registration: <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0012-panel-false-alarms/PREREGISTRATION.md">P-0012</a>,
+with <a
+href="https://github.com/sci-commons/public-test/tree/main/projects/mmx76/P-0012-panel-false-alarms">amendments</a>.
+(Temporary note, to move into its own section before
+submission.)</em></p>
+<h2 id="abstract">Abstract</h2>
+<p>Brain charts compare each region of a person’s scan with the range
+expected for their age and sex, which promises assessments of single
+patients. However, a scan gives hundreds of measures, and each has a
+range that 5% of healthy people fall outside by design. Most healthy
+people therefore have at least one measure that looks abnormal. Here, we
+reviewed how studies handle this within a person, and measured how well
+four corrections for multiple comparisons work when a chart is
+calibrated to a new site. Of 53 studies that flagged single regions in
+single people, 48 used no correction across regions. In healthy people
+with 204 cortical measures, 97% had at least one false positive without
+a correction, even after the chart was calibrated to 39 local controls.
+Each of the four corrections brought this to 5% or less. The cost is
+sensitivity: a single measure moved by 3 standard deviations was found
+83% of the time without a correction and 21% to 24% of the time with
+one. Of these four, a cutoff that allows for the correlation between
+regions lost the least, although the differences were small. When many
+regions were abnormal, controlling the false discovery rate found more
+of them, but one person in five then had a false positive. A panel of 19
+blood tests gave the same picture at a smaller cost, with a false
+positive in 47% of healthy people without a correction, where we had
+predicted more than half. We recommend calibrating the chart, using one
+corrected cutoff for everyone when a person’s scan is read region by
+region, and choosing one or a few regions beforehand when the expected
+change is subtle.</p>
+<p><strong>Keywords:</strong> brain charts; normative modeling; multiple
+comparisons; false positive rate; individual-level inference; reference
+intervals</p>
+<h2 id="introduction">1 Introduction</h2>
+<p>Brain charts give the range of a brain measure expected for a
+person’s age and sex, much as growth charts do for height <span
+class="citation" data-cites="bethlehem2022">(Bethlehem et al.
+2022)</span>. Scientists use them to find the regions where a single
+person falls outside the range, often called extreme deviations, and so
+to describe disorders whose effects differ from patient to patient <span
+class="citation" data-cites="marquand2016 segal2023">(Marquand et al.
+2016; Segal et al. 2023)</span>.</p>
+<p>However, a person has many regions. A 95% range leaves out 5% of
+healthy people by design, so a scan with 200 measures gives about 10
+false positives in a healthy person. Previous work has reported this
+directly. In a study of 1,237 healthy individuals, 72% had at least one
+unusually thin region and 79% at least one with an unusually large
+surface area <span class="citation" data-cites="haas2024">(Haas et al.
+2024)</span>. Two studies noted that the chance of an extreme deviation
+accumulates across regions <span class="citation"
+data-cites="lv2021 bayer2025">(Lv et al. 2021; Bayer et al.
+2025)</span>.</p>
+<p>Other fields that assess one person on many measures have met this
+problem. In neuropsychology, one or more low scores on a long test
+battery are common in healthy adults <span class="citation"
+data-cites="binder2009">(Binder, Iverson, and Brooks 2009)</span>, the
+share of healthy people with one or more can be computed from the
+correlations between tests <span class="citation"
+data-cites="crawford2007">(Crawford, Garthwaite, and Gault 2007)</span>,
+and corrections have been compared for a single person’s scores <span
+class="citation" data-cites="huizenga2016 zadelaar2017">(Huizenga et al.
+2016; Zadelaar, Agelink van Rentergem, and Huizenga 2017)</span>. In
+laboratory medicine, joint ranges that hold a whole panel of tests at
+once have been derived <span class="citation" data-cites="liu2024">(Liu,
+Bretz, and Cortina-Borja 2024)</span>.</p>
+<p>Brain charts add a difficulty. The chart comes from other sites, and
+has to be calibrated to a new one with a small number of local controls
+<span class="citation" data-cites="chen2026 calibratecharts">(Chen et
+al. 2026; sci-commons 2026a)</span>. A correction for many regions
+relies on the far tails of the chart, where errors matter most. In
+voxel-based morphometry, for example, comparing one healthy person with
+16 controls gave at least one significant increase in up to 93.5% of
+cases, even at a corrected threshold <span class="citation"
+data-cites="scarpazza2013">(Scarpazza et al. 2013)</span>. Some studies
+have also preferred a fixed cutoff to controlling the false discovery
+rate (FDR), because the FDR sets a different cutoff for each person and
+makes people harder to compare <span class="citation"
+data-cites="wolfers2020 segal2023 ma2024">(Wolfers et al. 2020; Segal et
+al. 2023; Ma et al. 2024)</span>, or because a fixed cutoff is more
+sensitive <span class="citation" data-cites="holz2023">(Holz et al.
+2023)</span>. To our knowledge, no study has measured how often healthy
+people have false positives under different corrections on a brain
+chart, or what each correction costs in sensitivity.</p>
+<p>Here, we reviewed how brain chart studies flag regions within a
+person, and then compared four corrections in healthy people from sites
+that the chart had not seen. We found that most studies use no
+correction within a person, and that after calibration every correction
+we tested kept false positives near their target. The corrections
+differed little when one region was abnormal, and more when many were.
+We repeated the comparison on a panel of blood tests, where the same
+problem arises and the tests are nearly unrelated.</p>
+<h2 id="methods">2 Methods</h2>
+<h3 id="review-of-current-practice">2.1 Review of current practice</h3>
+<p>We searched PubMed on January 2, 2027, for studies of normative
+models or brain charts (search terms in Supplementary Section S1), which
+gave 248 records. We kept original studies that scored at least 10
+regional measures from structural MRI, or voxels, for each person
+against a norm, and that called single regions in single people extreme
+by a cutoff. For each we recorded the cutoff, any correction across the
+regions of one person, and the share of healthy people with at least one
+extreme deviation. Corrections across regions in comparisons between
+groups did not count. Preprints and published versions of one study were
+counted once. The review was not planned in the pre-registration.</p>
+<h3 id="brain-scans">2.2 Brain scans</h3>
+<p>We used the public training and validation parts of OpenBHB, which
+combine T1-weighted scans of healthy people from ten studies, one scan
+per person, processed with one FreeSurfer pipeline <span
+class="citation" data-cites="dufumier2022">(Dufumier et al.
+2022)</span>. The measures were cortical thickness, surface area and
+gray matter volume in each of the 68 regions of the Desikan atlas <span
+class="citation" data-cites="desikan2006">(Desikan et al. 2006)</span>,
+204 in all. For each measure we used the charts of our earlier study of
+calibration <span class="citation"
+data-cites="calibratecharts">(sci-commons 2026a)</span>, which are
+generalized additive models for location, scale and shape <span
+class="citation" data-cites="rigby2005">(Rigby and Stasinopoulos
+2005)</span> with a Box-Cox t distribution, a smooth effect of age, an
+effect of sex and a random effect of site. They were fitted with the R
+package <em>gamlss2</em> <span class="citation"
+data-cites="gamlss2">(Umlauf et al. 2026)</span>. Sites were divided
+into five folds by institution or study, and each site was scored by a
+chart that had not seen it. People outside the 1st to 99th percentile of
+the chart’s training ages were not scored, which left 3,882 of 3,984
+(aged 6-88 in the full sample, mean age 25). We tested the 18 sites with
+at least 45 people, 2,850 in all, which form 12 independent groups.</p>
+<h3 id="blood-tests">2.3 Blood tests</h3>
+<p>The National Health and Nutrition Examination Survey (NHANES) runs
+the same biochemistry profile on a new national sample in each round
+<span class="citation" data-cites="nhanes">(National Center for Health
+Statistics 2024)</span>. We used 19 tests in 10,545 healthy adults aged
+20-79 from four rounds (2013-2014, 2015-2016, 2017-2018 and 2021-2023),
+with the definition of health of our earlier study <span
+class="citation" data-cites="verifyintervals">(sci-commons
+2026b)</span>. Each round took a turn as the new site, with charts of
+the same kind fitted to the other three. Laboratories round their
+results, so a value counted as anything it could have been rounded
+from.</p>
+<h3 id="calibration-to-a-new-site">2.4 Calibration to a new site</h3>
+<p>At each new site we drew 39 healthy local controls at random, and
+calibrated each chart’s location and scale to them. We used the method
+that did best with small samples in our earlier study <span
+class="citation" data-cites="calibratecharts">(sci-commons
+2026a)</span>. It shrinks the site’s estimates toward the chart, and
+allows for the uncertainty that remains after 39 controls. The result is
+a two-sided p-value for each measure of a new person, which we also
+express as a z-score. Smaller and larger samples of 19, 59 and 79
+controls were secondary.</p>
+<h3 id="corrections-for-multiple-comparisons">2.5 Corrections for
+multiple comparisons</h3>
+<p>Let a person have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+measures with p-values
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>p</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">p_1, \dots, p_m</annotation></semantics></math>.
+Without a correction, a measure is flagged when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>j</mi></msub><mo>&lt;</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">p_j &lt; 0.05</annotation></semantics></math>,
+which is a z-score beyond 1.96. We compared this with four
+corrections.</p>
+<p><strong>Bonferroni</strong> flags a measure when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>j</mi></msub><mo>≤</mo><mn>0.05</mn><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">p_j \le 0.05/m</annotation></semantics></math>.</p>
+<p><strong>The correlation-adjusted cutoff</strong> replaces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+with an effective number of measures, which is smaller when measures are
+correlated. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+be normal with the correlations
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+between measures in healthy people, after age, sex and site are taken
+into account. The cutoff
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+and the effective number are given by</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mi>max</mi><mi>j</mi></munder><mo stretchy="false" form="prefix">|</mo><msub><mi>Z</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo><mo>&gt;</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.05</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>m</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>=</mo><mfrac><mn>0.05</mn><mrow><mn>2</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
+P\left(\max_j |Z_j| &gt; c\right) = 0.05, \qquad m_{\mathrm{eff}} = \frac{0.05}{2\,\Phi(-c)},
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>
+is the normal distribution function, and a measure is flagged when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>j</mi></msub><mo>≤</mo><mn>0.05</mn><mi>/</mi><msub><mi>m</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">p_j \le 0.05/m_{\mathrm{eff}}</annotation></semantics></math>.
+We found
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+by simulation. The method needs one table of correlations from the
+people behind the chart and no extra data from the new site. It is close
+to the simulation method of Crawford and colleagues for test batteries
+<span class="citation" data-cites="crawford2007">(Crawford, Garthwaite,
+and Gault 2007)</span> and to the one-step resampling method of Westfall
+and Young <span class="citation" data-cites="westfall1993">(Westfall and
+Young 1993)</span>. Quicker formulas for the effective number <span
+class="citation" data-cites="liji2005">(Li and Ji 2005)</span> are
+compared in Supplementary Section S3.</p>
+<p><strong>Conformal</strong> uses the local controls a second time.
+Each control’s score is their most extreme measure, and the cutoff is
+the second highest of the 39 scores. The chart is recalibrated with the
+new person included, so that all 40 people are treated alike. If the new
+person is healthy and drawn like the controls, they pass the cutoff in 2
+of 40 cases, or 5%, on average over sets of controls, whatever the
+correlations or the shape of the chart <span class="citation"
+data-cites="bates2023 timans2025">(Bates et al. 2023; Timans et al.
+2025)</span>.</p>
+<p><strong>Benjamini-Hochberg</strong> controls the FDR across one
+person’s measures at 5% <span class="citation"
+data-cites="benjamini1995">(Benjamini and Hochberg 1995)</span>.</p>
+<p>The first three aim to control the family-wise error rate (FWER), the
+chance that a person has at least one false positive. Benjamini-Hochberg
+aims to control the expected share of a person’s flagged measures that
+are false, which is proven only for unrelated and some positively
+related measures. In a person with no abnormal measure the two are the
+same. Bonferroni and the correlation-adjusted cutoff are the same for
+every person, while that of Benjamini-Hochberg depends on the person’s
+other measures.</p>
+<h3 id="evaluation">2.6 Evaluation</h3>
+<p>The FWER was the share of healthy people, other than the controls,
+with at least one flagged measure. We drew controls 100 times at each
+scanning site and 200 times in each survey round, and averaged over
+sites with equal weight. The target was 5%.</p>
+<p>To measure sensitivity, we took a healthy person’s results and moved
+one measure up or down by 3 standard deviations (SD), and by 2 and 4 SD
+as secondary analyses. Sensitivity was the share of moved measures that
+were flagged. We also moved 3 or 20 of the 204 brain measures at once,
+chosen at random.</p>
+<p>Confidence intervals (CI) are 95% bootstrap intervals that resample
+groups of scanning sites, or the survey’s sampling units.</p>
+<p>The analysis was pre-registered before any result was computed <span
+class="citation" data-cites="panelplan">(mmx76 2026)</span>, and
+amendments were dated. It had three hypotheses. The first was that more
+than 50% of healthy people have a false positive on the blood panel
+without a correction. The second was that the correlation-adjusted
+cutoff is more sensitive than conformal, with blood tests deciding and
+brain scans able only to withdraw support. The third was that conformal
+gains more over Bonferroni when measures are more correlated, tested in
+sets of 6 brain measures with all 3,882 people treated as one large
+site. False positive rates and sensitivity for every method were planned
+as estimates without a hypothesis. The plan put blood tests first in two
+of the three hypotheses. We chose to lead with brain charts after seeing
+the results, because how to read one person’s chart is an open question
+there. Both datasets had been analyzed before for other questions, and
+error rates of single measures were known. The plan also states a view
+held beforehand, that sites should share the correlations between
+measures, which the second hypothesis bears on. Two further methods that
+combine the chart’s people with the local controls are in Supplementary
+Section S2.</p>
+<p>Three analyses are exploratory. A dated amendment added two for the
+blood panel, one with 2,000 draws per round and one with values exactly
+as recorded, after a second calculation of the same results
+(Supplementary Section S4) had been seen and before the main rates were.
+The third was added for this article. We simulated how often a healthy
+person passes the cutoffs that studies use, 1.96 and 2.6 SD, from the
+correlations between measures, assuming that the chart is right at the
+new site.</p>
+<h2 id="results">3 Results</h2>
+<h3 id="most-brain-chart-studies-use-no-correction-within-a-person">3.1
+Most brain chart studies use no correction within a person</h3>
+<p>Of the 248 records, 61 flagged single regions in single people, and
+these were 53 separate studies. Most used a cutoff of about 2 SD (33
+studies) or 2.6 SD (13). No correction across the person’s regions was
+described in 48 of the 53 (Figure 1a). Two more repeated the analysis
+with the FDR controlled within each person as a check <span
+class="citation" data-cites="wolfers2020 wolfers2021">(Wolfers et al.
+2020, 2021)</span>, two used this as the main rule <span
+class="citation" data-cites="zabihi2019 kumar2023">(Zabihi et al. 2019;
+Kumar, Payne, and Sotiras 2023)</span>, and one required a minimum
+cluster of voxels <span class="citation" data-cites="segal2026">(Segal
+et al. 2026)</span>. None reported how often healthy people have a false
+positive under different corrections.</p>
+<p>Six studies reported how many healthy people had at least one measure
+beyond 1.96 SD <span class="citation"
+data-cites="haas2024 bayer2025 yu2025 volkmer2026 spaeth2026 neu2026">(Haas
+et al. 2024; Bayer et al. 2025; Yu et al. 2025; Volkmer et al. 2026;
+Spaeth et al. 2026; Neu et al. 2026)</span>. With 68 or more measures,
+between 51% and 80% had at least one in a given direction (Figure 1b).
+Studies with other cutoffs reported similar shares <span
+class="citation" data-cites="segal2023 lv2021">(Segal et al. 2023; Lv et
+al. 2021)</span>. In the study that required a minimum cluster, 22% of
+controls still had an unusually low and 61% an unusually high deviation
+<span class="citation" data-cites="segal2026">(Segal et al.
+2026)</span>.</p>
+<figure>
+<img src="figures/fig1-current-practice.png"
+alt="Figure 1. How brain chart studies flag regions within a person. (a) Correction used across the regions of one person in 53 studies. FDR, false discovery rate. (b) Share of healthy people with at least one unusually low or at least one unusually high measure, beyond 1.96 standard deviations, in the six studies that reported it at this cutoff. Studies with several types of measure appear more than once. The dotted line is the share expected if the measures were unrelated and the charts were right." />
+<figcaption aria-hidden="true"><strong>Figure 1. How brain chart studies
+flag regions within a person.</strong> (a) Correction used across the
+regions of one person in 53 studies. FDR, false discovery rate. (b)
+Share of healthy people with at least one unusually low or at least one
+unusually high measure, beyond 1.96 standard deviations, in the six
+studies that reported it at this cutoff. Studies with several types of
+measure appear more than once. The dotted line is the share expected if
+the measures were unrelated and the charts were right.</figcaption>
+</figure>
+<h3 id="corrections-keep-false-positives-near-5-after-calibration">3.2
+Corrections keep false positives near 5% after calibration</h3>
+<p>Without a correction, 97.1% of healthy people had at least one false
+positive among the 204 brain measures after calibration (CI 96.2-97.7%),
+and 47.1% among the 19 blood tests (CI 46.0-48.2%; Figure 2). The first
+hypothesis, that the share for blood tests exceeds 50%, was therefore
+contradicted. It depends on rounding: in an exploratory analysis, the
+share was 54.8% when values were taken exactly as recorded.</p>
+<p>All four corrections brought the FWER to between 3.5% and 4.9% on
+brain scans, and between 4.2% and 5.1% on blood tests. The highest rate
+at any scanning site was 10.8%, with the correlation-adjusted cutoff, at
+a site with 52 people.</p>
+<p>Correction did not replace calibration. Before calibration,
+Bonferroni left 14.4% of healthy people with a false positive on brain
+scans on average, and 76.9% at the worst site. On blood tests, where the
+rounds are more alike, it left 5.8%.</p>
+<figure>
+<img src="figures/fig2-healthy-people.png"
+alt="Figure 2. Healthy people with at least one false positive. Averages over (a) 18 scanning sites and (b) four survey rounds, after calibration to 39 local controls (filled) and before it (open). Lines run from the lowest to the highest site. Conformal uses the local controls, so it has no value before calibration. The vertical line is the 5% target." />
+<figcaption aria-hidden="true"><strong>Figure 2. Healthy people with at
+least one false positive.</strong> Averages over (a) 18 scanning sites
+and (b) four survey rounds, after calibration to 39 local controls
+(filled) and before it (open). Lines run from the lowest to the highest
+site. Conformal uses the local controls, so it has no value before
+calibration. The vertical line is the 5% target.</figcaption>
+</figure>
+<p>Common fixed cutoffs fall short of this (Table 1). In healthy people
+simulated with the correlations between the 204 measures, 61% had at
+least one beyond 2.6 SD, and the average person had about 2. A cutoff of
+3.58 SD brought this to 5%. With a single type of measure in 68 regions,
+the cutoff was about 3.3. In the same simulation 98.6% passed 1.96 SD,
+close to the 97.1% observed in real people.</p>
+<p><strong>Table 1. Healthy people beyond common cutoffs, and the cutoff
+that gives a family-wise error rate of 5%.</strong> Simulated from the
+correlations between measures, assuming a chart that is right at the new
+site. This analysis is exploratory.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Measures</th>
+<th>Number</th>
+<th>Any beyond 1.96 SD</th>
+<th>Any beyond 2.6 SD</th>
+<th>Correlation-adjusted cutoff</th>
+<th>Bonferroni cutoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thickness, area and volume</td>
+<td>204</td>
+<td>98.6%</td>
+<td>61.1%</td>
+<td>3.58</td>
+<td>3.67</td>
+</tr>
+<tr>
+<td>Thickness</td>
+<td>68</td>
+<td>86.9%</td>
+<td>34.4%</td>
+<td>3.31</td>
+<td>3.38</td>
+</tr>
+<tr>
+<td>Surface area</td>
+<td>68</td>
+<td>81.7%</td>
+<td>30.1%</td>
+<td>3.27</td>
+<td>3.38</td>
+</tr>
+<tr>
+<td>Volume</td>
+<td>68</td>
+<td>84.6%</td>
+<td>32.4%</td>
+<td>3.29</td>
+<td>3.38</td>
+</tr>
+<tr>
+<td>Blood tests</td>
+<td>19</td>
+<td>58.1%</td>
+<td>15.3%</td>
+<td>2.99</td>
+<td>3.01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-cost-is-sensitivity-to-a-single-abnormal-region">3.3 The
+cost is sensitivity to a single abnormal region</h3>
+<p>A single brain measure moved by 3 SD was flagged 83.3% of the time
+without a correction, 21.1% with Bonferroni and 23.9% with the
+correlation-adjusted cutoff (Figure 3a). At 4 SD the last two found
+56.2% and 60.0%, and at 2 SD 3.8% and 4.7%. The cost was smaller for
+blood tests, with fewer comparisons: 82.3% without a correction, 45.5%
+with Bonferroni and 46.3% with the correlation-adjusted cutoff at 3 SD
+(Figure 3b). With one abnormal measure, Benjamini-Hochberg was about as
+sensitive as Bonferroni (21.6% on brain scans and 46.1% on blood
+tests).</p>
+<figure>
+<img src="figures/fig3-sensitivity.png"
+alt="Figure 3. Sensitivity to one abnormal measure. Share of measures flagged after one measure in a healthy person is moved by 2, 3 or 4 standard deviations (SD), for (a) brain scans and (b) blood tests, with 39 local controls. Points are offset slightly so that they can be told apart." />
+<figcaption aria-hidden="true"><strong>Figure 3. Sensitivity to one
+abnormal measure.</strong> Share of measures flagged after one measure
+in a healthy person is moved by 2, 3 or 4 standard deviations (SD), for
+(a) brain scans and (b) blood tests, with 39 local controls. Points are
+offset slightly so that they can be told apart.</figcaption>
+</figure>
+<h3
+id="correlation-between-regions-decides-which-correction-is-most-sensitive">3.4
+Correlation between regions decides which correction is most
+sensitive</h3>
+<p>The 204 brain measures acted like about 143 unrelated ones, and the
+19 blood tests like about 18. Allowing for correlation therefore had
+more to offer on brain scans.</p>
+<p>The correlation-adjusted cutoff was more sensitive than conformal by
+2.0 percentage points on blood tests (CI 1.1-2.6), which supported the
+second hypothesis. This comparison first makes conformal’s cutoff
+slightly stricter, so that neither method has an FWER above 5%; the
+difference before that step was 1.4 points. The gain came almost
+entirely from two of the four rounds, and it was 1.4 points after the
+same step when the draws were increased from 200 to 2,000 per round
+(exploratory). On brain scans it was also 2.0 points, but the interval
+included zero (CI -1.6 to 5.9).</p>
+<p>The third hypothesis was also supported. In sets of 6 brain measures,
+conformal was more sensitive than Bonferroni by 3.5 points when the
+measures were strongly correlated, and less sensitive by 2.5 points when
+they were nearly unrelated, a difference of 6.0 points (CI 5.0-7.2;
+Figure 4).</p>
+<figure>
+<img src="figures/fig4-correlation.png"
+alt="Figure 4. Sensitivity of conformal against Bonferroni in sets of 6 brain measures. Each point is one of 408 sets, two for each measure, and some sets repeat. The horizontal axis is the effective number of measures, which is 6 when they are unrelated and lower when they are correlated. Above zero, conformal found more of the measures moved by 3 standard deviations. The third hypothesis compares the 51 most correlated sets with the 51 least correlated." />
+<figcaption aria-hidden="true"><strong>Figure 4. Sensitivity of
+conformal against Bonferroni in sets of 6 brain measures.</strong> Each
+point is one of 408 sets, two for each measure, and some sets repeat.
+The horizontal axis is the effective number of measures, which is 6 when
+they are unrelated and lower when they are correlated. Above zero,
+conformal found more of the measures moved by 3 standard deviations. The
+third hypothesis compares the 51 most correlated sets with the 51 least
+correlated.</figcaption>
+</figure>
+<p>Conformal depends most on the number of controls. With 19 controls it
+was less sensitive than Bonferroni on blood tests by 3.9 points, and it
+drew level at about 59 (Supplementary Figure S1). Its FWER also varied
+more from one set of 39 controls to another: on brain scans we estimate
+that 90% of single sets give between 0.7% and 11.4%, against 3.4% to
+6.6% with the correlation-adjusted cutoff.</p>
+<h3
+id="controlling-the-false-discovery-rate-finds-more-when-many-regions-are-abnormal">3.5
+Controlling the false discovery rate finds more when many regions are
+abnormal</h3>
+<p>With 20 of the 204 measures moved by 3 SD, Benjamini-Hochberg flagged
+43.2% of them, against 23.9% with the correlation-adjusted cutoff
+(Figure 5a). About 4% of its flags were false, within its 5% target.
+However, 21.3% of people had at least one false positive, against 4.3%
+(Figure 5b). With 3 measures moved the methods were close, at 24.8% and
+23.9%.</p>
+<figure>
+<img src="figures/fig5-several-regions.png"
+alt="Figure 5. Several abnormal measures in one brain scan. (a) Share of the moved measures that are flagged, (b) share of people with at least one false positive and (c) average share of a person’s flagged measures that are false, when 1, 3 or 20 of 204 measures are moved by 3 standard deviations. Without a correction, 83% of moved measures are flagged and 96% to 97% of people have a false positive. The horizontal lines mark 5%, which is the target for Bonferroni and the correlation-adjusted cutoff in (b) and for Benjamini-Hochberg in (c)." />
+<figcaption aria-hidden="true"><strong>Figure 5. Several abnormal
+measures in one brain scan.</strong> (a) Share of the moved measures
+that are flagged, (b) share of people with at least one false positive
+and (c) average share of a person’s flagged measures that are false,
+when 1, 3 or 20 of 204 measures are moved by 3 standard deviations.
+Without a correction, 83% of moved measures are flagged and 96% to 97%
+of people have a false positive. The horizontal lines mark 5%, which is
+the target for Bonferroni and the correlation-adjusted cutoff in (b) and
+for Benjamini-Hochberg in (c).</figcaption>
+</figure>
+<h3 id="results-depend-on-the-far-tails-of-the-chart">3.6 Results depend
+on the far tails of the chart</h3>
+<p>Corrected cutoffs lie far out in the chart’s tails, so they rely on
+its shape. About 0.05% of single brain measures fell beyond the point
+meant for 0.025%, so healthy people had twice as many false positives
+under Bonferroni as intended, about 0.11 each instead of 0.05. The FWER
+does not show this, because the extra ones fell in the same few people:
+those with any had about 3 on average, where about 1.4 would be expected
+(calculated from the average rates). With charts based on a generalized
+gamma distribution, which fitted the tails less well, the FWER of the
+correlation-adjusted cutoff rose to 9.0% on brain scans and 8.6% on
+blood tests, and that of Bonferroni to 7.2% and 8.2%. Conformal stayed
+at 4.7% and 5.0%.</p>
+<h2 id="discussion">4 Discussion</h2>
+<p>We found that a single cutoff, corrected for the number of regions,
+keeps false positives in one person’s brain chart near 5%, once the
+chart is calibrated to the site. Most studies that flag regions in
+single people use no such correction. The correction has a cost: a
+region that has changed by 3 SD is then missed about three times in
+four.</p>
+<p>None of the corrections is new. Neuropsychology has compared similar
+methods for the scores of one person, and found that resampling methods,
+which allow for correlation, are more sensitive than Bonferroni <span
+class="citation" data-cites="huizenga2016 zadelaar2017">(Huizenga et al.
+2016; Zadelaar, Agelink van Rentergem, and Huizenga 2017)</span>. We
+found the same order on brain scans. Those studies favored stepwise
+versions, which relax the cutoff after each measure is flagged. We did
+not test them, and they would gain most when several regions are
+abnormal. What we add is evidence that these corrections hold up in real
+people when the chart comes from elsewhere and only 39 local controls
+are available.</p>
+<p>Our results do not call into question comparisons between patients
+and controls. A study that counts extreme deviations in both groups
+already allows for the false positives, because healthy people have them
+too. The problem arises when one person’s map is read by itself, in a
+case description, a clinical report or a list of affected regions.
+Uncorrected, such a map contains about 10 false positives among 204
+measures in a healthy person.</p>
+<p>Several studies kept a fixed cutoff because controlling the FDR sets
+a different one for each person, which makes people harder to compare
+<span class="citation"
+data-cites="wolfers2020 segal2023 ma2024">(Wolfers et al. 2020; Segal et
+al. 2023; Ma et al. 2024)</span>. This is a reason to avoid the FDR for
+that purpose, but not to avoid a correction. Bonferroni and the
+correlation-adjusted cutoff are the same for everyone, so counts remain
+comparable between people.</p>
+<p>The choice between corrections depends on the aim. The
+correlation-adjusted cutoff is always looser than Bonferroni, so it
+finds more and has a higher FWER, which here was still below the 5%
+target. It needs only a table of correlations. Studies that publish a
+chart could share this table, and ours is available for the 204
+measures. Without one, Bonferroni loses about 3 percentage points of
+sensitivity. Benjamini-Hochberg suits a person who is expected to have
+widespread change, such as atrophy in late disease, when a few false
+regions are acceptable. Conformal suits a chart whose shape is in doubt,
+and works better with more than 39 controls.</p>
+<p>We suggest the following for reading one person’s brain chart.</p>
+<ul>
+<li><strong>Calibrate the chart to the site first.</strong> A correction
+does not make up for a chart that fits badly.</li>
+<li><strong>Use one corrected cutoff for everyone.</strong> For 204
+cortical measures this is about 3.6 SD, and for 68 regions of one type
+about 3.3 SD, if the z-scores already allow for the small number of
+controls and the chart fits well in its tails.</li>
+<li><strong>Choose regions beforehand if the expected change is
+subtle.</strong> A single region chosen in advance needs no correction,
+and a change of 3 SD in it is found about 83% of the time. A few chosen
+regions need a correction for those few only.</li>
+<li><strong>Control the FDR if many regions are likely to be
+abnormal,</strong> and say that some of the regions shown may be
+false.</li>
+<li><strong>Report how many healthy people have at least one flagged
+region,</strong> with the same cutoff, next to the number for
+patients.</li>
+</ul>
+<p>There are several limitations. First, we studied no patients. We
+moved measures in healthy people by a known amount, one at a time or at
+random, while disease often changes neighboring regions together and by
+varying amounts. Second, the results come from one atlas, one processing
+pipeline and a mostly young sample. Finer atlases and voxels give more
+comparisons and need stricter cutoffs. Third, the 18 scanning sites form
+only 12 independent groups, and differences between methods on brain
+scans are uncertain. Fourth, the survey rounds of the blood panel come
+from one careful survey, and ordinary laboratories may differ more.
+Fifth, the review used one database, and 35 records had no full text we
+could read. It relied on main texts and not on supplements, so a few
+studies may describe a correction that we did not see. Finally, the
+emphasis on brain charts was chosen after the results were known.</p>
+<p>Altogether, brain charts can support statements about single regions
+in single people, provided the cutoff allows for how many regions were
+read.</p>
+<h2 id="data-and-code-availability">Data and Code Availability</h2>
+<p>OpenBHB is openly available at
+https://huggingface.co/datasets/benoit-dufumier/openBHB under CC
+BY-NC-SA 3.0 and the terms of its source studies. NHANES files are
+public at https://wwwn.cdc.gov/nchs/nhanes/, for statistical reporting
+only. The registered plan, amendments, all code, summary tables, the
+correlations between measures and the table of reviewed studies are in
+the folder projects/mmx76/P-0012-panel-false-alarms at
+https://github.com/sci-commons/public-test. No data from individual
+people are shared. Figures and tables of brain measures derive from
+OpenBHB and carry its license, and the Open Access Data Use Terms of the
+Brain Genomics Superstruct Project also apply to them.</p>
+<h2 id="use-of-ai">Use of AI</h2>
+<p>An AI system (Claude) wrote the plan, code, analyses, figures and
+this text at the direction of a person. That person chose the question,
+the two datasets and the aim of controlling false positives across a
+whole panel, required calibration to the site, asked for conformal
+p-values, proposed Benjamini-Hochberg, and reviewed the plan before the
+data were analyzed. A second AI agent recomputed the main results from
+the plan with its own code and random draws (Supplementary Section S4).
+For the review, five AI agents each screened a fifth of the records, and
+the percentages and reasons cited here were checked against the full
+texts. No record was screened twice. No person has yet checked the
+numbers or the review. [To be updated by the authors before submission,
+here and in the cover letter.]</p>
+<h2 id="author-contributions">Author Contributions</h2>
+<p>[To be completed before submission.]</p>
+<h2 id="declaration-of-competing-interests">Declaration of Competing
+Interests</h2>
+<p>[To be completed before submission.]</p>
+<h2 id="funding">Funding</h2>
+<p>[To be completed before submission.]</p>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<p>Data were provided in part by the Brain Genomics Superstruct Project
+of Harvard University and the Massachusetts General Hospital, (Principal
+Investigators: Randy Buckner, Joshua Roffman, and Jordan Smoller), with
+support from the Center for Brain Science Neuroinformatics Research
+Group, the Athinoula A. Martinos Center for Biomedical Imaging, and the
+Center for Human Genetic Research. 20 individual investigators at
+Harvard and MGH generously contributed data to the overall project <span
+class="citation" data-cites="holmes2015">(Holmes et al. 2015)</span>.
+[Other acknowledgements.]</p>
+<h2 id="supplementary-material">Supplementary Material</h2>
+<h3 id="s1.-search-and-selection-for-the-review">S1. Search and
+selection for the review</h3>
+<p>The PubMed search was: (normative model* OR normative modeling OR
+normative modelling OR brain charts) AND (deviation OR deviations OR
+centile OR centiles) AND (brain OR cortical), all in the title or
+abstract, from 2018 on. Of 248 records, 82 had no normative model of
+regional structural MRI in people, 16 had fewer than 10 regions, 12 were
+not original studies, 35 had no full text that we could get from PubMed
+Central, and 42 never called a single region in a single person extreme
+by a cutoff, including one that flagged change between two visits. The
+remaining 61 records were 53 studies. Measures of similarity between
+regions that are built from thickness, area and volume were included.
+The cutoffs were about 2 SD in 33 studies, about 2.6 SD in 13, the 5th
+or 95th centile in 4, an FDR of 5% alone in 2, and not stated in the
+main text of 1. The table of all records is in the project folder
+(results/review_of_brain_chart_studies.tsv).</p>
+<h3 id="s2.-all-methods">S2. All methods</h3>
+<p><strong>Table S1. Family-wise error rate (FWER) and sensitivity of
+every method with 39 local controls.</strong> Sensitivity is for one
+measure moved by 3 standard deviations. Averaged correlations use the
+mean of the chart’s and the local controls’ correlations. Averaged
+scores set the cutoff from both groups’ most extreme measures, with
+equal weight.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Method</th>
+<th>Brain: FWER</th>
+<th>Brain: sensitivity</th>
+<th>Blood: FWER</th>
+<th>Blood: sensitivity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No correction</td>
+<td>97.1%</td>
+<td>83.3%</td>
+<td>47.1%</td>
+<td>82.3%</td>
+</tr>
+<tr>
+<td>Bonferroni</td>
+<td>3.5%</td>
+<td>21.1%</td>
+<td>4.2%</td>
+<td>45.5%</td>
+</tr>
+<tr>
+<td>Benjamini-Hochberg</td>
+<td>3.9%</td>
+<td>21.6%</td>
+<td>4.3%</td>
+<td>46.1%</td>
+</tr>
+<tr>
+<td>Correlation-adjusted</td>
+<td>4.6%</td>
+<td>23.9%</td>
+<td>4.4%</td>
+<td>46.3%</td>
+</tr>
+<tr>
+<td>Conformal</td>
+<td>4.9%</td>
+<td>21.9%</td>
+<td>5.1%</td>
+<td>44.9%</td>
+</tr>
+<tr>
+<td>Averaged correlations</td>
+<td>4.6%</td>
+<td>24.2%</td>
+<td>4.4%</td>
+<td>46.5%</td>
+</tr>
+<tr>
+<td>Averaged scores</td>
+<td>4.9%</td>
+<td>24.4%</td>
+<td>4.9%</td>
+<td>47.5%</td>
+</tr>
+</tbody>
+</table>
+<p>The last two methods were planned as estimates, without a hypothesis.
+They did as well as the others or slightly better, and need a test of
+their own.</p>
+<p>For the second hypothesis, a method with an FWER above 5% was first
+given a stricter cutoff, in steps of 0.5%, until it was at 5%. This
+applied only to conformal on blood tests (5.06%), and its sensitivity
+fell from 44.9% to 44.3%.</p>
+<figure>
+<img src="figures/figS1-local-controls.png"
+alt="Figure S1. Sensitivity by number of local controls. Share of single measures flagged after a move of 3 standard deviations, for (a) brain scans at the 9 sites large enough for every sample size and (b) blood tests. The vertical axes do not start at zero." />
+<figcaption aria-hidden="true"><strong>Figure S1. Sensitivity by number
+of local controls.</strong> Share of single measures flagged after a
+move of 3 standard deviations, for (a) brain scans at the 9 sites large
+enough for every sample size and (b) blood tests. The vertical axes do
+not start at zero.</figcaption>
+</figure>
+<h3 id="s3.-quicker-formulas-for-the-effective-number-of-measures">S3.
+Quicker formulas for the effective number of measures</h3>
+<p>Three formulas compute an effective number from the correlation table
+without simulation. For the 204 brain measures, simulation gave about
+143. The formulas of Li and Ji <span class="citation"
+data-cites="liji2005">(Li and Ji 2005)</span> and Galwey <span
+class="citation" data-cites="galwey2009">(Galwey 2009)</span> gave about
+111 and 102, and raised the FWER to 5.6% and 5.9%. That of Nyholt <span
+class="citation" data-cites="nyholt2004">(Nyholt 2004)</span> gave about
+192, with an FWER of 3.6%.</p>
+<h3 id="s4.-checks-of-the-numbers">S4. Checks of the numbers</h3>
+<p>A second AI agent recomputed the main results from the plan, with its
+own code and random draws and without seeing the first results. It used
+the same brain charts and fitted its own blood charts.</p>
+<p><strong>Table S2. Main analysis and second calculation.</strong> The
+second hypothesis is the correlation-adjusted cutoff minus conformal,
+and the third is the difference between strongly and weakly correlated
+sets, both in percentage points of sensitivity. Brackets are 95%
+confidence intervals.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Main analysis</th>
+<th>Second calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Any false positive without a correction, blood</td>
+<td>47.1% (46.0-48.2)</td>
+<td>46.9% (46.1-47.8)</td>
+</tr>
+<tr>
+<td>Any false positive without a correction, brain</td>
+<td>97.1%</td>
+<td>97.0%</td>
+</tr>
+<tr>
+<td>Second hypothesis, blood</td>
+<td>2.0 (1.1 to 2.6), and 1.4 with 2,000 draws per round</td>
+<td>1.3 (0.1 to 2.4), with 6,000 draws per round</td>
+</tr>
+<tr>
+<td>Second hypothesis, brain</td>
+<td>2.0 (-1.6 to 5.9)</td>
+<td>2.2 (-1.4 to 6.0)</td>
+</tr>
+<tr>
+<td>Third hypothesis</td>
+<td>6.0 (5.0 to 7.2)</td>
+<td>6.2 (5.1 to 8.0)</td>
+</tr>
+</tbody>
+</table>
+<p>FWERs agreed to within 0.2 percentage points, and all three verdicts
+were the same.</p>
+<p>Of the 1,096 main charts, 25 had stopped at the software’s limit on
+fitting steps. Refitting them moved no healthy person’s score by more
+than 0.03 SD, and no method’s average by more than 0.03 percentage
+points in the part of the analysis that was repeated.</p>
+<h2 id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+data-entry-spacing="0" role="list">
+<div id="ref-bates2023" class="csl-entry" role="listitem">
+Bates, Stephen, Emmanuel Candès, Lihua Lei, Yaniv Romano, and Matteo
+Sesia. 2023. <span>“Testing for Outliers with Conformal
+p-Values.”</span> <em>The Annals of Statistics</em> 51 (1). <a
+href="https://doi.org/10.1214/22-AOS2244">https://doi.org/10.1214/22-AOS2244</a>.
+</div>
+<div id="ref-bayer2025" class="csl-entry" role="listitem">
+Bayer, JMM, LS van Velzen, E Pozzi, C Davey, LKM Han, SEEC Bauduin, et
+al. 2025. <span>“Dissecting Heterogeneity in Cortical Thickness
+Abnormalities in Major Depressive Disorder: A Large-Scale ENIGMA MDD
+Normative Modelling Study.”</span> <em>bioRxiv</em>. <a
+href="https://doi.org/10.1101/2025.03.17.643677">https://doi.org/10.1101/2025.03.17.643677</a>.
+</div>
+<div id="ref-benjamini1995" class="csl-entry" role="listitem">
+Benjamini, Yoav, and Yosef Hochberg. 1995. <span>“Controlling the False
+Discovery Rate: A Practical and Powerful Approach to Multiple
+Testing.”</span> <em>Journal of the Royal Statistical Society: Series B
+(Methodological)</em> 57 (1): 289–300.
+</div>
+<div id="ref-bethlehem2022" class="csl-entry" role="listitem">
+Bethlehem, R. A. I., J. Seidlitz, S. R. White, et al. 2022. <span>“Brain
+Charts for the Human Lifespan.”</span> <em>Nature</em> 604: 525–33. <a
+href="https://doi.org/10.1038/s41586-022-04554-y">https://doi.org/10.1038/s41586-022-04554-y</a>.
+</div>
+<div id="ref-binder2009" class="csl-entry" role="listitem">
+Binder, LM, GL Iverson, and BL Brooks. 2009. <span>“To Err Is Human:
+"Abnormal" Neuropsychological Scores and Variability Are Common in
+Healthy Adults.”</span> <em>Archives of Clinical Neuropsychology</em> 24
+(1): 31–46. <a
+href="https://doi.org/10.1093/arclin/acn001">https://doi.org/10.1093/arclin/acn001</a>.
+</div>
+<div id="ref-chen2026" class="csl-entry" role="listitem">
+Chen, Andrew A., Jakob Seidlitz, Margaret Gardner, Richard A. I.
+Bethlehem, Lena Dorfschmidt, Eren Kafadar, Andreana Benitez, et al.
+2026. <span>“Calibration of <span>MRI</span>-Based Reference Intervals
+to New Samples.”</span> <em>Imaging Neuroscience</em> 4: IMAG.a.1290. <a
+href="https://doi.org/10.1162/IMAG.a.1290">https://doi.org/10.1162/IMAG.a.1290</a>.
+</div>
+<div id="ref-crawford2007" class="csl-entry" role="listitem">
+Crawford, JR, PH Garthwaite, and CB Gault. 2007. <span>“Estimating the
+Percentage of the Population with Abnormally Low Scores (or Abnormally
+Large Score Differences) on Standardized Neuropsychological Test
+Batteries: A Generic Method with Applications.”</span>
+<em>Neuropsychology</em> 21 (4): 419–30. <a
+href="https://doi.org/10.1037/0894-4105.21.4.419">https://doi.org/10.1037/0894-4105.21.4.419</a>.
+</div>
+<div id="ref-desikan2006" class="csl-entry" role="listitem">
+Desikan, Rahul S., Florent Ségonne, Bruce Fischl, et al. 2006. <span>“An
+Automated Labeling System for Subdividing the Human Cerebral Cortex on
+<span>MRI</span> Scans into Gyral Based Regions of Interest.”</span>
+<em>NeuroImage</em> 31 (3): 968–80.
+</div>
+<div id="ref-dufumier2022" class="csl-entry" role="listitem">
+Dufumier, B., A. Grigis, J. Victor, C. Ambroise, V. Frouin, and E.
+Duchesnay. 2022. <span>“<span>OpenBHB</span>: A Large-Scale Multi-Site
+Brain <span>MRI</span> Data-Set for Age Prediction and
+Debiasing.”</span> <em>NeuroImage</em> 263: 119637.
+</div>
+<div id="ref-galwey2009" class="csl-entry" role="listitem">
+Galwey, Nicholas W. 2009. <span>“A New Measure of the Effective Number
+of Tests, a Practical Tool for Comparing Families of Non-Independent
+Significance Tests.”</span> <em>Genetic Epidemiology</em> 33: 559–68.
+</div>
+<div id="ref-haas2024" class="csl-entry" role="listitem">
+Haas, SS, R Ge, I Agartz, GP Amminger, OA Andreassen, P Bachman, et al.
+2024. <span>“Normative Modeling of Brain Morphometry in Clinical High
+Risk for Psychosis.”</span> <em>JAMA Psychiatry</em> 81 (1): 77–88. <a
+href="https://doi.org/10.1001/jamapsychiatry.2023.3850">https://doi.org/10.1001/jamapsychiatry.2023.3850</a>.
+</div>
+<div id="ref-holmes2015" class="csl-entry" role="listitem">
+Holmes, Avram J. et al. 2015. <span>“<span>Brain Genomics Superstruct
+Project</span> Initial Data Release with Structural, Functional, and
+Behavioral Measures.”</span> <em>Scientific Data</em> 2: 150031. <a
+href="https://doi.org/10.1038/sdata.2015.31">https://doi.org/10.1038/sdata.2015.31</a>.
+</div>
+<div id="ref-holz2023" class="csl-entry" role="listitem">
+Holz, NE, DL Floris, A Llera, PM Aggensteiner, SM Kia, T Wolfers, et al.
+2023. <span>“Age-Related Brain Deviations and Aggression.”</span>
+<em>Psychological Medicine</em> 53 (9): 4012–21. <a
+href="https://doi.org/10.1017/S003329172200068X">https://doi.org/10.1017/S003329172200068X</a>.
+</div>
+<div id="ref-huizenga2016" class="csl-entry" role="listitem">
+Huizenga, HM, JA Agelink van Rentergem, RP Grasman, D Muslimovic, and B
+Schmand. 2016. <span>“Normative Comparisons for Large Neuropsychological
+Test Batteries: User-Friendly and Sensitive Solutions to Minimize
+Familywise False Positives.”</span> <em>Journal of Clinical and
+Experimental Neuropsychology</em> 38 (6): 611–29. <a
+href="https://doi.org/10.1080/13803395.2015.1132299">https://doi.org/10.1080/13803395.2015.1132299</a>.
+</div>
+<div id="ref-kumar2023" class="csl-entry" role="listitem">
+Kumar, S, PRO Payne, and A Sotiras. 2023. <span>“Normative Modeling
+Using Multimodal Variational Autoencoders to Identify Abnormal Brain
+Volume Deviations in Alzheimer’s Disease.”</span> <em>Proceedings of
+SPIE</em> 12465. <a
+href="https://doi.org/10.1117/12.2654369">https://doi.org/10.1117/12.2654369</a>.
+</div>
+<div id="ref-liji2005" class="csl-entry" role="listitem">
+Li, J, and L Ji. 2005. <span>“Adjusting Multiple Testing in Multilocus
+Analyses Using the Eigenvalues of a Correlation Matrix.”</span>
+<em>Heredity</em> 95 (3): 221–27. <a
+href="https://doi.org/10.1038/sj.hdy.6800717">https://doi.org/10.1038/sj.hdy.6800717</a>.
+</div>
+<div id="ref-liu2024" class="csl-entry" role="listitem">
+Liu, W., F. Bretz, and M. Cortina-Borja. 2024. <span>“Distribution-Free
+Hyperrectangular Tolerance Regions for Setting Multivariate Reference
+Regions in Laboratory Medicine.”</span> <em>Statistics in Medicine</em>
+43 (8): 1604–14. <a
+href="https://doi.org/10.1002/sim.10019">https://doi.org/10.1002/sim.10019</a>.
+</div>
+<div id="ref-lv2021" class="csl-entry" role="listitem">
+Lv, J, M Di Biase, RFH Cash, L Cocchi, VL Cropley, P Klauser, et al.
+2021. <span>“Individual Deviations from Normative Models of Brain
+Structure in a Large Cross-Sectional Schizophrenia Cohort.”</span>
+<em>Molecular Psychiatry</em> 26 (7): 3512–23. <a
+href="https://doi.org/10.1038/s41380-020-00882-5">https://doi.org/10.1038/s41380-020-00882-5</a>.
+</div>
+<div id="ref-ma2024" class="csl-entry" role="listitem">
+Ma, X, A Jiang, J Dai, S Li, H Chen, Y Xie, et al. 2024.
+<span>“Comparative Analysis of Cortical Anatomy in Male Participants
+with Internet Gaming Disorder or Tobacco Use Disorder: Insights from
+Normative Modeling.”</span> <em>Journal of Behavioral Addictions</em> 13
+(3): 841–53. <a
+href="https://doi.org/10.1556/2006.2024.00044">https://doi.org/10.1556/2006.2024.00044</a>.
+</div>
+<div id="ref-marquand2016" class="csl-entry" role="listitem">
+Marquand, AF, I Rezek, J Buitelaar, and CF Beckmann. 2016.
+<span>“Understanding Heterogeneity in Clinical Cohorts Using Normative
+Models: Beyond Case-Control Studies.”</span> <em>Biological
+Psychiatry</em> 80 (7): 552–61. <a
+href="https://doi.org/10.1016/j.biopsych.2015.12.023">https://doi.org/10.1016/j.biopsych.2015.12.023</a>.
+</div>
+<div id="ref-panelplan" class="csl-entry" role="listitem">
+mmx76. 2026. <span>“Pre-Registration: After a Panel of Tests, How Do We
+Synthesize Multiple Red Flags?”</span>
+https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0012-panel-false-alarms/PREREGISTRATION.md.
+</div>
+<div id="ref-nhanes" class="csl-entry" role="listitem">
+National Center for Health Statistics. 2024. <span>“National Health and
+Nutrition Examination Survey: Standard Biochemistry Profile,
+Demographics and Questionnaire Files, 2013–2018 and August 2021–August
+2023.”</span> https://wwwn.cdc.gov/nchs/nhanes/.
+</div>
+<div id="ref-neu2026" class="csl-entry" role="listitem">
+Neu, N, P Favre, E Duchesnay, MJY Kang, Y Im, N Jahanshad, et al. 2026.
+<span>“Individualized Structural Brain Deviations in Bipolar i Disorder:
+A Normative Modeling Study of 4 660 ENIGMA Participants.”</span>
+<em>Research Square</em>. <a
+href="https://doi.org/10.21203/rs.3.rs-11169891/v1">https://doi.org/10.21203/rs.3.rs-11169891/v1</a>.
+</div>
+<div id="ref-nyholt2004" class="csl-entry" role="listitem">
+Nyholt, Dale R. 2004. <span>“A Simple Correction for Multiple Testing
+for Single-Nucleotide Polymorphisms in Linkage Disequilibrium with Each
+Other.”</span> <em>American Journal of Human Genetics</em> 74: 765–69.
+</div>
+<div id="ref-rigby2005" class="csl-entry" role="listitem">
+Rigby, R. A., and D. M. Stasinopoulos. 2005. <span>“Generalized Additive
+Models for Location, Scale and Shape.”</span> <em>Journal of the Royal
+Statistical Society: Series C (Applied Statistics)</em> 54 (3): 507–54.
+</div>
+<div id="ref-scarpazza2013" class="csl-entry" role="listitem">
+Scarpazza, C, G Sartori, MS De Simone, and A Mechelli. 2013. <span>“When
+the Single Matters More Than the Group: Very High False Positive Rates
+in Single Case Voxel Based Morphometry.”</span> <em>NeuroImage</em> 70:
+175–88. <a
+href="https://doi.org/10.1016/j.neuroimage.2012.12.045">https://doi.org/10.1016/j.neuroimage.2012.12.045</a>.
+</div>
+<div id="ref-calibratecharts" class="csl-entry" role="listitem">
+sci-commons. 2026a. <span>“Brain Charts Can Be Calibrated to a New Site
+with Few Local Controls.”</span>
+https://github.com/sci-commons/public-test/tree/main/manuscripts/P-0008-calibrate-brain-charts-few-controls.
+</div>
+<div id="ref-verifyintervals" class="csl-entry" role="listitem">
+———. 2026b. <span>“Sample Size Requirements for Verifying Transferred
+Reference Intervals in Laboratory Medicine and Neuroimaging.”</span>
+https://github.com/sci-commons/public-test/tree/main/manuscripts/P-0007-verify-transferred-reference-intervals.
+</div>
+<div id="ref-segal2023" class="csl-entry" role="listitem">
+Segal, A, L Parkes, K Aquino, SM Kia, T Wolfers, B Franke, et al. 2023.
+<span>“Regional, Circuit and Network Heterogeneity of Brain
+Abnormalities in Psychiatric Disorders.”</span> <em>Nature
+Neuroscience</em> 26 (9): 1613–29. <a
+href="https://doi.org/10.1038/s41593-023-01404-6">https://doi.org/10.1038/s41593-023-01404-6</a>.
+</div>
+<div id="ref-segal2026" class="csl-entry" role="listitem">
+Segal, A, RE Smith, S Chopra, S Oldham, L Parkes, K Aquino, et al. 2026.
+<span>“Multiscale Heterogeneity of White Matter Morphometry in
+Psychiatric Disorders.”</span> <em>Biological Psychiatry: Cognitive
+Neuroscience and Neuroimaging</em> 11 (9): 1110–22. <a
+href="https://doi.org/10.1016/j.bpsc.2025.03.014">https://doi.org/10.1016/j.bpsc.2025.03.014</a>.
+</div>
+<div id="ref-spaeth2026" class="csl-entry" role="listitem">
+Spaeth, J, C Fraza, D Yilmaz, L Deller, G Hasanaj, M Kallweit, et al.
+2026. <span>“Mapping Individual Neuroanatomical Alterations to
+Schizophrenia Psychopathology with Normative Modeling.”</span>
+<em>Translational Psychiatry</em> 16 (1). <a
+href="https://doi.org/10.1038/s41398-026-04597-z">https://doi.org/10.1038/s41398-026-04597-z</a>.
+</div>
+<div id="ref-timans2025" class="csl-entry" role="listitem">
+Timans, Alexander, Christoph-Nikolas Straehle, Kaspar Sakmann, Christian
+A. Naesseth, and Eric Nalisnick. 2025. <span>“<span>Max-Rank</span>:
+Efficient Multiple Testing for Conformal Prediction.”</span> In
+<em>Proceedings of the 28th International Conference on Artificial
+Intelligence and Statistics, PMLR 258</em>.
+</div>
+<div id="ref-gamlss2" class="csl-entry" role="listitem">
+Umlauf, Nikolaus, Mikis Stasinopoulos, Robert Rigby, Achim Zeileis, Reto
+Stauffer, Gillian Heller, Fernanda de Bastiani, Thomas Kneib, and
+Andreas Mayr. 2026. <span>“Gamlss2: Flexible Distributional Regression
+Using Generalized Additive Models for Location, Scale, and
+Shape.”</span> https://github.com/gamlss-dev/gamlss2, commit f34c742.
+</div>
+<div id="ref-volkmer2026" class="csl-entry" role="listitem">
+Volkmer, S, KM Kubera, S Fritze, G Brandt, DC Akkoc Altinok, J Daub, et
+al. 2026. <span>“Normative Age-Related Structural Brain Deviations
+Underlying Psychopathology, Cognitive Impairment and Neurological Soft
+Signs in Schizophrenia Spectrum Disorders.”</span> <em>Translational
+Psychiatry</em> 16 (1). <a
+href="https://doi.org/10.1038/s41398-026-03956-0">https://doi.org/10.1038/s41398-026-03956-0</a>.
+</div>
+<div id="ref-westfall1993" class="csl-entry" role="listitem">
+Westfall, Peter H., and S. Stanley Young. 1993. <em>Resampling-Based
+Multiple Testing: Examples and Methods for p-Value Adjustment</em>.
+Wiley.
+</div>
+<div id="ref-wolfers2020" class="csl-entry" role="listitem">
+Wolfers, T, CF Beckmann, M Hoogman, JK Buitelaar, B Franke, and AF
+Marquand. 2020. <span>“Individual Differences v. The Average Patient:
+Mapping the Heterogeneity in ADHD Using Normative Models.”</span>
+<em>Psychological Medicine</em> 50 (2): 314–23. <a
+href="https://doi.org/10.1017/S0033291719000084">https://doi.org/10.1017/S0033291719000084</a>.
+</div>
+<div id="ref-wolfers2021" class="csl-entry" role="listitem">
+Wolfers, T, J Rokicki, D Alnaes, P Berthet, I Agartz, SM Kia, et al.
+2021. <span>“Replicating Extensive Brain Structural Heterogeneity in
+Individuals with Schizophrenia and Bipolar Disorder.”</span> <em>Human
+Brain Mapping</em> 42 (8): 2546–55. <a
+href="https://doi.org/10.1002/hbm.25386">https://doi.org/10.1002/hbm.25386</a>.
+</div>
+<div id="ref-yu2025" class="csl-entry" role="listitem">
+Yu, K, R Ge, Y Yu, S Haas, N Sanford, LN Yatham, et al. 2025.
+<span>“Individual-Level Brain Phenotypes in First-Episode Mania:
+Normative Modelling of Brain Morphometry and brainAGE.”</span>
+<em>BJPsych Open</em> 11 (3): e95. <a
+href="https://doi.org/10.1192/bjo.2025.28">https://doi.org/10.1192/bjo.2025.28</a>.
+</div>
+<div id="ref-zabihi2019" class="csl-entry" role="listitem">
+Zabihi, M, M Oldehinkel, T Wolfers, V Frouin, D Goyard, E Loth, et al.
+2019. <span>“Dissecting the Heterogeneous Cortical Anatomy of Autism
+Spectrum Disorder Using Normative Models.”</span> <em>Biological
+Psychiatry: Cognitive Neuroscience and Neuroimaging</em> 4 (6): 567–78.
+<a
+href="https://doi.org/10.1016/j.bpsc.2018.11.013">https://doi.org/10.1016/j.bpsc.2018.11.013</a>.
+</div>
+<div id="ref-zadelaar2017" class="csl-entry" role="listitem">
+Zadelaar, JN, JA Agelink van Rentergem, and HM Huizenga. 2017.
+<span>“Univariate Comparisons Given Aggregated Normative Data.”</span>
+<em>The Clinical Neuropsychologist</em> 31 (6-7): 1155–72. <a
+href="https://doi.org/10.1080/13854046.2017.1348542">https://doi.org/10.1080/13854046.2017.1348542</a>.
+</div>
+</div>
+<p><a
+href="https://github.com/sci-commons/public-test/commits/main/manuscripts/P-0012-correct-individual-brain-chart-scores/manuscript.md">Recent
+changes to this text</a>: every edit, who made it and when.</p>
+</body>
+</html>

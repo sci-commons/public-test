@@ -110,6 +110,29 @@
    "built": []
   },
   {
+   "name": "P-0012-correct-individual-brain-chart-scores",
+   "title": "Correcting for multiple comparisons across regions in individual brain chart assessments",
+   "category": "Pending human review",
+   "question": "P-0012",
+   "versions": [],
+   "written": "AI-written",
+   "discussion": "",
+   "discussions": [],
+   "reviewers": [],
+   "date": "",
+   "venue": "",
+   "link": "",
+   "badges": [],
+   "started": "2027-01-02T14:44:06Z",
+   "updated": "2027-01-02T14:44:06Z",
+   "files": [
+    "index.html",
+    "manuscript.docx",
+    "manuscript.pdf"
+   ],
+   "built": []
+  },
+  {
    "name": "P-0005-trials-building-on-trials",
    "title": "Do new randomized trials build on earlier trials of the same treatment?",
    "category": "Pending human review",
