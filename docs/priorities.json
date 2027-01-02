@@ -463,7 +463,7 @@
      "path": "projects/mmx76/P-0017-stop-imaging-early",
      "user": "mmx76",
      "folder": "P-0017-stop-imaging-early",
-     "status": "Results posted",
+     "status": "In progress",
      "results": [
       {
        "path": "projects/mmx76/P-0017-stop-imaging-early/RESULTS.md",
@@ -471,7 +471,9 @@
        "added": "2027-01-02T10:23:26Z"
       }
      ],
-     "manuscripts": [],
+     "manuscripts": [
+      "P-0017-early-stopping-futility"
+     ],
      "locked": "2026-12-23T16:02:19+00:00"
     }
    ],
