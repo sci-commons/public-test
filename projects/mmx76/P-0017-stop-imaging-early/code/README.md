@@ -9,6 +9,7 @@ Written by: AI. Needs Python 3 with numpy, scipy, pandas and matplotlib, and Fre
 - `machines.py`: whether the type of machine, or measuring in batches, changed the measures (`CHECK-2026-12-23-machines.md`).
 - `run_p0017.py`: both predictions and the estimates in section 6. `run_all.sh` runs every step of it, four at a time.
 - `figures.py`, `information.py`: the figures and tables in `results/`.
+- `paper_figures.py`, `sample.py`, `scans_by_comparison.py`: the figures and two summary tables of the manuscript. The last one splits the planned estimate of scans used by comparison, from the same runs.
 - `recheck.py`: the second calculation, written by another AI agent from the plan alone.
 - `made_up.py`, `test_run.py`: checks of the scripts above on made-up people.
 

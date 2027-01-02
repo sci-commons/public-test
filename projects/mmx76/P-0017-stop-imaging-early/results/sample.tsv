@@ -1,0 +1,19 @@
+dataset	group	people	men	age, mean	age, SD
+Precision Aging Network	65 and over	570	197	70.7	4.0
+Precision Aging Network	Under 65	553	150	57.6	4.3
+Precision Aging Network	Men	347	347	65.2	7.6
+Precision Aging Network	Women	776	0	63.8	7.8
+ABIDE I and II	Autism	561	471	13.9	4.9
+ABIDE I and II	Typical development	712	521	13.9	5.1
+ds003653	Depression	28	7	30.0	7.0
+ds003653	Healthy	38	10	28.3	6.1
+ds007694	High schizotypy	41	10	21.8	2.1
+ds007694	Low schizotypy	44	15	22.3	1.8
+ds004466	Synesthesia	98	22	36.2	13.2
+ds004466	Controls	24	6	36.2	13.8
+ds003568	Depression, adolescents	26	7	16.5	1.6
+ds003568	Healthy adolescents	20	9	15.1	1.8
+ds002862	Reading or spelling difficulty	34	20	9.0	0.5
+ds002862	Typical readers	20	12	9.2	0.9
+ds004837	First-episode psychosis	34	25	22.7	3.8
+ds004837	Healthy	25	14	24.6	5.1

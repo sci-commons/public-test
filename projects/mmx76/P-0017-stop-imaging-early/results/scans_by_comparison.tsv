@@ -1,0 +1,6 @@
+comparison	difference in the whole dataset	measures	scans used, E-values, after every scan	scans used, Wald's test, after every scan	scans used, One check halfway
+older or younger	below 0.5 SD	1	96.52	88.24	116.29
+older or younger	0.5 SD or more	9	69.25	63.56	125.23
+men or women	below 0.5 SD	9	110.65	114.70	88.33
+men or women	0.5 SD or more	1	105.62	101.49	118.08
+autism	below 0.5 SD	10	85.01	81.75	87.05
