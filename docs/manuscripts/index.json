@@ -116,8 +116,10 @@
    "question": "P-0012",
    "versions": [],
    "written": "AI-written",
-   "discussion": "",
-   "discussions": [],
+   "discussion": "https://github.com/sci-commons/public-test/discussions/168",
+   "discussions": [
+    "https://github.com/sci-commons/public-test/discussions/168"
+   ],
    "reviewers": [],
    "date": "",
    "venue": "",
@@ -150,6 +152,31 @@
    "badges": [],
    "started": "2026-12-21T13:53:00Z",
    "updated": "2026-12-21T20:45:32Z",
+   "files": [
+    "index.html",
+    "manuscript.docx",
+    "manuscript.pdf"
+   ],
+   "built": []
+  },
+  {
+   "name": "P-0017-early-stopping-futility",
+   "title": "Early stopping for futility in brain imaging studies of group differences",
+   "category": "Pending human review",
+   "question": "P-0017",
+   "versions": [],
+   "written": "AI-written",
+   "discussion": "https://github.com/sci-commons/public-test/discussions/169",
+   "discussions": [
+    "https://github.com/sci-commons/public-test/discussions/169"
+   ],
+   "reviewers": [],
+   "date": "",
+   "venue": "",
+   "link": "",
+   "badges": [],
+   "started": "2027-01-02T14:44:23Z",
+   "updated": "2027-01-02T14:44:23Z",
    "files": [
     "index.html",
     "manuscript.docx",

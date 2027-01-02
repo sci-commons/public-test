@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Early stopping for futility in brain imaging studies of group differences</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <style>
+    :root { color-scheme: light dark; --muted: #6b7280; --line: #d1d5db; --accent: #2563eb; --soft: rgba(37,99,235,.07); }
+    html { color: CanvasText; background: Canvas; }
+    body { font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto;
+           padding: 0 1.1rem 4rem; hyphens: auto; overflow-wrap: break-word; }
+    header#title-block-header h1.title { font-size: 1.9rem; line-height: 1.25; margin: .6rem 0 1rem; }
+    h1, h2, h3, h4 { line-height: 1.3; }
+    h1 { font-size: 1.55rem; margin-top: 2.6rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.08rem; margin-top: 1.8rem; }
+    a { color: var(--accent); }
+    a:visited { color: var(--accent); }
+    blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 3px solid var(--accent); background: var(--soft); color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1.5rem 0; } figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+    code { font-size: .9em; } pre { overflow-x: auto; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem; }
+    .csl-entry { margin: .5rem 0; padding-left: 1.5em; text-indent: -1.5em; }
+    nav.ms { border: 1px solid var(--line); border-radius: .6rem; padding: .9rem 1rem; margin: 0 0 2rem; font-size: .95rem; line-height: 1.5; }
+    nav.ms p { margin: .45rem 0; }
+    nav.ms .crumb { color: var(--muted); font-size: .9rem; margin-top: 0; }
+    nav.ms .tags span { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                        background: var(--soft); font-size: .88rem; }
+    nav.ms .actions a { display: inline-block; margin: .2rem .35rem .2rem 0; padding: .5rem .8rem; min-height: 2.6rem;
+                        box-sizing: border-box; border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; }
+    nav.ms .actions a:hover, nav.ms .actions a:focus { background: var(--accent); color: #fff; }
+    nav.ms .tags a.badge { display: inline-block; margin: 0 .35rem .3rem 0; padding: .1rem .55rem; border-radius: 1rem;
+                          border: 1px solid var(--accent); font-size: .88rem; text-decoration: none; }
+    nav.ms .how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .6rem 0; padding: .4rem 0; }
+    nav.ms .how-title { font-weight: 600; margin: .3rem 0; }
+    nav.ms .step { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; margin: .45rem 0; }
+    nav.ms .step a { display: inline-block; padding: .5rem .8rem; min-height: 2.6rem; box-sizing: border-box;
+                     border: 1px solid var(--accent); border-radius: .5rem; text-decoration: none; white-space: nowrap; }
+    nav.ms .step a:hover, nav.ms .step a:focus { background: var(--accent); color: #fff; }
+    nav.ms .step span { flex: 1 1 16rem; font-size: .9rem; }
+    nav.ms .meta, nav.ms details { color: var(--muted); font-size: .9rem; }
+    nav.ms details p { color: CanvasText; }
+    nav.ms summary { cursor: pointer; }
+    @media (max-width: 600px) { body { font-size: 16px; margin-top: 1rem; } header#title-block-header h1.title { font-size: 1.55rem; } }
+    @media print { nav.ms { display: none; } body { max-width: none; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+<nav class="ms">
+<p class="crumb"><a href="../../">Scientific Commons</a> · Question P-0017</p>
+<p class="tags"><span>Living draft, rebuilt on every merge</span><span>AI-written</span><span>Pending human review</span></p>
+<div class="how"><p class="how-title">How this manuscript works</p>
+<div class="step"><a href="https://github.com/sci-commons/public-test/edit/main/manuscripts/P-0017-early-stopping-futility/manuscript.md">Suggest an edit</a><span><b>Edit:</b> Anyone can suggest an edit. It merges once the checks pass, and anyone can undo a merged change with /revert.</span></div>
+<div class="step"><a href="https://github.com/sci-commons/public-test/new/main/manuscripts/P-0017-early-stopping-futility/versions?filename=v1.md&amp;value=What%20v1%20holds%2C%20in%20a%20sentence%20or%20two%2C%20and%20what%20changed%20since%20the%20version%20before.%0A">Release this draft as v1</a><span><b>Release:</b> Anyone can propose a version; it&#x27;s released once another contributor says yes.</span></div>
+</div>
+<p class="actions"><a href="manuscript.docx" download="P-0017-early-stopping-futility.docx">DOCX</a> <a href="manuscript.pdf">PDF</a> <a href="https://github.com/sci-commons/public-test/issues/new?template=review.yml&amp;manuscript=P-0017-early-stopping-futility">Add a review</a></p>
+<p class="meta">Versions: <a href="">living draft</a> · <a href="https://github.com/sci-commons/public-test/commits/main/manuscripts/P-0017-early-stopping-futility/manuscript.md">every edit</a> · <a href="https://github.com/sci-commons/public-test/discussions/169">discussion</a></p>
+<details><summary>How editing and reviews work</summary><p>Suggest an edit opens the text in GitHub's editor: keep one sentence per line, press Propose changes, and fill in the Written by line. Edits merge once the checks pass; a person's very first change to the repository waits for a yes from another contributor, or 7 days with no objection. Anyone can undo a merged change by commenting /revert on its pull request. Cite as [@key] with the entry in references.bib. Nobody owns a manuscript: a version is released once another contributor says yes. Reviews are suggestions: nobody has to act on one. A review is filed with your name, GitHub account and email, all public, as text or a DOCX or PDF with comments. Disagree with a passage? Say so on the discussion board. To build any past state, comment <code>/build P-0017-early-stopping-futility &lt;commit, tag or date&gt;</code> on any issue.</p></details>
+</nav>
+<header id="title-block-header">
+<h1 class="title">Early stopping for futility in brain imaging studies
+of group differences</h1>
+</header>
+<h2 id="signed-human-reviews-and-checks">Signed human reviews and
+checks</h2>
+<p>Reviews are suggestions: nobody has to act on them, and they never
+block a change. A name is optional; each person below signed a review or
+a check of the numbers with theirs.</p>
+<p>None yet.</p>
+<h2 id="reviews-and-verifications">Reviews and verifications</h2>
+<p>None yet.</p>
+<blockquote>
+<p>Living draft (AI-written), rebuilt on every merge. Anyone can edit it
+by pull request; every edit is in the git history.</p>
+</blockquote>
+<h1
+id="early-stopping-for-futility-in-brain-imaging-studies-of-group-differences">Early
+stopping for futility in brain imaging studies of group differences</h1>
+<p><em>Written by AI (Claude); see Use of AI.</em> <em>Items in square
+brackets are left for the people who submit it.</em></p>
+<h2 id="abstract">Abstract</h2>
+<p>Brain imaging studies often compare two groups, and many of these
+comparisons end without a difference large enough to matter. Clinical
+trials can stop early when this outcome becomes likely, which is called
+stopping for futility, and the same rules could spare participants and
+scanning costs in imaging research. However, it is unclear how often
+they would work for real brain measures, where differences are small and
+people are not scanned in random order. Here, we replayed studies of 128
+structural MRI scans drawn from 2,396 people in two public datasets,
+comparing people with and without autism, men and women, and older and
+younger adults on ten brain volumes. A study was futile if the
+difference in the whole dataset was below 0.5 standard deviations (SD).
+Checking e-values after every scan, which limits error rates however
+often the data are examined, stopped 57.6% of futile studies before the
+last scan (95% confidence interval 52.1-63.1%), and a single look at 64
+scans stopped 60.8%. E-values stopped more of the autism studies, and
+the single look more of those comparing men and women, where covariates
+left less information in each scan. E-values could also stop early for a
+clear difference, but had lower power: in simulated studies of a 0.5 SD
+difference, they detected it by 128 scans in 49%, compared with 73% for
+the single look. Scanning one site after another added few wrong
+conclusions to sequential checks, and real scanning orders gave no sign
+of harm, although that evidence is weak. With a smallest difference of
+interest of 0.3 SD, e-values stopped only 10% of futile studies. We
+recommend that imaging studies state the smallest difference of interest
+and plan at least one look for futility, and that they check after every
+scan only when they also want to stop early for a difference or continue
+past the planned size.</p>
+<p><strong>Keywords:</strong> futility; sequential testing; e-values;
+structural MRI; sample size; study design</p>
+<h2 id="introduction">1 Introduction</h2>
+<p>Many brain imaging studies compare two groups, such as patients and
+controls, on a measure of brain structure. Differences between such
+groups are often small. In a consortium analysis of 3,222 people, autism
+was associated with differences of at most 0.21 standard deviations (SD)
+in cortical thickness and 0.13 SD in subcortical volume <span
+class="citation" data-cites="vanrooij2018">(Rooij et al. 2018)</span>.
+Highly cited clinical studies of brain structure had a median of 50
+participants <span class="citation" data-cites="szucs2020">(Szucs and
+Ioannidis 2020)</span>, which is far too few to find differences of this
+size. Studies planned for larger differences will therefore often find
+nothing.</p>
+<p>Clinical trials have a remedy for this problem. A trial can examine
+its data before the end and stop for futility, meaning that it is
+unlikely to show a benefit that matters <span class="citation"
+data-cites="lachin2005">(Lachin 2005)</span>. In ten cancer trials
+analyzed retrospectively, looks for futility could have stopped some of
+the five trials with no benefit, but also two of the four with moderate
+benefits <span class="citation" data-cites="jitlal2012">(Jitlal et al.
+2012)</span>. Of seven surgical trials replayed from their own data and
+dates, two would very likely have stopped for futility <span
+class="citation" data-cites="parsons2022">(Parsons et al. 2022)</span>.
+Group sequential designs have been recommended for animal experiments
+for the same reason <span class="citation"
+data-cites="neumann2017">(Neumann et al. 2017)</span>.</p>
+<p>However, imaging studies rarely use these methods, and there is
+little evidence on how they would perform. In positron emission
+tomography, a sequential analysis with Bayes factors of 40 patients with
+depression and 40 controls would have stopped after 54 people, in this
+case because of a clear difference <span class="citation"
+data-cites="svensson2021">(Svensson et al. 2021)</span>. In
+electroencephalography, planned interim looks reduced the average sample
+size in simulations based on real data <span class="citation"
+data-cites="veillette2023">(Veillette, Ho, and Nusbaum 2023)</span>.
+Sequential tests have also shortened functional MRI scans within a
+person <span class="citation" data-cites="carr2021">(Carr et al.
+2021)</span>, and an interim look could have ended a study of repeated
+measurements early <span class="citation" data-cites="gerke2017">(Gerke
+et al. 2017)</span>. To our knowledge, no study has replayed completed
+MRI comparisons between groups to measure how often futile ones could be
+stopped.</p>
+<p>Recent statistical methods make early stopping simpler. An e-value
+measures the evidence against a hypothesis, and it can be examined after
+every participant without inflating the error rate <span
+class="citation" data-cites="grunwald2024">(Grünwald, Heide, and Koolen
+2024)</span>. Studies can therefore stop at any time, or continue beyond
+the planned sample size. Most work on e-values concerns stopping when
+there is an effect. Their use for futility has been studied mainly in
+theory and simulation <span class="citation"
+data-cites="sokolova2026 baas2026">(Sokolova and Sokolov 2026; Baas,
+Schure, and Rosmalen 2026)</span>, and an analysis of more than 20,000
+clinical trials with e-values did not consider it <span class="citation"
+data-cites="long2026">(Long and Zwet 2026)</span>. Two questions remain
+for imaging. First, real differences between groups are rarely exactly
+zero, and a small real difference can keep a study running without an
+answer. Second, sequential methods assume that people are exchangeable
+over time, whereas scanners drift, sites start at different times and
+patients may be scanned before controls.</p>
+<p>Here, we replayed studies of 128 people drawn from two large MRI
+datasets. We compared e-values after every scan with an established
+sequential test and with one interim look halfway. We then tested the
+two sequential methods in people ordered by their real scan dates, and
+in studies that completed one site before the next. We found that each
+method stopped about 60% of futile studies, but that they differed in
+which studies they stopped and in how many real differences they
+missed.</p>
+<h2 id="methods">2 Methods</h2>
+<h3 id="data-and-ethics">2.1 Data and ethics</h3>
+<p>We used two large public datasets and six smaller ones (Supplementary
+Table S1). The Precision Aging Network scanned adults aged 49-79 at four
+sites in the United States over more than four years <span
+class="citation" data-cites="barnes2025 pandata">(C. A. Barnes and
+Najafi 2025; Carol A. Barnes et al., n.d.)</span>. We included n=1,123
+people (347 men, 776 women) and made two comparisons, 65 and over
+against under 65 and men against women. The Autism Brain Imaging Data
+Exchange (ABIDE I and II) combines studies of autism from many sites
+<span class="citation" data-cites="dimartino2014 dimartino2017">(Di
+Martino et al. 2014, 2017)</span>. We included n=1,273 people aged 6-30
+from 24 sites (561 with autism, 712 with typical development), selected
+as in our study of harmonization <span class="citation"
+data-cites="harmonization">(sci-commons 2026)</span>. The smaller
+studies came from OpenNeuro, were chosen because their scan times had
+been kept, and included 46 to 122 people each. They compared depression
+<span class="citation" data-cites="baranger2021 liuzzi2022">(Baranger et
+al. 2021; Liuzzi et al. 2022)</span>, schizotypy <span class="citation"
+data-cites="iseli2025">(Iseli et al. 2025)</span>, synesthesia <span
+class="citation" data-cites="racey2023">(Racey et al. 2023)</span>,
+reading or spelling difficulty <span class="citation"
+data-cites="banfidata">(Banfi et al., n.d.)</span> and first-episode
+psychosis <span class="citation"
+data-cites="lopezcaballero2024">(López-Caballero et al. 2024)</span>
+with controls.</p>
+<p>This study analyzed only de-identified data that are already public.
+The source studies obtained consent and ethical approval, as described
+in their own publications. [Ethics statement for the submitting
+institution.]</p>
+<h3 id="brain-measures">2.2 Brain measures</h3>
+<p>We studied ten volumes, each summed over the left and right sides:
+hippocampus, amygdala, thalamus, caudate, putamen, pallidum, accumbens,
+lateral ventricle (on a log scale), cerebral cortex and cerebral white
+matter. For the OpenNeuro datasets, including the Precision Aging
+Network, we measured them on T1-weighted scans with SynthSeg in its
+robust mode <span class="citation" data-cites="billot2023">(Billot et
+al. 2023)</span>, as distributed with FreeSurfer 7.4.1. ABIDE volumes
+were published FreeSurfer results <span class="citation"
+data-cites="fischl2012">(Fischl 2012)</span>, and the two kinds of
+measure were never mixed in one comparison. We excluded SynthSeg results
+with any quality score below 0.65, people with a value more than 5
+scaled median absolute deviations from their site’s median, and studies
+left with fewer than 15 people in a group. The quality limit removed the
+most scans from two small studies, of schizotypy (51 of 137) and
+depression in adults (19 of 87), and from a seventh study, of autism
+<span class="citation" data-cites="fadeev2024">(Fadeev et al.
+2024)</span>, which was then dropped because only 25 of its 74 scans
+passed.</p>
+<p>Each measure was treated as the single outcome of its own study. The
+group difference came from a linear model with age, sex, head size and
+site, leaving out age or sex when it defined the groups. Differences are
+in SD of the residuals.</p>
+<h3 id="stopping-rules">2.3 Stopping rules</h3>
+<p>A study was planned for 128 people, the usual number for detecting a
+difference of 0.5 SD with 80% power in a two-sided test at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\alpha = 0.05</annotation></semantics></math>.
+We took 0.5 SD as the smallest difference of interest <span
+class="citation" data-cites="lakens2018">(Lakens, Scheel, and Isager
+2018)</span>. A study could stop for a difference, stop for futility, or
+end without either answer, which we call inconclusive.</p>
+<p><strong>E-values after every scan.</strong> After
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+people, the linear model gives a t statistic
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>n</mi></msub><annotation encoding="application/x-tex">t_n</annotation></semantics></math>
+for the group difference with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mi>n</mi></msub><annotation encoding="application/x-tex">\nu_n</annotation></semantics></math>
+residual degrees of freedom. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>g</mi><mi>n</mi></msub><annotation encoding="application/x-tex">g_n</annotation></semantics></math>
+be the variance of the estimated difference relative to the residual
+variance, which is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">4/n</annotation></semantics></math>
+for equal groups and no covariates. The evidence for a difference is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>n</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><msup><mi>τ</mi><mn>2</mn></msup><msub><mi>g</mi><mi>n</mi></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>1</mn><mo>+</mo><msubsup><mi>t</mi><mi>n</mi><mn>2</mn></msubsup><mi>/</mi><msub><mi>ν</mi><mi>n</mi></msub></mrow><mrow><mn>1</mn><mo>+</mo><msubsup><mi>t</mi><mi>n</mi><mn>2</mn></msubsup><mi>/</mi><mo stretchy="false" form="prefix">{</mo><msub><mi>ν</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>τ</mi><mn>2</mn></msup><mi>/</mi><msub><mi>g</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>ν</mi><mi>n</mi></msub><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+E_n = \left(1+\frac{\tau^2}{g_n}\right)^{-1/2} \left(\frac{1+t_n^2/\nu_n}{1+t_n^2/\{\nu_n(1+\tau^2/g_n)\}}\right)^{(\nu_n+1)/2},
+</annotation></semantics></math></p>
+<p>which compares differences centered at zero with an SD of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\tau = 0.5</annotation></semantics></math>
+against no difference <span class="citation"
+data-cites="lindon2026">(Lindon et al. 2026)</span>. The evidence for
+futility is measured in each direction by</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>F</mi><mi>n</mi><mo>±</mo></msubsup><mo>=</mo><mfrac><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo>;</mo><mspace width="0.167em"></mspace><msub><mi>ν</mi><mi>n</mi></msub><mo>,</mo><mspace width="0.167em"></mspace><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo>;</mo><mspace width="0.167em"></mspace><msub><mi>ν</mi><mi>n</mi></msub><mo>,</mo><mspace width="0.167em"></mspace><mo>±</mo><mn>0.5</mn><mi>/</mi><msqrt><msub><mi>g</mi><mi>n</mi></msub></msqrt><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
+F_n^{\pm} = \frac{f(t_n;\, \nu_n,\, 0)}{f(t_n;\, \nu_n,\, \pm 0.5/\sqrt{g_n})},
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>;</mo><mi>ν</mi><mo>,</mo><mi>λ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(t; \nu, \lambda)</annotation></semantics></math>
+is the density of a noncentral t distribution with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>
+degrees of freedom and noncentrality
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>.
+It increases when the data fit no difference better than a difference of
+0.5 SD in that direction. The study stops for a difference when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>n</mi></msub><annotation encoding="application/x-tex">E_n</annotation></semantics></math>
+reaches 20, and for futility once both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>F</mi><mi>n</mi><mo>+</mo></msubsup><annotation encoding="application/x-tex">F_n^{+}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>F</mi><mi>n</mi><mo>−</mo></msubsup><annotation encoding="application/x-tex">F_n^{-}</annotation></semantics></math>
+have reached 5. If the linear model holds, with normal errors, equal
+spread in the two groups and a constant difference, a study with no
+difference ever reaches the first limit with probability at most 5%,
+however often the data are examined <span class="citation"
+data-cites="perezortiz2024">(Pérez-Ortiz et al. 2024)</span>. Likewise,
+a study with a difference of 0.5 SD ever reaches the second with
+probability at most 20%, and larger differences make this less likely.
+These limits bound the two kinds of wrong stop. They do not ensure 80%
+power to declare a difference, because a study can also end
+inconclusive.</p>
+<p><strong>Sequential t test.</strong> Wald’s sequential probability
+ratio test in its t test form also checks after every scan <span
+class="citation" data-cites="wald1945 schnuerch2020">(Wald 1945;
+Schnuerch and Erdfelder 2020)</span>. It uses one likelihood ratio, for
+a difference of exactly 0.5 SD in either direction against none, and
+stops for a difference at 16 and for futility at 0.21. Its limits are
+approximate.</p>
+<p><strong>One interim look.</strong> The simplest rule tests the
+difference once, at 64 of the 128 people, and stops for futility if p
+&gt; 0.33. If the trend seen so far continued, the full study would then
+have less than about a 20% chance of p &lt; 0.05. Otherwise the study is
+completed and tested at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\alpha = 0.05</annotation></semantics></math>,
+and it is inconclusive if p ≥ 0.05.</p>
+<h3 id="replayed-studies">2.4 Replayed studies</h3>
+<p><strong>Futile studies.</strong> For each of the three large
+comparisons, we drew 1,000 studies of 64 people per group in random
+order. Studies of autism came from as few randomly chosen sites as gave
+64 people per group. With ten measures, this gave 30 comparisons. A
+comparison was futile if the estimated difference in the whole dataset
+was below 0.5 SD in either direction. The main outcome was the
+percentage of futile studies stopped for futility before scan 128,
+averaged over the futile comparisons with equal weight.</p>
+<p><strong>Scanning order.</strong> We compared each order with random
+orders of the same people, for the two methods that check after every
+scan. These studies ran to their full size, and the results were judged
+against the full study. In real order, we used the six small studies and
+nine studies of 124 or 125 people dealt in turn from the Precision Aging
+Network, each used for age and for sex, for 24 comparisons and 1,000
+random orders of each. Site by site, every site was completed before the
+next began, with the sites in random order. For each large comparison,
+we drew 300 such studies and 20 random orders of each, from 100 people
+at each of the four Precision Aging Network sites or from everyone at 6
+random ABIDE sites. A conclusion was wrong if the full study
+contradicted it: a stop for a difference where the full study had p ≥
+0.05, or a stop for futility where it estimated a difference of 0.5 SD
+or more. The outcome was the increase in wrong conclusions per 100
+studies.</p>
+<h3 id="statistical-analysis">2.5 Statistical analysis</h3>
+<p>We tested two hypotheses about the e-values. The first was that they
+stop more than 50% of futile studies, and the second was that neither
+order adds 5 or more wrong conclusions per 100 studies. A hypothesis was
+supported if the whole 95% confidence interval (CI) lay on the predicted
+side of its limit, for both orders in the second. CIs are the estimate
+plus and minus 1.96 SDs. The SD was taken over 500 bootstrap samples of
+people, and of sites for ABIDE, with the futile comparisons identified
+again in each sample. For the real order it was taken over the random
+orders, so that interval does not reflect which people or studies were
+included.</p>
+<p>The study was pre-registered before any brain measure was examined. A
+dated amendment, also made before then, kept the Precision Aging Network
+after we learned that its dates had been shifted by 1 to 15 days for
+each person. In a replayed study this moved people by 0.2 places on
+average, and we also report results without this dataset. We had
+previously compared autism with typical development on similar measures
+in the same ABIDE data <span class="citation"
+data-cites="harmonization">(sci-commons 2026)</span>, so that comparison
+was not a blind prediction. The other results were planned as estimates
+without a test, except for two exploratory analyses added after the
+results were known. One asked how many independent people without
+covariates would carry the same information as 128 people in each
+comparison, which is the average of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><msub><mi>g</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">4/g_n</annotation></semantics></math>.
+The other compared the results for single measures with the simulations
+below.</p>
+<p>Before the data were examined, we simulated 4,000 studies for each of
+several true differences, with normal measures, equal groups and one
+covariate unrelated to the groups. We also simulated studies that break
+the assumptions of the methods. Costs assume one hour of scanning per
+person at $500 to $650, the range of public rates at three US
+universities in December 2026 <span class="citation"
+data-cites="ratewayne rateutah ratekentucky">(Wayne State University,
+n.d.; University of Utah, n.d.; University of Kentucky,
+n.d.)</span>.</p>
+<h2 id="results">3 Results</h2>
+<h3
+id="in-simulations-sequential-tests-stop-more-studies-when-there-is-no-difference">3.1
+In simulations, sequential tests stop more studies when there is no
+difference</h3>
+<p>With no true difference, e-values stopped 81% of simulated studies
+for futility by 128 scans, the sequential t test 86% and the single look
+67% (Figure 1a). These percentages fell quickly as the true difference
+grew, to 43%, 48% and 39% at 0.3 SD. At a true difference of 0.5 SD, all
+three stopped 15% to 17% of studies for futility.</p>
+<p>The sequential rules declared fewer differences by 128 scans (Figure
+1b). At 0.5 SD, e-values declared a difference in 49% of studies, the
+sequential t test in 65% and the single look in 73%. On average, they
+also used fewer scans at every size of difference (Figure 1c).</p>
+<figure>
+<img src="figures/fig1-simulated.png"
+alt="Figure 1. Performance of three stopping rules in simulated studies. (a) Percentage of studies stopped for futility, (b) percentage that declared a difference and (c) average number of scans used, by the true difference in standard deviations (SD). Studies were planned for 128 scans, with equal groups, normal measures and a covariate unrelated to the groups. E-values and the sequential t test check after every scan, and the single interim look is at 64 scans. The dotted line is the smallest difference of interest, 0.5 SD. Each point is 4,000 studies." />
+<figcaption aria-hidden="true"><strong>Figure 1. Performance of three
+stopping rules in simulated studies.</strong> (a) Percentage of studies
+stopped for futility, (b) percentage that declared a difference and (c)
+average number of scans used, by the true difference in standard
+deviations (SD). Studies were planned for 128 scans, with equal groups,
+normal measures and a covariate unrelated to the groups. E-values and
+the sequential t test check after every scan, and the single interim
+look is at 64 scans. The dotted line is the smallest difference of
+interest, 0.5 SD. Each point is 4,000 studies.</figcaption>
+</figure>
+<h3 id="more-than-half-of-futile-studies-were-stopped-early">3.2 More
+than half of futile studies were stopped early</h3>
+<p>Of the 30 comparisons, 20 were futile: all ten measures for autism,
+nine for sex and one for age. E-values stopped 57.6% of futile studies
+before the last scan (CI 52.1-63.1%), which supported our first
+hypothesis (Figure 2a). The sequential t test stopped 63.2% (CI
+57.1-69.4%) and the single look 60.8% (CI 56.1-65.5%).</p>
+<p>The comparisons differed. For autism, e-values stopped 74.2% of
+studies (CI 68.3-80.2%) and the single look 64.0% (CI 59.8-68.2%). For
+sex, this was reversed, at 43.7% (CI 37.9-49.5%), below the 50% limit,
+and 62.0% (CI 58.0-66.0%). The one futile measure for age, the
+hippocampus, had a difference of 0.49 SD, and all three rules stopped
+fewer than 20% of its studies. Repeated without the Precision Aging
+Network, with new random draws, the analysis rests on autism alone and
+supported the hypothesis, at 74.7% (CI 68.6-80.8%).</p>
+<p>E-values stopped 0.4% of futile studies by 32 scans, 20% by 64 and
+43% by 96 (Figure 2b). The median stop was at 76 scans. By 200 scans,
+they had stopped 88% of the futile studies of autism, 65% of those of
+sex and 16% of the one for age.</p>
+<figure>
+<img src="figures/fig2-futile-studies-stopped.png"
+alt="Figure 2. Futile studies stopped early. (a) Percentage of futile studies stopped for futility before 128 scans, for all 20 futile comparisons and for each pair of groups, with the number of futile measures in brackets. Bars are 95% confidence intervals, and the dotted line is the 50% limit of the first hypothesis. (b) Percentage stopped by the number of scans done, including scan 128, averaged over the 20 futile comparisons. A study was futile if the difference in the whole dataset was below 0.5 SD." />
+<figcaption aria-hidden="true"><strong>Figure 2. Futile studies stopped
+early.</strong> (a) Percentage of futile studies stopped for futility
+before 128 scans, for all 20 futile comparisons and for each pair of
+groups, with the number of futile measures in brackets. Bars are 95%
+confidence intervals, and the dotted line is the 50% limit of the first
+hypothesis. (b) Percentage stopped by the number of scans done,
+including scan 128, averaged over the 20 futile comparisons. A study was
+futile if the difference in the whole dataset was below 0.5
+SD.</figcaption>
+</figure>
+<h3 id="early-stopping-depends-on-the-information-in-each-scan">3.3
+Early stopping depends on the information in each scan</h3>
+<p>For autism and age, the percentage of studies stopped by e-values was
+within 10 percentage points of the simulated value for a difference of
+the same size (Figure 3a, exploratory). For sex, it was lower by about
+20 to 30 points for the seven measures with differences below 0.2 SD.
+After adjusting for covariates, 128 people carried as much information
+as 120 people without covariates for autism and 121 for age, but only 70
+for sex.</p>
+<p>The single look responded differently (Figure 3b). It stopped a
+similar share of studies of very small differences for autism and for
+sex, but it also stopped more studies of larger differences for sex than
+the simulations predicted. The cortex differed by 0.75 SD between men
+and women, and the single look stopped 15.5% of these studies for
+futility, compared with 4.1% for e-values. This was the only measure for
+sex with a difference above 0.5 SD.</p>
+<figure>
+<img src="figures/fig3-by-measure.png"
+alt="Figure 3. Studies stopped for futility, by the size of the difference. Each point is one of ten brain measures in one comparison, from 1,000 studies of up to 128 scans, for (a) e-values after every scan and (b) one interim look at 64 scans. Shading marks futile comparisons, with a difference below 0.5 SD in the whole dataset. The line is the result in simulated studies, as in Figure 1a." />
+<figcaption aria-hidden="true"><strong>Figure 3. Studies stopped for
+futility, by the size of the difference.</strong> Each point is one of
+ten brain measures in one comparison, from 1,000 studies of up to 128
+scans, for (a) e-values after every scan and (b) one interim look at 64
+scans. Shading marks futile comparisons, with a difference below 0.5 SD
+in the whole dataset. The line is the result in simulated studies, as in
+Figure 1a.</figcaption>
+</figure>
+<h3 id="savings-come-with-missed-differences">3.4 Savings come with
+missed differences</h3>
+<p>In futile studies, e-values saved an average of 31 of the 128 scans
+and the single look saved 39 (Table 1), or about $15,000 to $25,000 of
+scanning per study. The advantage of the single look came from the
+comparison of sex, where futile studies used 88 scans with it and 111
+with e-values. For autism they used 87 and 85, and for age 116 and 97
+(Supplementary Table S5). Where the difference was 0.5 SD or more, both
+sequential rules also stopped early for a difference and saved 55 to 61
+scans, whereas the single look saved 3.</p>
+<p>The price was missed differences. Of studies with a difference of 0.5
+SD or more, e-values declared it in 82% by 128 scans, the sequential t
+test in 89% and the single look in 92%. Most of the other studies with
+e-values were inconclusive and could have continued. At 200 scans,
+e-values had declared a difference in 92%. Most of these differences
+were well above 0.5 SD, so the loss was smaller than at exactly 0.5 SD
+in the simulations (49% for e-values and 73% for the single look). For
+the five real differences below 0.5 SD (p &lt; 0.05 in the whole
+dataset), e-values stopped for futility in 41% of studies and the single
+look in 48%.</p>
+<p>Errors were within their limits. E-values stopped 3.9% of studies
+with a difference of 0.5 SD or more for futility (limit 20%), and at
+most 11.8% for any one measure. With group labels shuffled, they
+declared a difference in 1.5% of studies (limit 5%), compared with about
+4% for the sequential t test and the single look. Studies that stopped
+early for a difference overestimated it. For age, the average estimate
+at stopping was 0.81 to 1.19 SD across measures, where the whole dataset
+gave 0.49 to 0.99 SD. For the amygdala in men and women, it was 0.98 SD
+instead of 0.27 SD, in the 5% of studies that declared a difference.</p>
+<p><strong>Table 1. Scans used and conclusions of three stopping rules
+in real data.</strong> Averages over 20 futile comparisons and 10
+comparisons with a difference of 0.5 SD or more in the whole dataset, in
+studies of at most 128 scans. Stops for futility in futile studies are
+those before scan 128, and the other rows include scan 128. Savings are
+for futile studies, at $500 to $650 per scan.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>E-values</th>
+<th>Sequential t test</th>
+<th>One interim look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Futile studies</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Stopped for futility</td>
+<td>58%</td>
+<td>63%</td>
+<td>61%</td>
+</tr>
+<tr>
+<td>Average scans used</td>
+<td>97</td>
+<td>97</td>
+<td>89</td>
+</tr>
+<tr>
+<td>Savings per study</td>
+<td>$15,000-20,000</td>
+<td>$16,000-20,000</td>
+<td>$19,000-25,000</td>
+</tr>
+<tr>
+<td><strong>Difference of 0.5 SD or more</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Difference declared</td>
+<td>82%</td>
+<td>89%</td>
+<td>92%</td>
+</tr>
+<tr>
+<td>Stopped for futility</td>
+<td>4%</td>
+<td>3%</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>Inconclusive at 128 scans</td>
+<td>14%</td>
+<td>8%</td>
+<td>3%</td>
+</tr>
+<tr>
+<td>Average scans used</td>
+<td>73</td>
+<td>67</td>
+<td>125</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scanning-order-adds-few-wrong-conclusions">3.5 Scanning order
+adds few wrong conclusions</h3>
+<p>With e-values, the real order changed the number of wrong conclusions
+by -0.4 per 100 studies (CI -1.6 to 0.9) compared with random orders,
+and completing one site after another changed it by 0.2 (CI -0.9 to 1.4;
+Figure 4). Both intervals lay below 5, which supported our second
+hypothesis. The verdict was the same for the sequential t test, without
+the Precision Aging Network, and, for the real order, with the scan date
+in the model (Supplementary Table S3). We did not test the single look
+in this way.</p>
+<p>The test of the real order was weak, because wrong conclusions were
+rare in any order. E-values gave only 1 in 240 real-order replays
+(permutation p = 0.82 for more in the real order).</p>
+<figure>
+<img src="figures/fig4-order.png"
+alt="Figure 4. Extra wrong conclusions when people are not scanned in random order. Difference from random orders of the same people, for studies replayed in their real scanning order and for studies that completed one site before the next. A conclusion is wrong if the full study contradicts it. Bars are 95% confidence intervals, and the dotted line is the limit of 5 per 100 studies." />
+<figcaption aria-hidden="true"><strong>Figure 4. Extra wrong conclusions
+when people are not scanned in random order.</strong> Difference from
+random orders of the same people, for studies replayed in their real
+scanning order and for studies that completed one site before the next.
+A conclusion is wrong if the full study contradicts it. Bars are 95%
+confidence intervals, and the dotted line is the limit of 5 per 100
+studies.</figcaption>
+</figure>
+<h3
+id="the-smallest-difference-of-interest-determines-what-can-be-stopped">3.6
+The smallest difference of interest determines what can be stopped</h3>
+<p>With a smallest difference of interest of 0.8 SD, e-values stopped
+77% of futile studies, and with 0.3 SD they stopped 10% (Supplementary
+Table S3). A stricter limit of 10 in place of 5 for futility stopped
+38%.</p>
+<p>Studies of the whole cortex could not stop early. With 68 cortical
+regions tested separately in 100 studies each of age and sex, no study
+had an answer in every region by 128 scans. Stopping at the first answer
+would have left most real differences unanswered. The first answer came
+after 32 scans on average for age and 53 for sex, when almost all of the
+regions that differed by 0.5 SD or more (12 and 5) still had no
+answer.</p>
+<h2 id="discussion">4 Discussion</h2>
+<p>We replayed MRI studies of group differences and found that about 60%
+of futile ones could be stopped before their last scan. Checking
+e-values after every scan and looking once at the halfway point stopped
+a similar number overall, but not in the same comparisons. Scanning
+order added few wrong conclusions to the sequential checks, although the
+evidence from real orders is limited.</p>
+<p>The choice between the two depends on what else the study needs. One
+planned look requires only a standard test, and it stopped as many
+futile studies as checking after every scan. It also kept more power,
+because any rule that can stop early for a difference gives up some
+power at a fixed maximum. In simulated studies of the planned difference
+of 0.5 SD, 128 scans were enough to declare it in 73% of studies with
+the single look and only 49% with e-values. However, the single look
+forecasts the final p-value and does not show that the difference is
+small. When covariates remove much of the information, as head size
+probably does in comparisons of men and women, it may therefore stop
+more studies of real differences, as it did for the cortex. E-values
+stop for futility only once the data count against a difference that
+matters, so less information should mean later stopping instead of more
+errors. They can also stop early for a clear difference, and a study can
+continue past its planned size.</p>
+<p>The sequential t test performed at least as well as e-values on every
+row of Table 1. It has been recommended for psychology for this reason
+<span class="citation" data-cites="schnuerch2020">(Schnuerch and
+Erdfelder 2020)</span>. It declared a difference more often when group
+labels were shuffled, although still within the 5% limit. E-values
+instead offer error limits that are guaranteed when the model holds, and
+evidence for a difference that does not depend on naming one size.
+Either is a reasonable choice for checking after every scan.</p>
+<p>Our results agree with earlier work. Looks for futility stopped some
+clinical trials with no benefit but not all, and carried a risk of
+stopping trials with moderate benefits <span class="citation"
+data-cites="jitlal2012 parsons2022">(Jitlal et al. 2012; Parsons et al.
+2022)</span>. Simulations of sequential Bayes factors in positron
+emission tomography stopped about 60% of studies with no difference by
+30 people per group <span class="citation"
+data-cites="svensson2021">(Svensson et al. 2021)</span>, using a broader
+alternative and a slightly lower limit than ours. What we add is
+evidence from real brain measures, where differences are seldom zero and
+covariates and sites reduce the information in each scan.</p>
+<p>Futility is always relative to the smallest difference of interest.
+All ten measures were futile for autism at 0.5 SD, but a difference of
+0.2 SD can be real and important for understanding a condition. Our
+results do not suggest that such differences should be ignored. They
+show that a study of 128 people planned for 0.5 SD will rarely find
+them, and that it can often learn this before all its scans are done. A
+study of 0.3 SD needs about 350 people with a standard test, and its
+futility should be judged against a plan of that size.</p>
+<p>We suggest the following for imaging studies that compare groups.</p>
+<ul>
+<li><strong>State the smallest difference of interest and one primary
+measure before scanning.</strong> Early stopping cannot be planned
+without them, and a map of the whole brain takes far longer to settle
+than a single measure.</li>
+<li><strong>Plan at least one look for futility.</strong> A single look
+halfway is simple and keeps the most power, and we suggest it when
+stopping futile studies is the only aim and the covariates are nearly
+balanced between groups.</li>
+<li><strong>Check after every scan,</strong> with e-values or the
+sequential t test, if the study also wants to stop for a clear
+difference, or may continue past its planned size. Expect few stops
+early on: with e-values, 8% of futile studies had stopped by 50 scans
+when the smallest difference of interest was 0.5 SD. Plan for more scans
+than a standard study, to make up for the lower power.</li>
+<li><strong>Calculate how much information the covariates
+leave.</strong> This needs only the expected group, age, sex, head size
+and site of each participant, and a comparison with half the information
+needs about twice the scans.</li>
+<li><strong>Scan both groups throughout the study.</strong> In
+simulations where the scanner drifted and patients were mostly scanned
+first, the e-values for futility crossed their limit at some point in
+88% of studies with a difference of 0.5 SD (limit 20%), against 17% when
+the groups arrived evenly (Supplementary Table S4).</li>
+</ul>
+<p>There are several limitations. First, the percentage of futile
+studies stopped is an average over three pairs of groups, in which
+autism contributes half of the futile comparisons, and another mix would
+give another average. Second, we classified comparisons by their
+estimated differences, and one of them, at 0.49 SD, was close to the
+limit. Third, real scanning order was available for only 15 sets of
+people, nine of them from one study, and the order of sites was
+simulated in both large datasets. Random orders also cannot reveal a
+drift that is already present in the scans of one group. Fourth, the
+single look was not tested for scanning order, and only one measure for
+sex had a difference above 0.5 SD, so its behavior there needs
+confirmation. Fifth, the error rates of sequential tests depend on equal
+spread in the two groups. Here the ratio of their SDs was between 0.93
+and 1.33. In simulations with one group a quarter the size of the other
+and twice its spread, e-values exceeded both of their limits
+(Supplementary Table S4). Sixth, we studied volumes from structural MRI
+in cross-sectional comparisons, and functional MRI, change over time and
+treatment effects may behave differently.</p>
+<p>Altogether, imaging studies can plan to stop when they are unlikely
+to find a difference that matters. One look halfway captures much of the
+benefit, and checking after every scan adds the option to stop for a
+difference, or to continue, at the cost of some power.</p>
+<h2 id="data-and-code-availability">Data and Code Availability</h2>
+<p>The Precision Aging Network (ds007522) and the smaller studies
+(ds003653, ds007694, ds004466, ds005234, ds003568, ds002862 and
+ds004837) are openly available from OpenNeuro under CC0. ABIDE I and II
+are openly available from the fcp-indi bucket under CC BY-NC-SA, and
+figures and tables with ABIDE results carry that license. The <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0017-stop-imaging-early/PREREGISTRATION.md">pre-registration</a>
+(P-0017), its <a
+href="https://github.com/sci-commons/public-test/blob/main/projects/mmx76/P-0017-stop-imaging-early/AMENDMENT-2026-12-23.md">amendment</a>,
+all code and summary tables are in the folder
+projects/mmx76/P-0017-stop-imaging-early at
+https://github.com/sci-commons/public-test. The pre-registration calls
+futile studies doomed, and the halfway check is the single interim look
+here. No data from individual people are shared.</p>
+<h2 id="use-of-ai">Use of AI</h2>
+<p>An AI system (Claude) wrote the plan, code, analyses, figures and
+this text at the direction of a person. That person chose the question,
+e-values with a check after every scan as the main method, and the two
+comparison methods, and decided to keep the Precision Aging Network
+after its shifted dates were found. A second AI agent recomputed the
+main results from the plan alone, with separate code and random draws,
+and reached the same verdicts (Supplementary Section S1). For this
+article, the main analyses were rerun from the source files and matched
+the published tables exactly. No person has yet checked the numbers. [To
+be updated by the authors before submission, here and in the cover
+letter.]</p>
+<h2 id="author-contributions">Author Contributions</h2>
+<p>[To be completed before submission.]</p>
+<h2 id="declaration-of-competing-interests">Declaration of Competing
+Interests</h2>
+<p>[To be completed before submission.]</p>
+<h2 id="funding">Funding</h2>
+<p>[To be completed before submission.]</p>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<p>We acknowledge the members of the Precision Aging® Network for their
+contribution to the research: B. Aimagamabetova, A. Aldabergenova, C.
+Anderson, M. Albert, C. Babbitt, C. A. Barnes, S. Beres, N. Bhadra, A.
+Bilgin, Y.F. Bolla, A. Bonfitto, A. Box, R. D. Brinton, E. Burrows, D.
+Cabral, V. D. Calhoun, S. Callahan, C. Camargo, C. Carrasco, D.
+Chambers, NK. Chen, Z. Chen, D. Coon, M. M. Crespo, M.D. De Both, W.
+Degnan III, M. Dehghan Rouzi, K. A. Delgado, A. Dolby, J. Don, V. M.
+Dotson, K. P. Doyle, K. Ellingson, M. Fan, A. Feal Rodriguez, S.
+Fox-Rosellini, J.B. Frye, L. F. Gladulich, A. Glinka, L. Gossa, S. Han,
+M. Hay, S. Hoscheidt, M.J. Huentelman, T. James, K. Johnson, M. Johnson,
+D. Kartchner, S.-Y. Kim, B.J. LaFleur, J.J. Lah, A.J.B. Lee, M. Lee, G.
+Leito, A.I. Levey, B. Levin, S. Matijevic, M.R. Mehl, N. Merchant, S.
+Merritt, D. Metz, C.S. Mitchell, M. Modjeski, A. Moghekar, C. H. Na, B.
+Najafi, M. Naymik, K. Norton, T. Nuno, B. Nursal, E. Paitel, P. Pattany,
+J. Pekar, C.A. Pettigrew, G. Pfaff, V. Pfeifer, S.-E. Roh, T. Rundek, J.
+R. Runyon, L. Ryan, D. Sama-Borbon, K. Sanders, N. Schork, S. Scott, S.
+Sharma, A. Sidhu, J. Simon, J. Sloan, T. Smith, S. Sockanathan, A.
+Sokan, A. Soldan, S. Soto, B. Stark, E. M. Sternberg, X. Sun, M.
+Swartzlander, F. Taguinod, R. Tandon, M. Taylor John, T. Trouard, C.
+Ugonna, J.G. Varelo Saboria, H. Venkatachalam, L. White, P. F. Worley,
+J. Xie, Y. Yang, C. Ye, T. Yuhas, T.K. Zepeda, J. Zhou. Data collection
+and sharing for the Precision Aging Network (PAN) is funded by the
+National Institute on Aging (National Institutes of Health Grant
+“Closing the Gap Between Cognitive Health Span and Human Lifespan”
+(U19AG065169)). The grantee organization is the University of Arizona.
+[Other acknowledgements.]</p>
+<h2 id="supplementary-material">Supplementary Material</h2>
+<h3 id="s1.-checks-of-the-numbers">S1. Checks of the numbers</h3>
+<p>A second AI agent wrote separate code from the plan and its
+amendment. It found the same people, the same 20 futile comparisons and
+the same wrong conclusions in the real orders. Its own random draws gave
+58.2% of futile studies stopped by e-values (CI 52.5-63.9%), 64.0% by
+the sequential t test and 61.6% by the single look. Extra wrong
+conclusions were -0.3 per 100 studies in real order (CI -1.6 to 0.9) and
+0.2 site by site (CI -1.0 to 1.3). On the same 2,000 drawn studies of
+autism, the conclusions of the two programs agreed in more than 99.9% of
+cases.</p>
+<p>Scans were measured on cloud computers with three types of processor.
+One of ten repeated scans differed by 0.14%, above the limit of 0.1%
+that we had set for this check. We therefore extended the check to 30
+scans on two types, and repeated 15 from the third type and 37 that had
+been processed in batches. No measure differed by more than 0.004 SD. A
+model with the processor type gave similar results, in which e-values
+stopped 57.1% of futile studies (CI 51.6-62.7%), and both hypotheses
+were still supported.</p>
+<h3 id="s2.-supplementary-tables">S2. Supplementary tables</h3>
+<p><strong>Table S1. People in each comparison, after
+exclusions.</strong> Values are numbers of people and mean age in years
+with its standard deviation. The six smaller studies were used only for
+the real scanning order.</p>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Group</th>
+<th>People</th>
+<th>Men</th>
+<th>Age</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Precision Aging Network</td>
+<td>65 and over</td>
+<td>570</td>
+<td>197</td>
+<td>70.7 (4.0)</td>
+</tr>
+<tr>
+<td>Precision Aging Network</td>
+<td>Under 65</td>
+<td>553</td>
+<td>150</td>
+<td>57.6 (4.3)</td>
+</tr>
+<tr>
+<td>Precision Aging Network</td>
+<td>Men</td>
+<td>347</td>
+<td>347</td>
+<td>65.2 (7.6)</td>
+</tr>
+<tr>
+<td>Precision Aging Network</td>
+<td>Women</td>
+<td>776</td>
+<td>0</td>
+<td>63.8 (7.8)</td>
+</tr>
+<tr>
+<td>ABIDE I and II</td>
+<td>Autism</td>
+<td>561</td>
+<td>471</td>
+<td>13.9 (4.9)</td>
+</tr>
+<tr>
+<td>ABIDE I and II</td>
+<td>Typical development</td>
+<td>712</td>
+<td>521</td>
+<td>13.9 (5.1)</td>
+</tr>
+<tr>
+<td>ds003653</td>
+<td>Depression</td>
+<td>28</td>
+<td>7</td>
+<td>30.0 (7.0)</td>
+</tr>
+<tr>
+<td>ds003653</td>
+<td>Healthy</td>
+<td>38</td>
+<td>10</td>
+<td>28.3 (6.1)</td>
+</tr>
+<tr>
+<td>ds007694</td>
+<td>High schizotypy</td>
+<td>41</td>
+<td>10</td>
+<td>21.8 (2.1)</td>
+</tr>
+<tr>
+<td>ds007694</td>
+<td>Low schizotypy</td>
+<td>44</td>
+<td>15</td>
+<td>22.3 (1.8)</td>
+</tr>
+<tr>
+<td>ds004466</td>
+<td>Synesthesia</td>
+<td>98</td>
+<td>22</td>
+<td>36.2 (13.2)</td>
+</tr>
+<tr>
+<td>ds004466</td>
+<td>Controls</td>
+<td>24</td>
+<td>6</td>
+<td>36.2 (13.8)</td>
+</tr>
+<tr>
+<td>ds003568</td>
+<td>Depression, adolescents</td>
+<td>26</td>
+<td>7</td>
+<td>16.5 (1.6)</td>
+</tr>
+<tr>
+<td>ds003568</td>
+<td>Healthy adolescents</td>
+<td>20</td>
+<td>9</td>
+<td>15.1 (1.8)</td>
+</tr>
+<tr>
+<td>ds002862</td>
+<td>Reading or spelling difficulty</td>
+<td>34</td>
+<td>20</td>
+<td>9.0 (0.5)</td>
+</tr>
+<tr>
+<td>ds002862</td>
+<td>Typical readers</td>
+<td>20</td>
+<td>12</td>
+<td>9.2 (0.9)</td>
+</tr>
+<tr>
+<td>ds004837</td>
+<td>First-episode psychosis</td>
+<td>34</td>
+<td>25</td>
+<td>22.7 (3.8)</td>
+</tr>
+<tr>
+<td>ds004837</td>
+<td>Healthy</td>
+<td>25</td>
+<td>14</td>
+<td>24.6 (5.1)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S2. Results for each measure.</strong> The difference
+is in the whole dataset, in standard deviations (SD), and is positive
+when volumes are larger in people with autism, men, or people aged 65
+and over. Percentages are of 1,000 studies of up to 128 scans.
+Comparisons below 0.5 SD are futile. The lateral ventricle is on a log
+scale.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Measure</th>
+<th>Difference (SD)</th>
+<th>Stopped for futility: e-values</th>
+<th>Stopped for futility: sequential t test</th>
+<th>Stopped for futility: one look</th>
+<th>Difference declared: e-values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autism</td>
+<td>Hippocampus</td>
+<td>0.04</td>
+<td>78.7%</td>
+<td>85.0%</td>
+<td>67.0%</td>
+<td>2.0%</td>
+</tr>
+<tr>
+<td>Autism</td>
+<td>Amygdala</td>
+<td>0.10</td>
+<td>65.7%</td>
+<td>73.5%</td>
+<td>60.1%</td>
+<td>4.9%</td>
+</tr>
+<tr>
+<td>Autism</td>
+<td>Thalamus</td>
+<td>0.00</td>
+<td>73.1%</td>
+<td>80.1%</td>
+<td>63.9%</td>
+<td>1.7%</td>
+</tr>
+<tr>
+<td>Autism</td>
+<td>Caudate</td>
+<td>0.06</td>
+<td>82.1%</td>
+<td>88.9%</td>
+<td>71.9%</td>
+<td>0.7%</td>
+</tr>
+<tr>
+<td>Autism</td>
+<td>Putamen</td>
+<td>0.02</td>
+<td>80.3%</td>
+<td>87.9%</td>
+<td>66.0%</td>
+<td>1.5%</td>
+</tr>
+<tr>
+<td>Autism</td>
+<td>Pallidum</td>
+<td>0.04</td>
+<td>82.9%</td>
+<td>89.3%</td>
+<td>69.8%</td>
+<td>1.4%</td>
+</tr>
+<tr>
+<td>Autism</td>
+<td>Accumbens</td>
+<td>-0.03</td>
+<td>73.4%</td>
+<td>80.2%</td>
+<td>61.5%</td>
+<td>1.9%</td>
+</tr>
+<tr>
+<td>Autism</td>
+<td>Lateral ventricle</td>
+<td>0.20</td>
+<td>63.2%</td>
+<td>70.9%</td>
+<td>56.2%</td>
+<td>3.4%</td>
+</tr>
+<tr>
+<td>Autism</td>
+<td>Cerebral cortex</td>
+<td>-0.03</td>
+<td>74.2%</td>
+<td>79.9%</td>
+<td>63.7%</td>
+<td>1.7%</td>
+</tr>
+<tr>
+<td>Autism</td>
+<td>Cerebral white matter</td>
+<td>-0.14</td>
+<td>68.6%</td>
+<td>75.2%</td>
+<td>59.8%</td>
+<td>3.6%</td>
+</tr>
+<tr>
+<td>Sex</td>
+<td>Hippocampus</td>
+<td>-0.03</td>
+<td>50.4%</td>
+<td>57.9%</td>
+<td>67.7%</td>
+<td>0.3%</td>
+</tr>
+<tr>
+<td>Sex</td>
+<td>Amygdala</td>
+<td>0.27</td>
+<td>31.6%</td>
+<td>34.7%</td>
+<td>56.3%</td>
+<td>5.0%</td>
+</tr>
+<tr>
+<td>Sex</td>
+<td>Thalamus</td>
+<td>-0.13</td>
+<td>51.2%</td>
+<td>58.0%</td>
+<td>67.0%</td>
+<td>0.6%</td>
+</tr>
+<tr>
+<td>Sex</td>
+<td>Caudate</td>
+<td>-0.16</td>
+<td>45.3%</td>
+<td>48.7%</td>
+<td>61.2%</td>
+<td>1.2%</td>
+</tr>
+<tr>
+<td>Sex</td>
+<td>Putamen</td>
+<td>0.11</td>
+<td>44.8%</td>
+<td>49.8%</td>
+<td>62.5%</td>
+<td>1.9%</td>
+</tr>
+<tr>
+<td>Sex</td>
+<td>Pallidum</td>
+<td>0.04</td>
+<td>49.7%</td>
+<td>54.6%</td>
+<td>67.6%</td>
+<td>0.6%</td>
+</tr>
+<tr>
+<td>Sex</td>
+<td>Accumbens</td>
+<td>0.05</td>
+<td>50.0%</td>
+<td>57.8%</td>
+<td>68.0%</td>
+<td>1.1%</td>
+</tr>
+<tr>
+<td>Sex</td>
+<td>Lateral ventricle</td>
+<td>0.10</td>
+<td>44.3%</td>
+<td>49.8%</td>
+<td>58.6%</td>
+<td>2.0%</td>
+</tr>
+<tr>
+<td>Sex</td>
+<td>Cerebral cortex</td>
+<td>-0.75</td>
+<td>4.1%</td>
+<td>2.7%</td>
+<td>15.5%</td>
+<td>48.1%</td>
+</tr>
+<tr>
+<td>Sex</td>
+<td>Cerebral white matter</td>
+<td>-0.39</td>
+<td>25.9%</td>
+<td>26.2%</td>
+<td>49.0%</td>
+<td>5.7%</td>
+</tr>
+<tr>
+<td>Age</td>
+<td>Hippocampus</td>
+<td>-0.49</td>
+<td>16.1%</td>
+<td>16.4%</td>
+<td>18.3%</td>
+<td>42.0%</td>
+</tr>
+<tr>
+<td>Age</td>
+<td>Amygdala</td>
+<td>-0.63</td>
+<td>5.5%</td>
+<td>4.2%</td>
+<td>8.0%</td>
+<td>73.5%</td>
+</tr>
+<tr>
+<td>Age</td>
+<td>Thalamus</td>
+<td>-0.99</td>
+<td>0.8%</td>
+<td>0.0%</td>
+<td>0.1%</td>
+<td>98.7%</td>
+</tr>
+<tr>
+<td>Age</td>
+<td>Caudate</td>
+<td>-0.53</td>
+<td>10.8%</td>
+<td>11.1%</td>
+<td>14.0%</td>
+<td>54.3%</td>
+</tr>
+<tr>
+<td>Age</td>
+<td>Putamen</td>
+<td>-0.55</td>
+<td>11.8%</td>
+<td>10.5%</td>
+<td>12.4%</td>
+<td>59.3%</td>
+</tr>
+<tr>
+<td>Age</td>
+<td>Pallidum</td>
+<td>-0.91</td>
+<td>0.9%</td>
+<td>0.3%</td>
+<td>0.7%</td>
+<td>97.5%</td>
+</tr>
+<tr>
+<td>Age</td>
+<td>Accumbens</td>
+<td>-0.78</td>
+<td>1.9%</td>
+<td>0.8%</td>
+<td>2.0%</td>
+<td>93.8%</td>
+</tr>
+<tr>
+<td>Age</td>
+<td>Lateral ventricle</td>
+<td>0.90</td>
+<td>0.7%</td>
+<td>0.1%</td>
+<td>0.5%</td>
+<td>97.9%</td>
+</tr>
+<tr>
+<td>Age</td>
+<td>Cerebral cortex</td>
+<td>-0.93</td>
+<td>0.8%</td>
+<td>0.1%</td>
+<td>0.2%</td>
+<td>98.1%</td>
+</tr>
+<tr>
+<td>Age</td>
+<td>Cerebral white matter</td>
+<td>-0.84</td>
+<td>1.5%</td>
+<td>0.4%</td>
+<td>1.0%</td>
+<td>95.2%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S3. Results under other settings.</strong> Percentage
+of futile studies stopped for futility before 128 scans and extra wrong
+conclusions per 100 studies, with 95% confidence intervals where they
+were computed. E-values unless stated. The comparison of left- and
+right-handed people used the Precision Aging Network.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Futile studies stopped</th>
+<th>Extra wrong conclusions, real order</th>
+<th>Extra wrong conclusions, site by site</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main analysis</td>
+<td>57.6% (52.1 to 63.1)</td>
+<td>-0.4 (-1.6 to 0.9)</td>
+<td>0.2 (-0.9 to 1.4)</td>
+</tr>
+<tr>
+<td>Sequential t test</td>
+<td>63.2% (57.1 to 69.4)</td>
+<td>-0.5 (-1.4 to 0.4)</td>
+<td>0.1 (-1.3 to 1.6)</td>
+</tr>
+<tr>
+<td>Sequential t test, without the Precision Aging Network</td>
+<td>81.4% (75.6 to 87.2)</td>
+<td>-0.4 (-2.0 to 1.2)</td>
+<td>1.6 (-1.3 to 4.5)</td>
+</tr>
+<tr>
+<td>Without the Precision Aging Network</td>
+<td>74.7% (68.6 to 80.8)</td>
+<td>-0.4 (-2.1 to 1.3)</td>
+<td>1.2 (-0.6 to 2.9)</td>
+</tr>
+<tr>
+<td>Scan date in the model</td>
+<td></td>
+<td>-0.3 (-1.6 to 1.0)</td>
+<td></td>
+</tr>
+<tr>
+<td>Processor type in the model</td>
+<td>57.1% (51.6 to 62.7)</td>
+<td>0.1 (-1.1 to 1.3)</td>
+<td>0.1 (-1.0 to 1.3)</td>
+</tr>
+<tr>
+<td>Smallest difference of interest 0.3 SD (18 futile comparisons)</td>
+<td>9.8%</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Smallest difference of interest 0.8 SD (25 futile comparisons)</td>
+<td>76.9%</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Limit of 10 in place of 5 for futility</td>
+<td>37.8%</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Left- against right-handed people (10 futile comparisons)</td>
+<td>77.5%</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S4. Error rates in simulated studies that break the
+assumptions.</strong> Percentage of 3,000 simulated studies, checked
+after each of 400 scans, in which the evidence ever crossed a limit in
+the wrong direction. A crossing for futility counts even if the study
+had already stopped for a difference, so these are upper bounds on wrong
+stops. The limits are 5% and 20%. In the unequal case, one person in
+five was in the group with twice the spread.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Simulated studies</th>
+<th>Evidence for a difference when there is none</th>
+<th>Evidence for futility when the difference is 0.5 SD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assumptions hold</td>
+<td>3.2%</td>
+<td>17.8%</td>
+</tr>
+<tr>
+<td>Skewed measures</td>
+<td>2.0%</td>
+<td>16.5%</td>
+</tr>
+<tr>
+<td>Unequal groups with unequal spread</td>
+<td>21.9%</td>
+<td>37.9%</td>
+</tr>
+<tr>
+<td>Scanner drift, groups arrive evenly</td>
+<td>3.5%</td>
+<td>16.8%</td>
+</tr>
+<tr>
+<td>Scanner drift, patients mostly first</td>
+<td>72.3%</td>
+<td>87.5%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table S5. Average scans used in each comparison.</strong>
+Studies of at most 128 scans, averaged over the measures with the same
+kind of difference.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Difference in the whole dataset</th>
+<th>Measures</th>
+<th>E-values</th>
+<th>Sequential t test</th>
+<th>One interim look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autism</td>
+<td>Below 0.5 SD</td>
+<td>10</td>
+<td>85</td>
+<td>82</td>
+<td>87</td>
+</tr>
+<tr>
+<td>Sex</td>
+<td>Below 0.5 SD</td>
+<td>9</td>
+<td>111</td>
+<td>115</td>
+<td>88</td>
+</tr>
+<tr>
+<td>Age</td>
+<td>Below 0.5 SD</td>
+<td>1</td>
+<td>97</td>
+<td>88</td>
+<td>116</td>
+</tr>
+<tr>
+<td>Sex</td>
+<td>0.5 SD or more</td>
+<td>1</td>
+<td>106</td>
+<td>101</td>
+<td>118</td>
+</tr>
+<tr>
+<td>Age</td>
+<td>0.5 SD or more</td>
+<td>9</td>
+<td>69</td>
+<td>64</td>
+<td>125</td>
+</tr>
+</tbody>
+</table>
+<h2 id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+data-entry-spacing="0" role="list">
+<div id="ref-baas2026" class="csl-entry" role="listitem">
+Baas, Stef, Judith ter Schure, and Joost van Rosmalen. 2026.
+<span>“Adaptive Clinical Trials Based on Design-Optimal e-Values with
+Automatic Curtailment: An Application to Single-Arm Trials with Binary
+Data.”</span> arXiv:2605.28653.
+</div>
+<div id="ref-banfidata" class="csl-entry" role="listitem">
+Banfi, Chiara, Karl Koschutnig, Kristina Moll, Gerd Schulte-Körne,
+Andreas Fink, and Karin Landerl. n.d. <span>“Reading-Related Functional
+Activity in Children with Dyslexia and Isolated Spelling Deficits
+(Ds002862).”</span> OpenNeuro, doi:10.18112/openneuro.ds002862.v1.0.1.
+</div>
+<div id="ref-baranger2021" class="csl-entry" role="listitem">
+Baranger, David A. A., Yaroslav O. Halchenko, Skye Satz, Rachel
+Ragozzino, Satish Iyengar, Holly A. Swartz, and Anna Manelis. 2021.
+<span>“Aberrant Levels of Cortical Myelin Distinguish Individuals with
+Depressive Disorders from Healthy Controls.”</span> <em>NeuroImage:
+Clinical</em> 32: 102790. <a
+href="https://doi.org/10.1016/j.nicl.2021.102790">https://doi.org/10.1016/j.nicl.2021.102790</a>.
+</div>
+<div id="ref-barnes2025" class="csl-entry" role="listitem">
+Barnes, C. A., and B. Najafi. 2025. <span>“The <span>Precision Aging
+Network</span>: Creating a Roadmap for Healthy Brain Aging.”</span>
+<em>Gerontology</em>. <a
+href="https://doi.org/10.1159/000548488">https://doi.org/10.1159/000548488</a>.
+</div>
+<div id="ref-pandata" class="csl-entry" role="listitem">
+Barnes, Carol A., Matt J. Huentelman, Zhao Chen, Lee Ryan, Tatjana
+Rundek, Paul F. Worley, et al. n.d. <span>“<span>Precision Aging
+Network</span>: Closing the Gap Between Cognitive Healthspan and Human
+Lifespan (Ds007522).”</span> OpenNeuro,
+doi:10.18112/openneuro.ds007522.v3.0.2.
+</div>
+<div id="ref-billot2023" class="csl-entry" role="listitem">
+Billot, Benjamin, Douglas N. Greve, Oula Puonti, Axel Thielscher, Koen
+Van Leemput, Bruce Fischl, Adrian V. Dalca, and Juan Eugenio Iglesias.
+2023. <span>“<span>SynthSeg</span>: Segmentation of Brain
+<span>MRI</span> Scans of Any Contrast and Resolution Without
+Retraining.”</span> <em>Medical Image Analysis</em> 86: 102789. <a
+href="https://doi.org/10.1016/j.media.2023.102789">https://doi.org/10.1016/j.media.2023.102789</a>.
+</div>
+<div id="ref-carr2021" class="csl-entry" role="listitem">
+Carr, Sarah J. A., Weicong Chen, Jeremy Fondran, Harry Friel, Javier
+Sanchez-Gonzalez, Jing Zhang, and Curtis Tatsuoka. 2021. <span>“Early
+Stopping in Experimentation with Real-Time Functional Magnetic Resonance
+Imaging Using a Modified Sequential Probability Ratio Test.”</span>
+<em>Frontiers in Neuroscience</em> 15: 643740. <a
+href="https://doi.org/10.3389/fnins.2021.643740">https://doi.org/10.3389/fnins.2021.643740</a>.
+</div>
+<div id="ref-dimartino2014" class="csl-entry" role="listitem">
+Di Martino, Adriana et al. 2014. <span>“The Autism Brain Imaging Data
+Exchange: Towards a Large-Scale Evaluation of the Intrinsic Brain
+Architecture in Autism.”</span> <em>Molecular Psychiatry</em> 19 (6):
+659–67. <a
+href="https://doi.org/10.1038/mp.2013.78">https://doi.org/10.1038/mp.2013.78</a>.
+</div>
+<div id="ref-dimartino2017" class="csl-entry" role="listitem">
+——— et al. 2017. <span>“Enhancing Studies of the Connectome in Autism
+Using the Autism Brain Imaging Data Exchange <span>II</span>.”</span>
+<em>Scientific Data</em> 4: 170010. <a
+href="https://doi.org/10.1038/sdata.2017.10">https://doi.org/10.1038/sdata.2017.10</a>.
+</div>
+<div id="ref-fadeev2024" class="csl-entry" role="listitem">
+Fadeev, Kirill A., Ilacai V. Romero Reyes, Dzerassa E. Goiaeva, Tatiana
+S. Obukhova, Tatiana M. Ovsiannikova, Andrey O. Prokofyev, et al. 2024.
+<span>“Attenuated Processing of Vowels in the Left Temporal Cortex
+Predicts Speech-in-Noise Perception Deficit in Children with
+Autism.”</span> <em>Journal of Neurodevelopmental Disorders</em> 16 (1):
+67. <a
+href="https://doi.org/10.1186/s11689-024-09585-2">https://doi.org/10.1186/s11689-024-09585-2</a>.
+</div>
+<div id="ref-fischl2012" class="csl-entry" role="listitem">
+Fischl, Bruce. 2012. <span>“<span>FreeSurfer</span>.”</span>
+<em>NeuroImage</em> 62 (2): 774–81. <a
+href="https://doi.org/10.1016/j.neuroimage.2012.01.021">https://doi.org/10.1016/j.neuroimage.2012.01.021</a>.
+</div>
+<div id="ref-gerke2017" class="csl-entry" role="listitem">
+Gerke, Oke, Mie H. Vilstrup, Ulrich Halekoh, Malene Grubbe Hildebrandt,
+and Poul Flemming Høilund-Carlsen. 2017. <span>“Group-Sequential
+Analysis May Allow for Early Trial Termination: Illustration by an
+Intra-Observer Repeatability Study.”</span> <em>EJNMMI Research</em> 7
+(1): 79. <a
+href="https://doi.org/10.1186/s13550-017-0328-6">https://doi.org/10.1186/s13550-017-0328-6</a>.
+</div>
+<div id="ref-grunwald2024" class="csl-entry" role="listitem">
+Grünwald, Peter, Rianne de Heide, and Wouter Koolen. 2024. <span>“Safe
+Testing.”</span> <em>Journal of the Royal Statistical Society: Series B
+(Statistical Methodology)</em> 86 (5): 1091–1128.
+</div>
+<div id="ref-iseli2025" class="csl-entry" role="listitem">
+Iseli, Galya C., Jorge F. Vázquez-Castellanos, David Coynel, James M.
+Stone, Mariana Zurita Soler, Paul Allen, et al. 2025. <span>“A
+Multimodal Observational Case-Control Study Exploring Gut
+Microbiota-Hippocampus Alterations in Individuals with High Positive
+Schizotypy from the General Population.”</span> <em>Biological
+Psychiatry Global Open Science</em> 5 (6): 100567. <a
+href="https://doi.org/10.1016/j.bpsgos.2025.100567">https://doi.org/10.1016/j.bpsgos.2025.100567</a>.
+</div>
+<div id="ref-jitlal2012" class="csl-entry" role="listitem">
+Jitlal, M., I. Khan, S. M. Lee, and A. Hackshaw. 2012. <span>“Stopping
+Clinical Trials Early for Futility: Retrospective Analysis of Several
+Randomised Clinical Studies.”</span> <em>British Journal of Cancer</em>
+107 (6): 910–17. <a
+href="https://doi.org/10.1038/bjc.2012.344">https://doi.org/10.1038/bjc.2012.344</a>.
+</div>
+<div id="ref-lachin2005" class="csl-entry" role="listitem">
+Lachin, John M. 2005. <span>“A Review of Methods for Futility Stopping
+Based on Conditional Power.”</span> <em>Statistics in Medicine</em> 24
+(18): 2747–64. <a
+href="https://doi.org/10.1002/sim.2151">https://doi.org/10.1002/sim.2151</a>.
+</div>
+<div id="ref-lakens2018" class="csl-entry" role="listitem">
+Lakens, Daniël, Anne M. Scheel, and Peder M. Isager. 2018.
+<span>“Equivalence Testing for Psychological Research: A
+Tutorial.”</span> <em>Advances in Methods and Practices in Psychological
+Science</em> 1 (2): 259–69. <a
+href="https://doi.org/10.1177/2515245918770963">https://doi.org/10.1177/2515245918770963</a>.
+</div>
+<div id="ref-lindon2026" class="csl-entry" role="listitem">
+Lindon, Michael, Dae Woong Ham, Martin Tingley, and Iavor Bojinov. 2026.
+<span>“Anytime-Valid Linear Models and Regression Adjusted Causal
+Inference in Randomized Experiments.”</span> Journal of the American
+Statistical Association, in press; arXiv:2210.08589. <a
+href="https://doi.org/10.1080/01621459.2026.2692052">https://doi.org/10.1080/01621459.2026.2692052</a>.
+</div>
+<div id="ref-liuzzi2022" class="csl-entry" role="listitem">
+Liuzzi, Lucrezia, Katharine K. Chang, Charles Zheng, Hanna Keren, Dipta
+Saha, Dylan M. Nielson, and Argyris Stringaris. 2022.
+<span>“Magnetoencephalographic Correlates of Mood and Reward Dynamics in
+Human Adolescents.”</span> <em>Cerebral Cortex</em> 32 (15): 3318–30. <a
+href="https://doi.org/10.1093/cercor/bhab417">https://doi.org/10.1093/cercor/bhab417</a>.
+</div>
+<div id="ref-long2026" class="csl-entry" role="listitem">
+Long, Yongxi, and Erik van Zwet. 2026. <span>“E-Values Instead of
+p-Values in Clinical Trials: What Happens?”</span> <em>ERCIM News</em>,
+no. 145.
+</div>
+<div id="ref-lopezcaballero2024" class="csl-entry" role="listitem">
+López-Caballero, Fran, Mark Curtis, Brian A. Coffman, and Dean F.
+Salisbury. 2024. <span>“Is Source-Resolved Magnetoencephalographic
+Mismatch Negativity a Viable Biomarker for Early Psychosis?”</span>
+<em>European Journal of Neuroscience</em> 59 (8): 1889–1906. <a
+href="https://doi.org/10.1111/ejn.16107">https://doi.org/10.1111/ejn.16107</a>.
+</div>
+<div id="ref-neumann2017" class="csl-entry" role="listitem">
+Neumann, Konrad, Ulrike Grittner, Sophie K. Piper, Andre Rex, Oscar
+Florez-Vargas, George Karystianis, Alice Schneider, et al. 2017.
+<span>“Increasing Efficiency of Preclinical Research by Group Sequential
+Designs.”</span> <em>PLoS Biology</em> 15 (3): e2001307. <a
+href="https://doi.org/10.1371/journal.pbio.2001307">https://doi.org/10.1371/journal.pbio.2001307</a>.
+</div>
+<div id="ref-parsons2022" class="csl-entry" role="listitem">
+Parsons, Nick R., Nigel Stallard, Helen Parsons, Aminul Haque, Martin
+Underwood, James Mason, et al. 2022. <span>“Group Sequential Designs in
+Pragmatic Trials: Feasibility and Assessment of Utility Using Data from
+a Number of Recent Surgical <span>RCTs</span>.”</span> <em>BMC Medical
+Research Methodology</em> 22 (1): 256. <a
+href="https://doi.org/10.1186/s12874-022-01734-2">https://doi.org/10.1186/s12874-022-01734-2</a>.
+</div>
+<div id="ref-perezortiz2024" class="csl-entry" role="listitem">
+Pérez-Ortiz, Muriel Felipe, Tyron Lardy, Rianne de Heide, and Peter D.
+Grünwald. 2024. <span>“E-Statistics, Group Invariance and Anytime-Valid
+Testing.”</span> <em>Annals of Statistics</em> 52 (4): 1410–32. <a
+href="https://doi.org/10.1214/24-AOS2394">https://doi.org/10.1214/24-AOS2394</a>.
+</div>
+<div id="ref-racey2023" class="csl-entry" role="listitem">
+Racey, Chris, Christina Kampoureli, Oscar Bowen-Hill, Mathilde Bauer,
+Ivor Simpson, Charlotte Rae, Magda Del Rio, Julia Simner, and Jamie
+Ward. 2023. <span>“An Open Science <span>MRI</span> Database of over 100
+Synaesthetic Brains and Accompanying Deep Phenotypic
+Information.”</span> <em>Scientific Data</em> 10 (1): 766. <a
+href="https://doi.org/10.1038/s41597-023-02664-4">https://doi.org/10.1038/s41597-023-02664-4</a>.
+</div>
+<div id="ref-vanrooij2018" class="csl-entry" role="listitem">
+Rooij, Daan van, Evdokia Anagnostou, Celso Arango, Guillaume Auzias,
+Marlene Behrmann, Geraldo F. Busatto, et al. 2018. <span>“Cortical and
+Subcortical Brain Morphometry Differences Between Patients with Autism
+Spectrum Disorder and Healthy Individuals Across the Lifespan: Results
+from the <span>ENIGMA</span> <span>ASD</span> Working Group.”</span>
+<em>American Journal of Psychiatry</em> 175 (4): 359–69. <a
+href="https://doi.org/10.1176/appi.ajp.2017.17010100">https://doi.org/10.1176/appi.ajp.2017.17010100</a>.
+</div>
+<div id="ref-schnuerch2020" class="csl-entry" role="listitem">
+Schnuerch, Martin, and Edgar Erdfelder. 2020. <span>“Controlling
+Decision Errors with Minimal Costs: The Sequential Probability Ratio t
+Test.”</span> <em>Psychological Methods</em> 25 (2): 206–26. <a
+href="https://doi.org/10.1037/met0000234">https://doi.org/10.1037/met0000234</a>.
+</div>
+<div id="ref-harmonization" class="csl-entry" role="listitem">
+sci-commons. 2026. <span>“Controlling False Positives After
+<span>ComBat</span> Harmonization in Multi-Site Neuroimaging
+Studies.”</span>
+https://github.com/sci-commons/public-test/tree/main/manuscripts/P-0001-protected-covariate-false-positives.
+</div>
+<div id="ref-sokolova2026" class="csl-entry" role="listitem">
+Sokolova, Alexandra, and Vadim Sokolov. 2026. <span>“E-Values for
+Adaptive Clinical Trials: Anytime-Valid Monitoring in Practice.”</span>
+arXiv:2602.06379.
+</div>
+<div id="ref-svensson2021" class="csl-entry" role="listitem">
+Svensson, Jonas E., Martin Schain, Gitte M. Knudsen, R. Todd Ogden, and
+Pontus Plavén-Sigray. 2021. <span>“Early Stopping in Clinical
+<span>PET</span> Studies: How to Reduce Expense and Exposure.”</span>
+<em>Journal of Cerebral Blood Flow and Metabolism</em> 41 (11): 2805–19.
+<a
+href="https://doi.org/10.1177/0271678X211017796">https://doi.org/10.1177/0271678X211017796</a>.
+</div>
+<div id="ref-szucs2020" class="csl-entry" role="listitem">
+Szucs, Denes, and John P. A. Ioannidis. 2020. <span>“Sample Size
+Evolution in Neuroimaging Research: An Evaluation of Highly-Cited
+Studies (1990-2012) and of Latest Practices (2017-2018) in High-Impact
+Journals.”</span> <em>NeuroImage</em> 221: 117164. <a
+href="https://doi.org/10.1016/j.neuroimage.2020.117164">https://doi.org/10.1016/j.neuroimage.2020.117164</a>.
+</div>
+<div id="ref-ratekentucky" class="csl-entry" role="listitem">
+University of Kentucky. n.d. <span>“Magnetic Resonance Imaging and
+Spectroscopy Center: Rates and Policies.”</span>
+https://research.uky.edu/mrisc/rates-policies, read on 23 December 2026.
+</div>
+<div id="ref-rateutah" class="csl-entry" role="listitem">
+University of Utah. n.d. <span>“Utah Center for Advanced Imaging
+Research: <span>MRI</span> Recharge Rates.”</span>
+https://medicine.utah.edu/radiology/research/ucair/mri-recharge, read on
+23 December 2026.
+</div>
+<div id="ref-veillette2023" class="csl-entry" role="listitem">
+Veillette, John P., Letitia Ho, and Howard C. Nusbaum. 2023.
+<span>“Permutation-Based Group Sequential Analyses for Cognitive
+Neuroscience.”</span> <em>NeuroImage</em> 277: 120232. <a
+href="https://doi.org/10.1016/j.neuroimage.2023.120232">https://doi.org/10.1016/j.neuroimage.2023.120232</a>.
+</div>
+<div id="ref-wald1945" class="csl-entry" role="listitem">
+Wald, A. 1945. <span>“Sequential Tests of Statistical
+Hypotheses.”</span> <em>Annals of Mathematical Statistics</em> 16 (2):
+117–86. <a
+href="https://doi.org/10.1214/aoms/1177731118">https://doi.org/10.1214/aoms/1177731118</a>.
+</div>
+<div id="ref-ratewayne" class="csl-entry" role="listitem">
+Wayne State University. n.d. <span>“<span>MRI</span> Research Facility:
+Pricing.”</span> https://mrc.wayne.edu/pricing, read on 23 December
+2026.
+</div>
+</div>
+<p><a
+href="https://github.com/sci-commons/public-test/commits/main/manuscripts/P-0017-early-stopping-futility/manuscript.md">Recent
+changes to this text</a>: every edit, who made it and when.</p>
+</body>
+</html>
