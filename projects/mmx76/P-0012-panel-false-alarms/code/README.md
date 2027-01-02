@@ -31,6 +31,7 @@ Written by: AI (Claude). No data are kept here. The scripts read from and write 
 | The plan's simulations with a new seed | `again.py` |
 | *gamlss2* blood charts against the original *gamlss* | `check_blood_charts.R` |
 | Made-up people in the layout of the real tables, and tests | `made_up.py`, `test_real.py` |
+| For the manuscript: the table of reviewed studies, common cutoffs in healthy people (exploratory), and the figures | `review_table.py`, `common_cutoffs.py`, `paper_figures.py` |
 
 ## Running it
 

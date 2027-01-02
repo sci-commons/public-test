@@ -1,0 +1,20 @@
+study	doi	what	measures	cutoff	direction	percent
+Bayer 2025	10.1101/2025.03.17.643677	cortical thickness	34	1.96	low	30.0
+Bayer 2025	10.1101/2025.03.17.643677	cortical thickness	34	1.96	high	32.1
+ENIGMA 2024	10.1001/jamapsychiatry.2023.3850	cortical thickness	68	1.96	low	71.71
+ENIGMA 2024	10.1001/jamapsychiatry.2023.3850	cortical thickness	68	1.96	high	66.61
+ENIGMA 2024	10.1001/jamapsychiatry.2023.3850	surface area	68	1.96	low	62.25
+ENIGMA 2024	10.1001/jamapsychiatry.2023.3850	surface area	68	1.96	high	79.22
+ENIGMA 2024	10.1001/jamapsychiatry.2023.3850	subcortical volume	14	1.96	low	34.11
+ENIGMA 2024	10.1001/jamapsychiatry.2023.3850	subcortical volume	14	1.96	high	5.58
+Yu 2025	10.1192/bjo.2025.28	thickness, area and subcortical volume	150	1.96	low	63.93
+Yu 2025	10.1192/bjo.2025.28	thickness, area and subcortical volume	150	1.96	high	77.05
+Volkmer 2026	10.1038/s41398-026-03956-0	regional measures	177	1.96	low	69.92
+Spaeth 2026	10.1038/s41398-026-04597-z	gray matter volume	231	1.96	low	59
+Spaeth 2026	10.1038/s41398-026-04597-z	gray matter volume	231	1.96	high	54
+Neu 2026	10.21203/rs.3.rs-11169891/v1	cortical thickness	70	1.96	low	51
+Neu 2026	10.21203/rs.3.rs-11169891/v1	cortical thickness	70	1.96	high	72
+Neu 2026	10.21203/rs.3.rs-11169891/v1	surface area	70	1.96	low	53
+Neu 2026	10.21203/rs.3.rs-11169891/v1	surface area	70	1.96	high	80
+Neu 2026	10.21203/rs.3.rs-11169891/v1	subcortical volume	16	1.96	low	17
+Neu 2026	10.21203/rs.3.rs-11169891/v1	subcortical volume	16	1.96	high	39

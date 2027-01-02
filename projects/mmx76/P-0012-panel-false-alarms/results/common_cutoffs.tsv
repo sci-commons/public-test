@@ -1,0 +1,6 @@
+panel	measures	number	any_beyond_1.96	any_beyond_2	any_beyond_2.6	any_beyond_3.1	expected_number_beyond_1.96	expected_number_beyond_2	expected_number_beyond_2.6	expected_number_beyond_3.1	cutoff_for_5_percent	effective_number	bonferroni_cutoff
+brain	all	204	0.9865	0.9805	0.6106	0.2127	10.2	9.282	1.902	0.3948	3.576	143	3.667
+brain	thickness	68	0.869	0.843	0.344	0.0953	3.4	3.094	0.6339	0.1316	3.308	53.21	3.376
+brain	area	68	0.8171	0.7871	0.301	0.08475	3.4	3.094	0.6339	0.1316	3.275	47.27	3.376
+brain	volume	68	0.8463	0.8185	0.324	0.09094	3.4	3.094	0.6339	0.1316	3.294	50.65	3.376
+blood	all	19	0.581	0.5477	0.1528	0.03498	0.9499	0.8645	0.1771	0.03677	2.986	17.7	3.008

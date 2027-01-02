@@ -1,0 +1,249 @@
+pmid	first_author	year	journal	doi	status	counted_as	group_studied	cutoff	cutoff_group	measures	correction_within_person	healthy_people_with_any_flag
+30799285	Zabihi	2019	Biological psychiatry. Cognitive neuroscience and neuroimaging	10.1016/j.bpsc.2018.11.013	FLAG		autism	FDR 5% within each participant	FDR only	not stated (vertexwise cortical thickness; surface area also)	FDR	not stated (shown only in figure; text says few)
+30782224	Wolfers	2020	Psychol Med	10.1017/S0033291719000084	FLAG		ADHD (adults)	|z|>2.6; repeated with Benjamini-Hochberg within person (Fig. S5)	about 2.6 SD	voxels (grey and white matter volume, number not stated)	none, with FDR as a check	not stated
+33822913	Dimitrova	2021	Cerebral cortex (New York, N.Y. : 1991)	10.1093/cercor/bhab039	FLAG		preterm birth (neonates)	|z|>2.6	about 2.6 SD	14 (includes global volumes: ICV, total tissue)	none	not stated (per structure: no more than 2% of term infants)
+32963336	Lv	2021	Molecular psychiatry	10.1038/s41380-020-00882-5	FLAG		schizophrenia	centile <5 or >95, and beyond the 95% confidence interval of that centile (z<-1.96 or z>1.96 relative to the centile)	5th or 95th centile	116 (68 regional thickness plus 48 white matter tract FA)	none	59 ± 2% below range; 61 ± 3% above range (tracts and regions together)
+33638594	Wolfers	2021	Hum Brain Mapp	10.1002/hbm.25386	FLAG		Schizophrenia, bipolar disorder	|z|>2.6 (p<.005); repeated at |z|>1.96, |z|>3.1 and FDR 0.05	about 2.6 SD	voxels (GMV, number not stated)	none, with FDR as a check	not stated
+36272672	Bayer	2022	NeuroImage	10.1016/j.neuroimage.2022.119699	FLAG		autism	|z|>1.96 (figures say 2 SD)	about 2 SD	35 (34 Desikan-Killiany regions averaged over hemispheres, plus mean thickness)	none	not stated
+35101172	Rutherford	2022	eLife	10.7554/eLife.72904	FLAG		transdiagnostic psychiatric (ADHD, autism, bipolar, early psychosis, depression, schizophrenia)	z<-2 ; z>2	about 2 SD	188	none	not stated
+37254801	Fukami-Gartner	2023	Cerebral cortex (New York, N.Y. : 1991)	10.1093/cercor/bhad171	FLAG		Down syndrome (neonates)	|z|>=2.6	about 2.6 SD	35 absolute volumes in Table 1 (19 tissue segments, 2 CSF, 14 larger or whole-brain volumes), left and right combined	none	not stated
+36711551	Haas	2023	bioRxiv : the preprint server for biology	10.1101/2023.01.17.523348	FLAG	37819650	clinical high risk for psychosis	z<-1.96 or z>1.96	about 2 SD	150 (68 thickness, 68 area, 14 subcortical volumes)	none	z<-1.96: thickness 71.71, area 62.25, subcortical 34.93; z>1.96: thickness 66.61, area 79.22, subcortical 5.58
+35450543	Holz	2023	Psychol Med	10.1017/S003329172200068X	FLAG		Disruptive behavior disorders (children)	|z|>2.6 (p<0.005)	about 2.6 SD	voxels (Jacobian determinants from T1; also fMRI maps), number not stated	none	not stated
+38130873	Kumar	2023	Proceedings of SPIE--the International Society for Optical Engineering	10.1117/12.2654369	FLAG		Alzheimer's disease (significant memory concern, early MCI, late MCI, AD)	FDR-corrected p<0.05 from z scores	FDR only	115 (also listed as 64 cortical, 31 subcortical, 16 hippocampal)	FDR	not stated
+37580620	Segal	2023	Nat Neurosci	10.1038/s41593-023-01404-6	FLAG		ADHD, autism, bipolar, depression, OCD, schizophrenia	|z|>2.6 (p<0.005 uncorrected); threshold-weighted check over 1.64<z<3.10	about 2.6 SD	1032 (1000 cortical + 32 subcortical GMV)	none	">75% (negative), >65% (positive), stated ""across all groups""; exact values in Supp Table 3"
+36575305	Wong	2023	Molecular psychiatry	10.1038/s41380-022-01908-w	FLAG		traumatic stress exposure in youth	below 5th or above 95th centile (beyond the 95% confidence bound of the fitted quantile)	5th or 95th centile	Glasser atlas cortical parcels for thickness, volume and density, plus Aseg subcortical volumes (total not stated)	none	not stated
+38042835	Worker	2023	Translational psychiatry	10.1038/s41398-023-02661-6	FLAG		first-episode psychosis	|z|>2.6	about 2.6 SD	148	none	not stated
+38970378	Berthet	2024	Schizophrenia bulletin	10.1093/schbul/sbae107	FLAG		first-episode psychosis (schizophrenia spectrum)	|z|>2.0	about 2 SD	150	none	not stated
+37819650	ENIGMA Clinical High Risk for Psychosis Working Group	2024	JAMA Psychiatry	10.1001/jamapsychiatry.2023.3850	FLAG		Clinical high risk for psychosis	z<-1.96 or z>1.96	about 2 SD	150 (68 thickness, 68 area, 14 subcortical volume); voxel maps (439977) as check	none	Infranormal: CT 71.71, SA 62.25, SV 34.11; supranormal: CT 66.61, SA 79.22, SV 5.58 (not combined across types)
+38339954	Gaiser	2024	Human brain mapping	10.1002/hbm.26565	FLAG		preterm birth (children)	|z|>2 (each direction separately)	about 2 SD	cortical regions of the Destrieux atlas; number not stated	none	not stated
+38948832	Janssen	2024	bioRxiv : the preprint server for biology	10.1101/2024.03.26.586768	FLAG	40274815	schizophrenia	z<=-1.96 ; z>=1.96	about 2 SD	62 (regional morphometric similarity)	none	not stated
+37662280	Kumar	2024	bioRxiv : the preprint server for biology	10.1101/2023.08.15.553412	FLAG	40235115	Alzheimer disease spectrum	z<-1.96 (grey matter volume); z>1.96 (amyloid, tau PET)	about 2 SD	90 grey matter regions (270 with amyloid and tau)	none	not stated
+39010871	Kumar	2024	ArXiv		FLAG	40235115	Alzheimer disease spectrum	z<-1.96 (grey matter volume); z>1.96 (amyloid, tau PET)	about 2 SD	90 grey matter regions (270 with amyloid and tau)	none	not stated
+39259611	Ma	2024	Journal of behavioral addictions	10.1556/2006.2024.00044	FLAG		internet gaming disorder; tobacco use disorder	|z|>2.6 (also |z|>1.65 for a second map)	about 2.6 SD	68 (Desikan-Killiany thickness)	none	not stated
+39149253	Segal	2024	bioRxiv : the preprint server for biology	10.1101/2024.08.04.606523	FLAG	40204235	ADHD; autism; bipolar; major depression; OCD; schizophrenia	|z|>2.6 in clusters of 10 contiguous voxels	about 2.6 SD	not stated (voxelwise white matter volume)	minimum cluster size	21.56% negative; 60.59% positive (|z|>2.6, 10-voxel cluster)
+39234956	Verdi	2024	Alzheimer's & dementia : the journal of the Alzheimer's Association	10.1002/alz.14174	FLAG		Alzheimer's disease, MCI	z<-1.96	about 2 SD	168 (148 cortical thickness, 20 subcortical volumes)	none	not stated
+40166143	Bayer	2025	bioRxiv : the preprint server for biology	10.1101/2025.03.17.643677	FLAG		major depressive disorder	z<=-1.96 ; z>=1.96	about 2 SD	35	none	30.0% negative; 32.1% positive (|z|>=1.96)
+40893535	Chen	2025	Quantitative imaging in medicine and surgery	10.21037/qims-2024-2707	FLAG		ADHD, alone or with depression, Tourette syndrome or autism	z<-2 ; z>2	about 2 SD	not stated (Destrieux thickness regions plus FreeSurfer subcortical volumes)	none	not stated
+40909506	Elleaume	2025	bioRxiv : the preprint server for biology	10.1101/2025.08.26.672402	FLAG	41729967	Alzheimer's disease	z<-1.96	about 2 SD	167	none	not stated (mean about 4 flags per control)
+40764808	Fan	2025	Commun Biol	10.1038/s42003-025-08573-z	FLAG		Autism	centile <2.5 (subgroup L), centile >97.5 (subgroup H)	about 2 SD	34 (bilateral-average cortical volumes)	none	not stated
+39802935	Floris	2025	Nature. Mental health	10.1038/s44220-024-00349-4	FLAG		autism	|z|>2.6	about 2.6 SD	not stated (voxelwise gray matter volume inside left and right fusiform gyrus only)	none	not stated
+41120561	Fraza	2025	Scientific reports	10.1038/s41598-025-20484-x	FLAG		Parkinson's disease	|z|>=1.96 (also |z-diff|>=1.96 for change over two years)	about 2 SD	185 (148 thickness, 37 subcortical volume)	none	not stated
+39266711	García-San-Martín	2025	Molecular psychiatry	10.1038/s41380-024-02724-0	FLAG		psychosis spectrum (relatives, psychotic experiences, first episode, chronic)	centile <5 (<0.05)	5th or 95th centile	34 (Desikan-Killiany volumes averaged over hemispheres)	none	not stated
+40175325	Haukvik	2025	Translational psychiatry	10.1038/s41398-025-03343-1	FLAG		schizophrenia spectrum disorder with/without violence; violence without psychosis	|z|>2 (z>2 and z<-2, reported separately)	about 2 SD	332 (Destrieux cortical area and thickness plus subcortical volumes)	none	not stated
+40274815	Janssen	2025	Schizophrenia (Heidelberg, Germany)	10.1038/s41537-025-00612-2	FLAG		schizophrenia	z<=-1.96 ; z>=1.96	about 2 SD	62 (regional morphometric similarity)	none	not stated
+40133403	Jia	2025	Commun Med (Lond)	10.1038/s43856-025-00810-0	FLAG		Brainstem tumours (children)	z<-1.96 for outlier count; +/-1.96 for deviation rates	about 2 SD	26 (cerebellar lobule volumes)	none	not stated
+40240399	Jia	2025	Scientific reports	10.1038/s41598-025-95017-7	FLAG		pediatric brainstem tumor	|z|>1.96 (each direction separately)	about 2 SD	"210 (text also says counts were summed ""across all 26 regions"")"	none	not stated
+40678689	Kim	2025	Biological psychiatry global open science	10.1016/j.bpsgos.2025.100541	FLAG		autism, bipolar, schizophrenia, MCI, Alzheimer's disease	|z|>1.96	about 2 SD	143,000 cerebellar voxels	none	not stated
+40195091	Kim	2025	Brain and behavior	10.1002/brb3.70466	FLAG		non-alcoholic fatty liver disease	z<-1.96 or z>1.96	about 2 SD	148	none	not stated
+40661298	Kim	2025	medRxiv : the preprint server for health sciences	10.1101/2025.05.28.25328353	FLAG		15q11.2 deletion and duplication carriers	|z|>1.96	about 2 SD	28 cerebellar lobules plus total volume (voxel maps also modelled)	none	not stated (3.72% negative for total cerebellar volume alone)
+40235115	Kumar	2025	Alzheimer's & dementia : the journal of the Alzheimer's Association	10.1002/alz.70143	FLAG		Alzheimer disease spectrum	z<-1.96 (grey matter volume); z>1.96 (amyloid, tau PET)	about 2 SD	90 grey matter regions (270 with amyloid and tau)	none	not stated
+40375339	Lawry Aguila	2025	Alzheimer's research & therapy	10.1186/s13195-025-01753-3	FLAG		early Alzheimer's disease risk (non-demented)	z<-1.96 for volumes and FA ; z>1.96 for MD	about 2 SD	146 features by our count (66 cortical and 16 subcortical volumes, FA and MD in 32 tracts)	none	not stated
+41451870	Montagnese	2025	Alzheimers Dement	10.1002/alz.70973	FLAG		Alzheimer's disease, mild cognitive impairment	|z|>1.96	about 2 SD	360 (regional MIND morphometric similarity; same done for thickness and GM as comparison)	none	not stated (only per network)
+40585075	Montagnese	2025	medRxiv : the preprint server for health sciences	10.1101/2025.06.10.25328978	FLAG	41451870	Alzheimer's disease, MCI	|z|>1.96 (each direction separately)	about 2 SD	360 (regional morphometric similarity, MIND)	none	not stated (only per functional network)
+40667167	Sun	2025	bioRxiv	10.1101/2025.06.17.659820	FLAG		Alzheimer's disease, mild cognitive impairment, schizophrenia, depression	|z|>2.6 (p<0.005)	about 2.6 SD	296 (global, subcortical, cortical)	none	not stated
+40940320	Thalhammer	2025	Nat Commun	10.1038/s41467-025-63967-1	FLAG		Preterm birth	centile <5 or >95	5th or 95th centile	34 thickness and 34 area (bilateral-average cortical regions; entorhinal area not available)	none	84% of full-term adults (BLS-26, thickness)
+40340788	Yu	2025	BJPsych open	10.1192/bjo.2025.28	FLAG		first-episode mania (bipolar I)	z<-1.96 ; z>1.96	about 2 SD	150 (68 thickness, 68 area, 14 subcortical volumes)	none	63.93 (z<-1.96) ; 77.05 (z>1.96)
+42160333	Bernardoni	2026	PLoS Med	10.1371/journal.pmed.1004809	FLAG		Anorexia nervosa	z<-1.96 or z>1.96	about 2 SD	150 (68 thickness, 68 area, 14 subcortical volume)	none	not stated
+42995978	Bu	2026	bioRxiv : the preprint server for biology	10.64898/2026.10.22.760978	FLAG		ADHD	|z|>2	about 2 SD	219	none	not stated
+42482205	Dai	2026	The journal of headache and pain	10.1186/s10194-026-02464-2	FLAG		migraine (episodic and chronic)	"not stated (main text says only ""extreme-deviation counts"")"	not stated	158	none	not stated
+41729967	Elleaume	2026	eLife	10.7554/eLife.108952	FLAG		Alzheimer disease	z<-1.96	about 2 SD	167	none	not stated (mean count about 4 of 167)
+43067775	Hettwer	2026	medRxiv : the preprint server for health sciences	10.64898/2026.08.13.26360304	FLAG		schizophrenia, autism, bipolar, OCD, generalized anxiety, depression	z<-1.96 ; z>1.96	about 2 SD	150 by our count (68 thickness, 68 area, 14 subcortical volumes)	none	"""most individuals""; number only in Supplementary Table S31"
+41537055	Ho	2026	Imaging neuroscience (Cambridge, Mass.)	10.1162/IMAG.a.1098	FLAG		hypertension	|z|>2.58	about 2.6 SD	195 (165 structural, 30 white matter lesion)	none	not stated
+41358290	Jung	2026	medRxiv : the preprint server for health sciences	10.1101/2025.11.25.25339898	FLAG		22q11.2 deletion syndrome	centile <2.5 or >97.5	about 2 SD	regional volume, area and thickness on the Desikan-Killiany atlas plus subcortical and global measures (total not stated)	none	not stated
+42395031	Martins	2026	Brain Behav Immun Health	10.1016/j.bbih.2026.101292	FLAG		Post-COVID-19 syndrome	|z|>1.96	about 2 SD	CentileBrain thickness, area and subcortical volume; total not stated (68 cortical regions in atlas)	none	not stated (only per circuit)
+43060370	Neu	2026	Research square	10.21203/rs.3.rs-11169891/v1	FLAG		bipolar I disorder	z<-1.96 ; z>1.96	about 2 SD	70 thickness; 70 surface area; 16 subcortical volume	none	thickness 51% negative, 72% positive; area 53% negative, 80% positive; subcortical 17% negative, 39% positive
+41739459	Pan	2026	JAMA Psychiatry	10.1001/jamapsychiatry.2026.0001	FLAG		ADHD	|z|>=2.0	about 2 SD	number of nodes not stated in main text; 3 network metrics per node (morphometric similarity network from GMV)	none	not stated
+40204235	Segal	2026	Biological psychiatry. Cognitive neuroscience and neuroimaging	10.1016/j.bpsc.2025.03.014	FLAG		ADHD, autism, bipolar, depression, OCD, schizophrenia	|z|>2.6 in clusters of 10 contiguous voxels; also z<-1.96 and z<-1.65, and cluster size 50	about 2.6 SD	voxelwise white matter volume; number of voxels not stated	minimum cluster size	21.56 (negative) ; 60.59 (positive), |z|>2.6 with 10-voxel clusters
+43193498	Spaeth	2026	Translational psychiatry	10.1038/s41398-026-04597-z	FLAG		schizophrenia spectrum disorders	z<-1.96 ; z>1.96	about 2 SD	231	none	59% negative; 54% positive (|z|>1.96)
+42990499	Spaeth	2026	medRxiv : the preprint server for health sciences	10.64898/2026.03.31.26349848	FLAG	43193498	schizophrenia spectrum disorders	z<-1.96 ; z>1.96	about 2 SD	231	none	59% negative; 54% positive (|z|>1.96)
+41862444	Volkmer	2026	Translational psychiatry	10.1038/s41398-026-03956-0	FLAG		schizophrenia spectrum disorders	z<-1.96	about 2 SD	177	none	69.92% (346 of 502; z<-1.96)
+42481781	Wang	2026	Communications medicine	10.1038/s43856-026-01776-3	FLAG		addiction (cocaine, alcohol, nicotine, heroin on methadone, internet gaming)	|z|>2 (main results z<-2)	about 2 SD	246 (Brainnetome regions, gray matter volume)	none	not stated
+41771832	Wei	2026	Transl Psychiatry	10.1038/s41398-026-03902-0	FLAG		Alzheimer's disease, mild cognitive impairment	|z|>2.6 (p<0.005)	about 2.6 SD	90 (AAL GMV)	none	not stated
+43100435	Zhou	2026	medRxiv : the preprint server for health sciences	10.64898/2026.11.14.26368080	FLAG		epilepsy (vs functional seizures)	|z|>2	about 2 SD	82 morphometric regions (also 18 tract-level and 3,000 node-level diffusion scores)	none	not stated
+40582384					GLOBAL_ONLY							
+35367047					GLOBAL_ONLY							
+42982902					GLOBAL_ONLY							
+35413648					GLOBAL_ONLY							
+32981878	Cropley	2021	Biol Psychiatry Cogn Neurosci Neuroimaging	10.1016/j.bpsc.2020.07.014	GLOBAL_ONLY							
+36332329	Kjelkenes	2022	Developmental cognitive neuroscience	10.1016/j.dcn.2022.101173	GLOBAL_ONLY							
+38065282	Gimbel	2024	The Journal of pediatrics	10.1016/j.jpeds.2023.113868	GLOBAL_ONLY							
+39399011	Mandal	2024	medRxiv	10.1101/2024.09.24.24314251	GLOBAL_ONLY							
+40485670	Chintapalli	2025	Proceedings of SPIE--the International Society for Optical Engineering	10.1117/12.3040541	GLOBAL_ONLY							
+41394602	Gagnon	2025	bioRxiv : the preprint server for biology	10.1101/2025.11.27.690886	GLOBAL_ONLY							
+39763571	Leenings	2025	medRxiv : the preprint server for health sciences	10.1101/2024.12.24.24319598	GLOBAL_ONLY							
+41066839	Stǎnicǎ	2025	Schizophrenia research	10.1016/j.schres.2025.09.025	GLOBAL_ONLY							
+41905477	Gagnon	2026	Biological psychiatry. Cognitive neuroscience and neuroimaging	10.1016/j.bpsc.2026.03.010	GLOBAL_ONLY							
+43260298	Kangarlu	2026	Frontiers in neuroscience	10.3389/fnins.2026.1993165	GLOBAL_ONLY							
+42609916	Sanchez	2026	Imaging neuroscience (Cambridge, Mass.)	10.1162/IMAG.a.1337	GLOBAL_ONLY							
+42532412	Shi	2026	Biological psychiatry. Cognitive neuroscience and neuroimaging	10.1016/j.bpsc.2026.05.016	GLOBAL_ONLY							
+40651683	Fraza	2025	Neuroscience and biobehavioral reviews	10.1016/j.neubiorev.2025.106284	NOT_ORIGINAL							
+41184827	Holla	2025	BMC Psychiatry	10.1186/s12888-025-07492-x	NOT_ORIGINAL							
+42859173	Du	2026	Communications medicine	10.1038/s43856-026-01967-y	NOT_ORIGINAL							
+42140760	Fakhar	2026	Trends Cogn Sci	10.1016/j.tics.2026.04.008	NOT_ORIGINAL							
+42437061	Lee	2026	Cerebral circulation - cognition and behavior	10.1016/j.cccb.2026.100552	NOT_ORIGINAL							
+41365453	Maccioni	2026	NeuroImage	10.1016/j.neuroimage.2025.121637	NOT_ORIGINAL							
+42312085	Mallus	2026	Imaging neuroscience (Cambridge, Mass.)	10.1162/IMAG.a.1269	NOT_ORIGINAL							
+42390262	Pyke	2026	Science progress	10.1177/00368504261465544	NOT_ORIGINAL							
+41794061	Sun	2026	Biological psychiatry	10.1016/j.biopsych.2026.02.018	NOT_ORIGINAL							
+42437060	Tribhuvan	2026	Cerebral circulation - cognition and behavior	10.1016/j.cccb.2026.100551	NOT_ORIGINAL							
+42918308	Bakul	2027	Behavioural brain research	10.1016/j.bbr.2026.116546	NOT_ORIGINAL							
+42398645	Shao	2027	Biological psychiatry	10.1016/j.biopsych.2026.06.023	NOT_ORIGINAL							
+42327626					NOT_STRUCTURAL							
+36736793					NOT_STRUCTURAL							
+38252996					NOT_STRUCTURAL							
+40234630					NOT_STRUCTURAL							
+42291776					NOT_STRUCTURAL							
+39978475					NOT_STRUCTURAL							
+40636099					NOT_STRUCTURAL							
+42887087					NOT_STRUCTURAL							
+42856517					NOT_STRUCTURAL							
+40654938					NOT_STRUCTURAL							
+39257737					NOT_STRUCTURAL							
+41956991					NOT_STRUCTURAL							
+40514387					NOT_STRUCTURAL							
+39637639					NOT_STRUCTURAL							
+38563297					NOT_STRUCTURAL							
+39033247					NOT_STRUCTURAL							
+31867092	Tunç	2019	Molecular autism	10.1186/s13229-019-0301-5	NOT_STRUCTURAL							
+34322947	Elad	2021	Human brain mapping	10.1002/hbm.25574	NOT_STRUCTURAL							
+32844170	Lv	2021	Cerebral cortex (New York, N.Y. : 1991)	10.1093/cercor/bhaa229	NOT_STRUCTURAL							
+34411954	Rakesh	2021	Developmental cognitive neuroscience	10.1016/j.dcn.2021.101002	NOT_STRUCTURAL							
+35794186	Chien	2022	Molecular psychiatry	10.1038/s41380-022-01636-1	NOT_STRUCTURAL							
+36575450	Looden	2022	Molecular autism	10.1186/s13229-022-00529-y	NOT_STRUCTURAL							
+37018913	Gugger	2023	NeuroImage. Clinical	10.1016/j.nicl.2023.103392	NOT_STRUCTURAL							
+37943963	Itälinna	2023	PLoS Comput Biol	10.1371/journal.pcbi.1011613	NOT_STRUCTURAL							
+36919400	Jing	2023	Human brain mapping	10.1002/hbm.26266	NOT_STRUCTURAL							
+37034628	Savage	2023	bioRxiv : the preprint server for biology	10.1101/2023.03.27.534351	NOT_STRUCTURAL							
+39479180	Villalón-Reina	2023	... International Symposium on Medical Information Processing and Analysis. International SIPAIM Workshop	10.1109/SIPAIM56729.2023.10373451	NOT_STRUCTURAL							
+38339898	Ambikairajah	2024	Human brain mapping	10.1002/hbm.26612	NOT_STRUCTURAL							
+38679325	Kasper	2024	Biological psychiatry. Cognitive neuroscience and neuroimaging	10.1016/j.bpsc.2024.04.010	NOT_STRUCTURAL							
+38839931	Lawn	2024	Communications biology	10.1038/s42003-024-06391-3	NOT_STRUCTURAL							
+38456286	Postema	2024	Journal of the International Neuropsychological Society	10.1017/S1355617724000031	NOT_STRUCTURAL							
+39592647	Sun	2024	Nature communications	10.1038/s41467-024-54657-5	NOT_STRUCTURAL							
+38712238	Sun	2024	bioRxiv : the preprint server for biology	10.1101/2024.04.23.590811	NOT_STRUCTURAL							
+41394674	Cirstian	2025	bioRxiv : the preprint server for biology	10.1101/2025.11.25.690402	NOT_STRUCTURAL							
+40216767	Dubois	2025	Translational psychiatry	10.1038/s41398-025-03324-4	NOT_STRUCTURAL							
+40021831	Giacomel	2025	Molecular psychiatry	10.1038/s41380-025-02938-w	NOT_STRUCTURAL							
+38857821	Huo	2025	Biological psychiatry	10.1016/j.biopsych.2024.05.025	NOT_STRUCTURAL							
+40140890	Lee	2025	Molecular autism	10.1186/s13229-025-00641-9	NOT_STRUCTURAL							
+40542132	Liu	2025	Mol Psychiatry	10.1038/s41380-025-03086-x	NOT_STRUCTURAL							
+40196255	Pan	2025	medRxiv : the preprint server for health sciences	10.1101/2025.03.27.25324802	NOT_STRUCTURAL							
+40341391	Tabbal	2025	NPJ Parkinson's disease	10.1038/s41531-025-00957-6	NOT_STRUCTURAL							
+39663249	Tarmati	2025	Psychopharmacology	10.1007/s00213-024-06726-2	NOT_STRUCTURAL							
+41256711	Villalón-Reina	2025	bioRxiv : the preprint server for biology	10.1101/2024.12.15.628527	NOT_STRUCTURAL							
+40791368	Wang	2025	bioRxiv : the preprint server for biology	10.1101/2025.07.17.664983	NOT_STRUCTURAL							
+41258102	Xie	2025	Nat Commun	10.1038/s41467-025-65042-1	NOT_STRUCTURAL							
+39990798	Zeng	2025	ArXiv		NOT_STRUCTURAL							
+42838427	Amador-Tejada	2026	NeuroImage	10.1016/j.neuroimage.2026.122283	NOT_STRUCTURAL							
+41667835	Chen	2026	Mol Psychiatry	10.1038/s41380-026-03457-y	NOT_STRUCTURAL							
+43060442	Chen	2026	bioRxiv	10.64898/2026.11.01.763540	NOT_STRUCTURAL							
+41756306	Chen	2026	Imaging neuroscience (Cambridge, Mass.)	10.1162/IMAG.a.1140	NOT_STRUCTURAL							
+41549599	Chien	2026	Autism research : official journal of the International Society for Autism Research	10.1002/aur.70174	NOT_STRUCTURAL							
+42494715	Corrigan	2026	Imaging neuroscience (Cambridge, Mass.)	10.1162/IMAG.a.1307	NOT_STRUCTURAL							
+43145281	Fan	2026	Advanced science (Weinheim, Baden-Wurttemberg, Germany)	10.1002/advs.78984	NOT_STRUCTURAL							
+43216706	Fei	2026	Neuroscience	10.1016/j.neuroscience.2026.12.027	NOT_STRUCTURAL							
+42830171	Guo	2026	Progress in neuro-psychopharmacology & biological psychiatry	10.1016/j.pnpbp.2026.111962	NOT_STRUCTURAL							
+42182386	Hu	2026	bioRxiv	10.64898/2026.05.09.724052	NOT_STRUCTURAL							
+43263392	Jeong	2026	NeuroImage	10.1016/j.neuroimage.2026.122426	NOT_STRUCTURAL							
+42787282	Kim	2026	Journal of medical imaging (Bellingham, Wash.)	10.1117/1.JMI.13.5.054001	NOT_STRUCTURAL							
+41482494	Kim	2026	The journal of prevention of Alzheimer's disease	10.1016/j.tjpad.2025.100463	NOT_STRUCTURAL							
+40998015	Kist	2026	Biological psychiatry. Cognitive neuroscience and neuroimaging	10.1016/j.bpsc.2025.09.014	NOT_STRUCTURAL							
+41856310	Kobbersmed	2026	Progress in neurobiology	10.1016/j.pneurobio.2026.102906	NOT_STRUCTURAL							
+42960278	Kröll	2026	iScience	10.1016/j.isci.2026.117959	NOT_STRUCTURAL							
+43210740	Linli	2026	Nicotine & tobacco research : official journal of the Society for Research on Nicotine and Tobacco	10.1093/ntr/ntag290	NOT_STRUCTURAL							
+42069873	Liu	2026	Mol Psychiatry	10.1038/s41380-026-03627-y	NOT_STRUCTURAL							
+42857201	M S	2026	Cognitive neurodynamics	10.1007/s11571-026-10563-8	NOT_STRUCTURAL							
+42215432	Niveditha	2026	Translational psychiatry	10.1038/s41398-026-04114-2	NOT_STRUCTURAL							
+42344102	Park	2026	Imaging neuroscience (Cambridge, Mass.)	10.1162/IMAG.a.1282	NOT_STRUCTURAL							
+41030055	Pei	2026	Br J Psychiatry	10.1192/bjp.2025.10364	NOT_STRUCTURAL							
+43185943	Pei	2026	Schizophrenia bulletin	10.1093/schbul/sbag076	NOT_STRUCTURAL							
+43127828	Seczon	2026	Autism research	10.1002/aur.70396	NOT_STRUCTURAL							
+41212695	Shon	2026	IEEE transactions on medical imaging	10.1109/TMI.2025.3631105	NOT_STRUCTURAL							
+42686088	Sun	2026	Progress in neuro-psychopharmacology & biological psychiatry	10.1016/j.pnpbp.2026.111909	NOT_STRUCTURAL							
+42395576	Taimouri	2026	bioRxiv : the preprint server for biology	10.64898/2026.06.19.733190	NOT_STRUCTURAL							
+42204143	Villalón-Reina	2026	Nat Commun	10.1038/s41467-026-72875-x	NOT_STRUCTURAL							
+41714617	Wang	2026	Nature communications	10.1038/s41467-026-69774-6	NOT_STRUCTURAL							
+42069658	Wang	2026	Annals of general psychiatry	10.1186/s12991-026-00664-3	NOT_STRUCTURAL							
+43162085	Xie	2026	Schizophrenia bulletin	10.1093/schbul/sbag183	NOT_STRUCTURAL							
+43058109	Xie	2026	Translational psychiatry	10.1038/s41398-026-04495-4	NOT_STRUCTURAL							
+42633436	Ye	2026	Journal of pain research	10.2147/JPR.S604974	NOT_STRUCTURAL							
+41840141	Zamanzadeh	2026	Communications biology	10.1038/s42003-026-09825-2	NOT_STRUCTURAL							
+41891380	Zeng	2026	Alzheimer's & dementia : the journal of the Alzheimer's Association	10.1002/alz.71203	NOT_STRUCTURAL							
+43068541	Xu	2027	Clinical neurophysiology : official journal of the International Federation of Clinical Neurophysiology	10.1016/j.clinph.2026.2112472	NOT_STRUCTURAL							
+37663797					NO_FLAG							
+42564713					NO_FLAG							
+38076938					NO_FLAG							
+42471446					NO_FLAG							
+42245025					NO_FLAG							
+39455566					NO_FLAG							
+34344910					NO_FLAG							
+42176687					NO_FLAG							
+35370828					NO_FLAG							
+34798518					NO_FLAG							
+38370846					NO_FLAG							
+40661416					NO_FLAG							
+41959514					NO_FLAG							
+30311316	Pinaya	2019	Hum Brain Mapp	10.1002/hbm.24423	NO_FLAG							
+33879764	Parkes	2021	Transl Psychiatry	10.1038/s41398-021-01342-6	NO_FLAG							
+35882855	Baldwin	2022	Transl Psychiatry	10.1038/s41398-022-02057-y	NO_FLAG							
+35388223	Bethlehem	2022	Nature	10.1038/s41586-022-04554-y	NO_FLAG							
+36480551	Kia	2022	PloS one	10.1371/journal.pone.0278776	NO_FLAG							
+34662406	Lancaster	2022	Schizophr Bull	10.1093/schbul/sbab125	NO_FLAG							
+38395541	Ge	2024	Lancet Digit Health	10.1016/S2589-7500(23)00250-9	NO_FLAG							
+39610661	Kumar	2024	Proceedings. IEEE International Symposium on Biomedical Imaging	10.1109/isbi56570.2024.10635897	NO_FLAG							
+41376306	Alemán-Morillo	2025	Br J Psychiatry	10.1192/bjp.2025.10482	NO_FLAG							
+40800979	Little	2025	Imaging neuroscience (Cambridge, Mass.)	10.1162/imag_a_00438	NO_FLAG							
+41225656	Parker	2025	Alzheimers Res Ther	10.1186/s13195-025-01872-x	NO_FLAG							
+40016187	Vieira	2025	Translational psychiatry	10.1038/s41398-025-03290-x	NO_FLAG							
+40909474	Xin	2025	bioRxiv : the preprint server for biology	10.1101/2025.08.21.671401	NO_FLAG							
+42457654	Alemán-Morillo	2026	Translational psychiatry	10.1038/s41398-026-04287-w	NO_FLAG							
+41647216	Bayer	2026	ArXiv		NO_FLAG							
+41799861	Gal-Er	2026	Brain Commun	10.1093/braincomms/fcag060	NO_FLAG							
+42118844	Ge	2026	Proc Natl Acad Sci U S A	10.1073/pnas.2521055123	NO_FLAG							
+42282553	Gondova	2026	bioRxiv : the preprint server for biology	10.64898/2026.06.01.729342	NO_FLAG							
+42566216	Kafadar	2026	JAMA network open	10.1001/jamanetworkopen.2026.27643	NO_FLAG							
+41339704	Lamsma	2026	Molecular psychiatry	10.1038/s41380-025-03365-7	NO_FLAG							
+40518736	Muñoz-Caracuel	2026	The British journal of psychiatry : the journal of mental science	10.1192/bjp.2025.105	NO_FLAG							
+41929116	Nanda	2026	bioRxiv	10.64898/2026.03.25.714210	NO_FLAG							
+42977740	Pelant	2026	Translational psychiatry	10.1038/s41398-026-04337-3	NO_FLAG							
+42006773	Qiu	2026	medRxiv : the preprint server for health sciences	10.64898/2026.04.05.26350202	NO_FLAG							
+42999311	Sharma	2026	ArXiv		NO_FLAG							
+42157534	Xin	2026	Human brain mapping	10.1002/hbm.70546	NO_FLAG							
+41725458	Yang	2026	CNS neuroscience & therapeutics	10.1002/cns.70794	NO_FLAG							
+42146670	Yang	2026	bioRxiv	10.64898/2026.05.02.722431	NO_FLAG							
+42322776	Zabihi	2026	Developmental cognitive neuroscience	10.1016/j.dcn.2026.101766	NO_FLAG							
+43253767					NO_FULL_TEXT							
+33097470					NO_FULL_TEXT							
+40876942					NO_FULL_TEXT							
+30304337	Wolfers	2018	JAMA psychiatry	10.1001/jamapsychiatry.2018.2467	NO_FULL_TEXT							
+36137706	Laidi	2022	Biol Psychiatry	10.1016/j.biopsych.2022.05.020	NO_FULL_TEXT							
+36169987	Remiszewski	2022	JAMA psychiatry	10.1001/jamapsychiatry.2022.3010	NO_FULL_TEXT							
+36318234	Ji	2023	Schizophrenia bulletin	10.1093/schbul/sbac162	NO_FULL_TEXT							
+37156272	Zhang	2023	J Affect Disord	10.1016/j.jad.2023.04.102	NO_FULL_TEXT							
+39480335	Meijer	2024	Journal of psychopathology and clinical science	10.1037/abn0000914	NO_FULL_TEXT							
+37579934	Shao	2024	Biological psychiatry	10.1016/j.biopsych.2023.08.005	NO_FULL_TEXT							
+38804091	Zheng	2024	Psychol Med	10.1017/S0033291724000886	NO_FULL_TEXT							
+39815059	Geng	2025	Mol Psychiatry	10.1038/s41380-025-02890-9	NO_FULL_TEXT							
+40706587	Liang	2025	Neuron	10.1016/j.neuron.2025.06.018	NO_FULL_TEXT							
+38883234	Little	2025	ArXiv		NO_FULL_TEXT							
+40754134	Wang	2025	NeuroImage	10.1016/j.neuroimage.2025.121409	NO_FULL_TEXT							
+41101651	Yan	2025	Neurobiol Dis	10.1016/j.nbd.2025.107141	NO_FULL_TEXT							
+40131252	Yang	2025	Cerebral cortex (New York, N.Y. : 1991)	10.1093/cercor/bhaf064	NO_FULL_TEXT							
+41308510	Braak	2026	European neuropsychopharmacology : the journal of the European College of Neuropsychopharmacology	10.1016/j.euroneuro.2025.11.002	NO_FULL_TEXT							
+41492137	Feveile	2026	Psychiatry and clinical neurosciences	10.1111/pcn.70017	NO_FULL_TEXT							
+42710640	Gao	2026	NeuroImage	10.1016/j.neuroimage.2026.122207	NO_FULL_TEXT							
+41507344	Hu	2026	Mol Psychiatry	10.1038/s41380-025-03423-0	NO_FULL_TEXT							
+42982937	Kim	2026	Molecular psychiatry	10.1038/s41380-026-03711-3	NO_FULL_TEXT							
+41001457	Korbmacher	2026	medRxiv : the preprint server for health sciences	10.1101/2025.09.14.25335702	NO_FULL_TEXT							
+42728147	Liu	2026	Sci Bull (Beijing)	10.1016/j.scib.2026.09.001	NO_FULL_TEXT							
+43259717	Liu	2026	medRxiv	10.64898/2026.12.02.26369278	NO_FULL_TEXT							
+41276611	Martín Echave	2026	Mol Psychiatry	10.1038/s41380-025-03359-5	NO_FULL_TEXT							
+43232481	Marzbani	2026	Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference	10.1109/EMBC60369.2026.11836942	NO_FULL_TEXT							
+41931749	Mitchell	2026	Neurology	10.1212/WNL.0000000000214741	NO_FULL_TEXT							
+42686998	Sun	2026	Mol Psychiatry	10.1038/s41380-026-03859-y	NO_FULL_TEXT							
+43224076	Sun	2026	Nature human behaviour	10.1038/s41562-026-02581-7	NO_FULL_TEXT							
+41791639	Wang	2026	Biological psychiatry	10.1016/j.biopsych.2026.02.016	NO_FULL_TEXT							
+42385952	Wierenga	2026	Behav Brain Res	10.1016/j.bbr.2026.116350	NO_FULL_TEXT							
+43112238	Xie	2026	Brain : a journal of neurology	10.1093/brain/awag417	NO_FULL_TEXT							
+42526678	González-Peñas	2027	Biological psychiatry	10.1016/j.biopsych.2026.07.016	NO_FULL_TEXT							
+42978079	Volkmer	2027	The American journal of psychiatry	10.1176/appi.ajp.20260326	NO_FULL_TEXT							
